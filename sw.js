@@ -1,0 +1,23 @@
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'b03cbcfda27ab90a';
+const files=['index.html','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const items=await Promise.all(files.map(async url=>{
+ const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
+ if(!response.ok||response.redirected||url===files[0]&&!(await response.clone().text()).includes('id="installInfo"'))throw Error('Arquivo indisponível');
+ return response;
+ }));
+ const cache=await caches.open(cacheName);
+ await Promise.all(items.map((r,i)=>cache.put(files[i],r)));
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName)await caches.delete(k);
+ await self.clients.claim()
+})()));
+self.addEventListener('message',e=>{if(e.data==='activate')e.waitUntil(self.skipWaiting())});
+self.addEventListener('fetch',event=>{
+ const req=event.request;
+ if(req.method!=='GET')return;
+ const url=new URL(req.url);url.search='';url.hash='';
+ const key=url.href===self.registration.scope?files[0]:url.href;
+ if(files.includes(key))event.respondWith(caches.open(cacheName).then(c=>c.match(key,{ignoreVary:true})).then(res=>res||fetch(req)));
+})
