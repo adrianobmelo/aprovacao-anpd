@@ -1,0 +1,21 @@
+name: Aplicativo ANPD
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+      - name: Testar no Chrome
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8765/ -o /dev/null
+          timeout 90 node scripts/teste-app.cjs

@@ -1,9 +1,9 @@
-const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'90365b8838e1f444';
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'7d0f22d9c1e4ac3d';
 const files=['index.html','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const items=await Promise.all(files.map(async url=>{
  const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
- if(!response.ok||response.redirected||url===files[0]&&!(await response.clone().text()).includes('id="installInfo"'))throw Error('Arquivo indisponível');
+ if(!response.ok||response.redirected||url===files[0]&&!(await response.clone().text()).includes('Preparando Versão 6.0'))throw Error('Arquivo indisponível');
  return response;
  }));
  const cache=await caches.open(cacheName);
