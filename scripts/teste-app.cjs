@@ -1,0 +1,47 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true})
+ try {
+ const ctx=await browser.newContext({viewport:{width:820,height:1180}})
+ const p=await ctx.newPage(),errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('dialog',dialog=>dialog.accept())
+ await p.goto('http://127.0.0.1:8765/')
+ await p.waitForSelector('nav button',{timeout:8000})
+ await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+ const result=await p.evaluate(async()=>{
+ const check=(ok,m)=>{if(!ok)throw Error(m)}
+ const backup5={done:{},counts:{},history:[1],errors:[],review:[],notes:'teste',hours:1,draft:'texto',library:{'5':{note:'lei',marks:[]}},mapNotes:{'0-0':'mapa'},run:{ids:[0,1],j:0,total:0}}
+ const importData=x=>restore({files:[new File([JSON.stringify(x)],'anpd.json')]})
+ await importData(backup5)
+ check(d.draft==='texto'&&journal('5').note==='lei'&&d.mapNotes['0-0']==='mapa','backup 5')
+ page(3);$('main .levelPick').value='3';answer(1);check(d.run.total===-1&&pending6(true).includes(0),'erro com certeza');end()
+ for(let i=0;i<9;i++)page(i)
+ lesson(3,0);selectionLaw={el:$('#text1'),start:0,end:5};highlight('1');check(journal('1').marks.length===1,'grifo')
+ $('#tryit .levelPick').value='1';inlineAnswer(30,0)
+ page(8);practice6(0)
+ for(let i=0;i<12;i++){
+ $('main .levelPick').value='2';answer(bank[d.run.ids[d.run.j]][0]==='C'?0:1)
+ if(i<11)next()
+ }
+ check(d.run.total===12,'treino');end()
+ write6(0);$('#paper6').value='redação';$('#paper6').oninput()
+ write6(11);$('#paper6').value='caso';$('#paper6').oninput()
+ page(8);timer6(false)
+ const x=[40,0,56,0,18,0,20,18,0,20,0]
+ document.querySelectorAll('#score6 input').forEach((el,i)=>el.value=x[i]);calc6(true)
+ check(score6(d.sims6[0].x).total===204&&score6([50,0,70,0,20,0,20,20,0,20,10]).total===250,'nota')
+ check(!score6([50,1,...x.slice(2)])&&!score6([10,0,21,0,...x.slice(4)]).min,'limites')
+ const copy=JSON.parse(localStorage.getItem(key));await importData(backup5);await importData(copy)
+ check(d.writing6[0]==='redação'&&d.writing6[11]==='caso'&&d.attempts6.length===14&&d.deadline6>Date.now(),'backup 6')
+ return [bank.length,topics.length,exams.length]
+ })
+ assert.ok(result[0]>=123&&result[1]>=16&&result[2]>=61)
+ await p.reload();await ctx.setOffline(true);await p.reload()
+ await p.getByRole('button',{name:'Estratégia',exact:true}).first().click({timeout:5000})
+ assert.ok((await p.locator('main').innerText()).includes('204.00'))
+ assert.deepEqual(errors,[])
+ console.log('OK • migração, grifos, navegação, treino, notas e recarga offline',result)
+ } finally {await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
