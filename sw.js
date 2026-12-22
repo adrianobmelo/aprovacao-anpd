@@ -1,4 +1,4 @@
-const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'e91e41bcfae2f1f4';
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'90365b8838e1f444';
 const files=['index.html','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const items=await Promise.all(files.map(async url=>{
