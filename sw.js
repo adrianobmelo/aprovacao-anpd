@@ -1,9 +1,9 @@
-const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'7d0f22d9c1e4ac3d';
-const files=['index.html','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'6.1-eca-95-v1';
+const files=['index.html','eca.html','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const items=await Promise.all(files.map(async url=>{
  const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
- if(!response.ok||response.redirected||url===files[0]&&!(await response.clone().text()).includes('Preparando Versão 6.0'))throw Error('Arquivo indisponível');
+ if(!response.ok||response.redirected||(url===files[0]||url===files[1])&&!(await response.clone().text()).includes('Preparando Versão 6.1'))throw Error('Arquivo indisponível');
  return response;
  }));
  const cache=await caches.open(cacheName);
