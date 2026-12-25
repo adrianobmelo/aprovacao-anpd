@@ -189,6 +189,16 @@ const assert=require('node:assert/strict')
    assert.ok(await p.locator('main a[href*="cebraspe.org.br"]').count()>0)
   }
  }
+ // Revisão adaptativa com relógio determinístico e armazenamento de teste.
+ const memory=await p.evaluate(()=>{
+  const n=1000000000,a=memoriaANPD.schedule(null,2,n),b=memoriaANPD.schedule(a,2,n),c=memoriaANPD.schedule(b,0,n),e=memoriaANPD.schedule(b,1,n)
+  return [a.level,a.due-n,b.level,b.due-n,c.level,c.due-n,e.level,e.due-n]
+ })
+ assert.deepEqual(memory,[0,86400000,1,259200000,0,86400000,0,259200000])
+ await p.evaluate(()=>{d.review=[{id:3,time:Date.now()-1000}];save();localStorage.removeItem('anpd-memoria-v1');page(5)})
+ await p.getByRole('button',{name:'Iniciar revisão',exact:true}).click()
+ await p.getByRole('button',{name:'Lembrei bem',exact:true}).click()
+ assert.match(await p.locator('.memoryPanel').innerText(),/Sem revisões vencidas/)
  assert.deepEqual(errors,[])
  console.log('OK • migração, grifos, navegação, treino, notas e recarga offline',result)
  } finally {await browser.close()}

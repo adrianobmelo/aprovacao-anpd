@@ -123,3 +123,5 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 #performanceANPD summary{min-height:48px}
 
 .cePanel{border:1px solid var(--edge);background:var(--surface);padding:clamp(14px,3vw,28px);border-radius:18px;margin:16px 0}.ceArticle{width:100%;min-height:48px;text-align:left;margin:5px 0;overflow-wrap:anywhere}.ceTip{margin:14px 0;padding:16px;border-left:4px solid var(--link);background:var(--soft);border-radius:10px}.ceTip p{margin:6px 0 0}
+
+.memoryPanel{padding:20px;background:var(--surface);border:1px solid var(--edge);border-radius:16px;margin:12px 0}.memoryPanel small{display:block;margin-bottom:12px}

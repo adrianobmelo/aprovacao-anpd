@@ -33,7 +33,7 @@ function context(){
   const resume=remaining.includes(data.last)
   const stats=analistaANPD.analyze(data)
   const {recent}=stats,net=recent.net
-  const due=(Array.isArray(data.review)?data.review:[]).filter(r=>r&&!r.ok&&r.time<=Date.now()).sort((a,b)=>a.time-b.time)
+  const due=memoriaANPD.entries(s,data)
   const errors=Array.isArray(data.errors)?data.errors.length:0
   const rank=remaining.length/count+(resume ? .35 : 0)+stats.weight
   return {name,s,due,errors,remaining,resume,next:resume?data.last:remaining[0],rank,net,stats,n:recent.n,order:(s+3-rotation)%3}
@@ -77,6 +77,7 @@ function openBlock(t){
  if(t.s!==current){location.assign(subjects[t.s][2]+'#mentor-'+t.id);return}
  active=t
  if(t.kind==='lesson')lesson(t.next)
+ else if(t.kind==='review')memoriaANPD.start()
  else if(t.kind==='practice')especialistaCE.recommend()
  else if(t.kind==='errors'&&d.errors.length&&!d.run)start(2)
  else page({review:5,errors:3,practice:3,write:4}[t.kind])
