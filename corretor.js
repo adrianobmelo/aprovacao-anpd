@@ -59,7 +59,7 @@ const corretorANPD=(()=>{
  // Prioriza a versão mais recente de cada proposta. O resultado não entra no saldo de itens.
  function priority(data,k){
   let best=null
-  if(!valid(data))return null
+  if(!data||!valid(data))return null
   for(const [id,v] of Object.entries(data.oficina75||{})){
    const h=v.history.at(-1)
    if(!h||id!=='caso'&&k!=='anpd-1')continue
@@ -143,7 +143,8 @@ const corretorANPD=(()=>{
    if(!el.value.trim()){status('Escreva uma resposta antes de salvar.');return false}
    if(!nc.validity.valid||!ne.validity.valid){status('Revise a nota e os erros antes de salvar.');return false}
    const h=snapshot(),last=v.history.at(-1)
-   if(last&&JSON.stringify({...last,at:0})===JSON.stringify({...h,at:0})){status('Esta versão já está salva.');return true}
+   // A referência de intercâmbio muda sem editar o texto ou a avaliação.
+   if(last&&JSON.stringify({...last,at:0,ref:""})===JSON.stringify({...h,at:0,ref:""})){status('Esta versão já está salva.');return true}
    v.history.push(h)
    if(!persist()){v.history.pop();return false}
    historyView();status('Versão '+v.history.length+' salva neste navegador.')
@@ -179,7 +180,7 @@ const corretorANPD=(()=>{
     v.source='manual';v.nc=v.ne=null;v.off=false;v.note='';fill()
     status('Texto alterado. O parecer anterior está no histórico.')
    }
-   v.ref='';q('.ai75 [readonly]').hidden=true;aiStatus.textContent=''
+   v.ref='';request.hidden=true;request.value='';aiStatus.textContent='';status('')
    display();persist()
   }
   q('.record75').onclick=archive

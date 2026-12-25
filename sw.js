@@ -1,4 +1,4 @@
-const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'7.5-oficina-v2';
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'7.5-oficina-v3';
 const files=['index.html','eca.html','digital.html','ux.css','mentor.js','corretor.js','auditor-juridico.js','memoria.js','cebraspe.js','analista.js','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const items=await Promise.all(files.map(async url=>{
