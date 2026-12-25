@@ -1,9 +1,9 @@
-const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'6.3-ipad-v2';
-const files=['index.html','eca.html','digital.html','ux.css','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'7.0-mentor-v2';
+const files=['index.html','eca.html','digital.html','ux.css','mentor.js','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const items=await Promise.all(files.map(async url=>{
  const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
- if(!response.ok||response.redirected||url.endsWith('.html')&&!(await response.clone().text()).includes('Preparando Versão 6.3'))throw Error('Arquivo indisponível');
+ if(!response.ok||response.redirected||url.endsWith('.html')&&!(await response.clone().text()).includes('Preparando Versão 7.0'))throw Error('Arquivo indisponível');
  return response;
  }));
  const cache=await caches.open(cacheName);

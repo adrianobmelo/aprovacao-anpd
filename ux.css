@@ -90,3 +90,23 @@ html.focusUX .tools{top:calc(58px + env(safe-area-inset-top))}
 html.focusUX main{max-width:860px}
 html.focusUX #focusUX{background:var(--accent);color:white}
 @media(max-width:600px){html.focusUX .tools{position:static}}
+
+/* Mentor Estratégico */
+#mentor{margin:14px 0 20px;padding:clamp(14px,2.5vw,26px);background:var(--surface);border:1px solid var(--edge);border-radius:20px}
+.mentorTop,.nextMentor,.mentorReturn,#mentor li{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#mentor h2{font-size:22px;margin:0 0 2px}
+#mentor h3{font-size:21px;margin:4px 0 6px}
+#mentor select{min-height:46px;padding:8px 14px;background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:12px}
+.nextMentor{background:var(--soft);border-radius:14px;margin:16px 0 4px;padding:16px}
+.nextMentor>div,.mentorTop>div,#mentor li div{flex:1 1 190px;min-width:0}
+#mentor p{margin:0;font-size:16px}
+#mentor details,.night #mentor details{padding:0;margin:10px 0 0;border:0;background:transparent}
+#mentor summary{padding:10px 0;color:var(--link)}
+#mentor ol{list-style:none;margin:0 0 12px;padding:0}
+#mentor li{padding:14px 0;border-top:1px solid var(--edge)}
+#mentor li b,#mentor small{display:block}
+#mentor .mentorCheck{padding:4px;width:46px;border-radius:50%;border:1px solid var(--link)}
+#mentor .mentorCheck[aria-pressed=true]{background:var(--accent);color:#fff}
+.mentorReturn{border-bottom:1px solid var(--edge);margin-bottom:18px;padding-bottom:12px}
+.mentorReturn b{margin-right:auto}
+@media(max-width:550px){.nextMentor button{width:100%}#mentor li div{flex-basis:120px}.mentorReturn{gap:6px}.mentorReturn b{width:100%}.mentorReturn button{padding-inline:10px;font-size:15px}}
