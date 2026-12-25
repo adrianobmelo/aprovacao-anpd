@@ -156,3 +156,19 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 .chart75>div{display:grid;grid-template-columns:48px minmax(0,1fr) 58px;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
 .chart75 meter{width:100%;height:26px;accent-color:var(--accent)}
 @media(max-width:600px){.time75{position:static}.time75 button{padding-inline:10px}.writingReview .actions button{width:100%}}
+
+/* Revisão e consulta no iPad */
+.metrics78{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-block:14px}
+.metrics78 span,.comparison78{padding:12px;border:1px solid var(--edge);border-radius:12px;overflow-wrap:anywhere}
+.legalAudit select,.book select,.comparison78 select{max-width:100%;min-height:46px;font-size:1rem;display:block;margin:8px 0}
+.audit78,.comparison78,.recall78{overflow-wrap:anywhere}
+.audit78 small,.comparison78 small{display:block;margin:10px 0}
+.memoryPanel button,.recall78 button,.audit78 button,.legalAudit summary,.memoryPanel summary{min-height:46px}
+.recall78 [hidden]{display:none!important}
+.mark78{display:inline-block;border-radius:8px;font-weight:700;line-height:1.45;padding:4px 9px;margin:3px 0;font-size:.92rem}
+.mark78.ok{color:#11563b;background:#d5f5e5}
+.mark78.check{color:#644500;background:#fff0b9}
+.mark78.court{color:#11477a;background:#d7ebff}
+.mark78.out{color:#822525;background:#ffdddd}
+.mark78.past{color:#883900;background:#ffe0c4}
+.mark78.pending{color:#394250;background:#e6ebf2}

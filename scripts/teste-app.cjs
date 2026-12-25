@@ -111,6 +111,7 @@ const assert=require('node:assert/strict')
  const next=p.locator('.nextMentor')
  await p.locator('#mentor select').selectOption('30')
  assert.match(await next.innerText(),/ECA Digital/)
+ assert.doesNotMatch(await next.innerText(),/Invalid Date|Data inválida/i)
  await next.locator('button').click()
  await p.locator('.mentorReturn').waitFor({timeout:5500})
  assert.match(p.url(),/eca.html/)
@@ -189,16 +190,66 @@ const assert=require('node:assert/strict')
    assert.ok(await p.locator('main a[href*="cebraspe.org.br"]').count()>0)
   }
  }
- // Revisão adaptativa com relógio determinístico e armazenamento de teste.
- const memory=await p.evaluate(()=>{
-  const n=1000000000,a=memoriaANPD.schedule(null,2,n),b=memoriaANPD.schedule(a,2,n),c=memoriaANPD.schedule(b,0,n),e=memoriaANPD.schedule(b,1,n)
-  return [a.level,a.due-n,b.level,b.due-n,c.level,c.due-n,e.level,e.due-n]
+ // Revisão por artigo, prioridade e migração com relógio controlado.
+ const memory=await p.evaluate(async()=>{
+  const m=memoriaANPD,n=1000000000,day=86400000
+  const check=(ok,msg)=>{if(!ok)throw Error(msg)}
+  const grades=[0,1,2,3].map(g=>m.schedule(null,g,n))
+  const intervals=grades.map(g=>m.schedule(grades[2],g.grade,n+3*day).due)
+  check(intervals.every((v,i)=>!i||v>intervals[i-1]),'ordem dos intervalos após lembrança boa')
+  const exam=Date.parse('2027-04-18T00:00:00-03:00')
+  check(m.schedule(null,3,exam-2*day).due===exam-day,'véspera')
+  check(m.schedule(null,3,exam).due>exam,'após prova')
+  localStorage.setItem('anpd-memoria-v1',JSON.stringify({'0:3':{due:n}}))
+  const legacy={review:[{id:3,time:n+day},{id:3,time:n-10,ok:true}]}
+  m.init(legacy)
+  check(m.entries(0,legacy,n).length===5&&legacy.memory78['1'].due===n,'migração por artigo')
+  const other={review:legacy.review}
+  m.init(other,false)
+  check(other.memory78['1'].due===n+day,'importação isolada')
+  localStorage.removeItem('anpd-memoria-v1')
+  check(!m.valid({memory78:{'55-B':{due:n}}})&&!m.valid({memory78:{1:{due:'x'}}}),'cópia inválida')
+  check(!m.cardId(103)&&m.cardId(111)==='Q111','separar histórico e treino misto')
+  const urgent=m.schedule(null,0,n,3)
+  check(m.entries(0,{memory78:{2:{due:n-1000},1:urgent}},n+600000)[0].strong,'erro com certeza')
+  d.memory78={1:{due:n}}
+  save();page(5)
+  return grades.map(g=>g.due-n)
  })
- assert.deepEqual(memory,[0,86400000,1,259200000,0,86400000,0,259200000])
- await p.evaluate(()=>{d.review=[{id:3,time:Date.now()-1000}];save();localStorage.removeItem('anpd-memoria-v1');page(5)})
+ assert.deepEqual(memory,[600000,86400000,259200000,604800000])
  await p.getByRole('button',{name:'Iniciar revisão',exact:true}).click()
+ assert.equal(await p.locator('.memoryPanel').count(),0)
+ assert.equal(await p.locator('#answer78').isVisible(),false)
+ await p.getByRole('button',{name:'Conferir resposta',exact:true}).click()
  await p.getByRole('button',{name:'Lembrei bem',exact:true}).click()
  assert.match(await p.locator('.memoryPanel').innerText(),/Sem revisões vencidas/)
+ assert.ok(await p.evaluate(async()=>{
+  const copy=JSON.parse(localStorage.getItem(key)),due=copy.memory78[1].due
+  d.memory78={}
+  await restore({files:[new File([JSON.stringify(copy)],'backup.json')]})
+  return d.memory78[1]?.due===due&&due>Date.now()
+ }))
+ for(const [name,count] of [['LGPD',81],['Direito Digital',53],['ECA Digital',86],['LGPD',81]]){
+  if(await p.evaluate(()=>memoriaANPD.current())!==['LGPD','ECA Digital','Direito Digital'].indexOf(name))await openCourse(name)
+  assert.equal(await p.evaluate(()=>{
+   page(6)
+   const a=auditorANPD,m=memoriaANPD
+   if(readings.some(row=>m.cardId(row[8])!==row[0]))throw Error('referência de questão')
+   if(a.assess({...shelf[0],body:shelf[0].body+'x'}).checked)throw Error('texto alterado')
+   if(m.current()===2){
+    if(!$('.book').innerText.includes('Direito Digital')||$('#norma').options.length!==11)throw Error('normas')
+    $('#norma').value='M';$('#state78').value='court';lookupLaw()
+    if($('#resultsLaw').children.length!==1||!a.notice('M19').includes('Tema 987'))throw Error('STF')
+    if(!a.comparison(0).includes('histórico'))throw Error('gabarito digital')
+   }else if(m.current()===0){
+    $('#state78').value='out';lookupLaw()
+    if($('#resultsLaw').children.length!==8||a.notice('55-B').includes('Praticar'))throw Error('histórico LGPD')
+    if(!a.comparison(0).includes('histórico'))throw Error('gabarito LGPD')
+   }
+   return shelf.filter(x=>a.assess(x).checked).length
+  }),count)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ }
  // Auditoria local com registros fictícios.
  const audit=await p.evaluate(()=>auditorANPD.inspect([{id:'1',row:['1','Vetado'],head:''},{id:'2',row:['2','Conceitos'],head:''}]))
  assert.equal(audit.length,1)
