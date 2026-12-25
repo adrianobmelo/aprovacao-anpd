@@ -230,7 +230,7 @@ const assert=require('node:assert/strict')
   await restore({files:[new File([JSON.stringify(copy)],'backup.json')]})
   return d.memory78[1]?.due===due&&due>Date.now()
  }))
- for(const [name,count] of [['LGPD',81],['Direito Digital',53],['ECA Digital',86],['LGPD',81]]){
+ for(const [name,count] of [['LGPD',81],['Direito Digital',93],['ECA Digital',95],['LGPD',81]]){
   if(await p.evaluate(()=>memoriaANPD.current())!==['LGPD','ECA Digital','Direito Digital'].indexOf(name))await openCourse(name)
   assert.equal(await p.evaluate(()=>{
    page(6)
@@ -247,6 +247,8 @@ const assert=require('node:assert/strict')
     if($('#resultsLaw').children.length!==8||a.notice('55-B').includes('Praticar'))throw Error('histórico LGPD')
     if(!a.comparison(0).includes('histórico'))throw Error('gabarito LGPD')
    }
+   if(m.current()===2&&(!a.notice('P11').includes('§ 4º vetado')||!a.notice('P11').includes('9126115')||!a.notice('C20').includes('ADI 4815')||!a.caution(2,'G20')))throw Error('ressalvas digitais')
+   if(m.current()===1&&(!a.notice('L35').includes('§ 7º vetado')||a.assess(recordOf('D53')).inactive))throw Error('ressalvas ECA')
    const count=shelf.filter(x=>a.assess(x).checked).length
    m.start(readings[0][0]);m.reveal()
    if(!$('#answer78 .statText').textContent.includes('Art. 1')||$('#answer78').hidden)throw Error('lei seca offline')
