@@ -49,13 +49,13 @@ function plan(data=context()){
   items.push({id,s:x.s,kind,title,reason,minutes,next:x.next,proposal:kind==='write'?x.writing?.id:undefined})
   left-=minutes
  }
- const due=data.filter(x=>x.due.length).sort((a,b)=>a.due[0].time-b.due[0].time)
+ const due=data.filter(x=>x.due.length).sort((a,b)=>memoriaANPD.sort(a.due[0],b.due[0]))
  const errors=data.filter(x=>x.errors).sort((a,b)=>b.errors-a.errors)
  const learning=data.filter(x=>x.next)
  const first=learning[0]||data[0]
  const why=x=>x.n>=5?'Saldo de '+x.net+' nos últimos '+x.n+' itens.':'Prioridade por avanço no curso e rodízio diário.'
  const study=x=>add(x,'lesson',(x.resume?'Retomar':'Estudar')+' aula '+String(x.next-2).padStart(2,'0'),(x.resume?'Continue do ponto em que parou. ':'Comece pela lei seca. ')+why(x),state.minutes<45?15:35)
- for(const x of due)add(x,'review','Revisar de memória',x.due.length+' pendente(s). Comece pela revisão mais antiga, de '+new Date(x.due[0].time).toLocaleDateString('pt-BR')+'.',Math.min(15,x.due.length*5))
+ for(const x of due)add(x,'review','Revisar de memória',x.due.length+' pendente(s). Comece pelo cartão de maior risco, agendado para '+new Date(x.due[0].due).toLocaleDateString('pt-BR')+'.',Math.min(15,Math.ceil(x.due.length/5)*5))
  for(const x of errors)add(x,'errors','Refazer itens pendentes',x.errors+' no caderno. Explique a causa de cada erro.',Math.min(15,x.errors*5))
  const target=data.filter(x=>x.writing).sort((a,b)=>a.writing.n-b.writing.n)[0]
  if(target&&left>=15)add(target,'write','Reescrever · '+target.writing.title,'Última estimativa '+target.writing.n.toFixed(2).replace('.',',')+'/20. '+target.writing.reason,25)
