@@ -127,3 +127,5 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 .memoryPanel{padding:20px;background:var(--surface);border:1px solid var(--edge);border-radius:16px;margin:12px 0}.memoryPanel small{display:block;margin-bottom:12px}
 
 .legalAudit{padding:20px;border:1px solid var(--edge);border-radius:16px;background:var(--surface);margin:14px 0}.legalAudit small{display:block;margin-bottom:10px}.auditLink{margin-top:10px}
+
+.writingReview{padding:20px;border:1px solid var(--edge);border-radius:16px;background:var(--surface);margin:16px 0}.writingReview label{display:flex;gap:12px;align-items:center;background:transparent;color:var(--ink);font-weight:400}.writingReview input{flex:none}
