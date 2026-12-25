@@ -10,6 +10,20 @@ const assert=require('node:assert/strict')
  await p.goto('http://127.0.0.1:8765/')
  await p.waitForSelector('nav button',{timeout:8000})
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+ async function checkUX(name){
+   await p.locator('.subjects [aria-current]').waitFor({timeout:5000})
+   assert.equal((await p.locator('.subjects [aria-current]').innerText()).trim(),name)
+   assert.equal(await p.locator('.hero .progress').count(),1)
+   for(const width of [320,390,768,1280]){
+     await p.setViewportSize({width,height:900})
+     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflow '+width)
+     assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.subjects button')].every(b=>b.offsetHeight>=44)&&getComputedStyle(document.querySelector('.subjects')).display==='grid'),name+' css')
+   }
+   await p.setViewportSize({width:820,height:1180})
+ }
+ await checkUX('LGPD')
+ await p.locator('#sizeUX').click()
+ await p.getByText('Claro / escuro',{exact:true}).click()
  const result=await p.evaluate(async()=>{
  const check=(ok,m)=>{if(!ok)throw Error(m)}
  const backup5={done:{},counts:{},history:[1],errors:[],review:[],notes:'teste',hours:1,draft:'texto',library:{'5':{note:'lei',marks:[]}},mapNotes:{'0-0':'mapa'},run:{ids:[0,1],j:0,total:0}}
@@ -48,6 +62,8 @@ const assert=require('node:assert/strict')
  }
  await openCourse('Direito Digital')
  await p.waitForURL('**/digital.html',{timeout:5000})
+ await checkUX('Direito Digital')
+ assert.equal(await p.locator('#sizeUX').getAttribute('aria-pressed'),'true')
  const digital=await p.evaluate(async()=>{
    const check=(ok,m)=>{if(!ok)throw Error(m)}
    const original=localStorage.getItem('anpd-1')
@@ -76,6 +92,7 @@ const assert=require('node:assert/strict')
  assert.equal(digital,24)
  await openCourse('ECA Digital')
  await p.waitForURL('**/eca.html',{timeout:5000})
+ await checkUX('ECA Digital')
  assert.equal(await p.evaluate(()=>course.length),19)
  await openCourse('LGPD')
  await p.waitForURL('http://127.0.0.1:8765/',{timeout:5000})
