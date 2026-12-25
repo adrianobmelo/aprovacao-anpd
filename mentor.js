@@ -58,7 +58,7 @@ function plan(data=context()){
  for(const x of due)add(x,'review','Revisar de memória',x.due.length+' pendente(s). Comece pela revisão mais antiga, de '+new Date(x.due[0].time).toLocaleDateString('pt-BR')+'.',Math.min(15,x.due.length*5))
  for(const x of errors)add(x,'errors','Refazer itens pendentes',x.errors+' no caderno. Explique a causa de cada erro.',Math.min(15,x.errors*5))
  if(learning.length)study(first)
- const practice=x=>add(x,'practice','Treinar certo ou errado',why(x)+' '+x.stats.advice,25)
+ const practice=x=>add(x,'practice','Cebraspe · treino autoral',why(x)+' '+x.stats.advice,25)
  practice(first)
  if(state.minutes>=90)add(first,'write','Escrever uma resposta','Defenda uma tese e justifique com o dispositivo estudado.',25)
  for(const x of learning.slice(1))study(x)
@@ -77,6 +77,7 @@ function openBlock(t){
  if(t.s!==current){location.assign(subjects[t.s][2]+'#mentor-'+t.id);return}
  active=t
  if(t.kind==='lesson')lesson(t.next)
+ else if(t.kind==='practice')especialistaCE.recommend()
  else if(t.kind==='errors'&&d.errors.length&&!d.run)start(2)
  else page({review:5,errors:3,practice:3,write:4}[t.kind])
 }
