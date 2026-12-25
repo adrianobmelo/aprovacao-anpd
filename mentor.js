@@ -109,6 +109,8 @@ function render(){
  '<details '+(expanded?'open':'')+'><summary>Plano diário · '+state.done.length+' de '+all.length+' blocos</summary><ol>'+all.map(row).join('')+'</ol><small>Marque cada bloco após estudar. Os minutos são estimativas. O plano prioriza revisões vencidas, erros, aulas e prática. Ele se ajusta ao voltar ao início e recomeça a cada dia. O tempo escolhido é um limite e fica salvo neste dispositivo. Se houver um treino aberto, termine-o antes de iniciar outro.</small></details>'+
  (warning?'<p role="alert">Não foi possível acessar todos os dados locais. Confira o armazenamento do navegador.</p>':'')
  box.insertAdjacentHTML('beforeend',analistaANPD.panel(rows,performanceOpen))
+ box.insertAdjacentHTML('beforeend','<button class="auditLink">Consultar Auditor Jurídico</button>')
+ box.querySelector('.auditLink').onclick=()=>page(6)
  box.querySelector('select').onchange=e=>{state.minutes=Number(e.target.value);saveMentor();render()}
  if(first)box.querySelector('.nextMentor button').onclick=()=>openBlock(first)
  box.querySelectorAll('li').forEach((li,i)=>{
