@@ -60,6 +60,11 @@ const assert=require('node:assert/strict')
    }
    library();$('#findLaw').value='Art. 16-L';lookupLaw()
    check(document.querySelectorAll('.entry').length===1 && $('#resultsLaw').innerText.includes('Presunção relativa'),'busca')
+   realBank()
+   check(document.querySelectorAll('.officialEntry').length===35,'acervo real')
+   check(officialItems.every(x=>recordOf(x[3])&&officialSources[x[0]][1].startsWith('https://cdn.cebraspe.org.br/')),'fontes')
+   markOfficial(0,0);check($('#respReal0').innerText.includes('Acerto'),'correção')
+   markOfficial(0,-1);check(!d.official[officialKey(0)],'refazer')
    journal('M19').note='STF';lesson(3,0);inlineAnswer(0,2)
    const saved=localStorage.getItem(key)
    journal('M19').note=''
