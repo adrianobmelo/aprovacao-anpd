@@ -199,6 +199,13 @@ const assert=require('node:assert/strict')
  await p.getByRole('button',{name:'Iniciar revisão',exact:true}).click()
  await p.getByRole('button',{name:'Lembrei bem',exact:true}).click()
  assert.match(await p.locator('.memoryPanel').innerText(),/Sem revisões vencidas/)
+ // Auditoria local com registros fictícios.
+ const audit=await p.evaluate(()=>auditorANPD.inspect([{id:'1',row:['1','Vetado'],head:''},{id:'2',row:['2','Conceitos'],head:''}]))
+ assert.equal(audit.length,1)
+ assert.equal(audit[0].flag,'Vetado')
+ await p.evaluate(()=>page(6))
+ await p.locator('.legalAudit').waitFor({timeout:5000})
+ assert.match(await p.locator('.legalAudit').innerText(),/fonte oficial/)
  assert.deepEqual(errors,[])
  console.log('OK • migração, grifos, navegação, treino, notas e recarga offline',result)
  } finally {await browser.close()}
