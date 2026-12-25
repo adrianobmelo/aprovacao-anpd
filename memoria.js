@@ -87,7 +87,7 @@ const memoriaANPD=(()=>{
  function queue(s,data,now){
   return Object.entries(migrate(s,data)).filter(([id,c])=>validDate(c?.due)&&(active[s].has(id)||s===0&&/^Q\d+$/.test(id))).map(([id,c])=>{
    const r=c.s?recall(c,now):null
-   const risk=(c.strongError?3:0)+(c.grade===0?2:0)+(r===null?0.1:1-r)+Math.min(2,Math.max(0,(now-c.due)/day)/7)
+   const risk=(auditorANPD.caution(s,id)?0.05:0)+(c.strongError?3:0)+(c.grade===0?2:0)+(r===null?0.1:1-r)+Math.min(2,Math.max(0,(now-c.due)/day)/7)
    return {id,due:c.due,r,risk,stable:c.s>=21&&r>=.9&&c.grade>=2,grade:c.grade,strong:c.strongError}
   })
  }
@@ -105,7 +105,7 @@ const memoriaANPD=(()=>{
    btn('Atualizar agenda','page(5)')+(later.length?'<p>Próxima · '+safe(title(later[0].id))+' · '+date(later[0].due)+'</p>':'')+
    '<div class="metrics78">'+['Retenção estimada · '+rate,stable+' consolidados',(all.length-stable)+' em aprendizagem',atRisk+' em risco'].map(t=>'<span>'+t+'</span>').join('')+'</div>'+
    '<details><summary>Como a agenda funciona</summary><p>FSRS-5 com pesos padrão. Estimativa sobre '+rated.length+' cartões avaliados. A meta é 90%. Consolidado exige estabilidade de 21 dias, boa lembrança e estimativa na meta. Risco inclui esquecimento ou estimativa abaixo da meta.</p><p>Erros e brancos voltam em 10 minutos. Erros com certeza têm prioridade. A primeira lembrança agenda 1, 3 ou 7 dias, com ajuste para a véspera da prova prevista em 18/04/2027.</p></details>'+
-   (all.length?'<details><summary>Agenda por artigo e item</summary>'+due.concat(later).map(c=>'<p>'+safe(title(c.id))+' · '+date(c.due)+(c.strong?' · Erro com certeza':c.grade===0?' · Reaprender':'')+'</p>').join('')+'</details>':'<p>Conclua uma aula ou responda a uma questão para começar.</p>')+'</section>'
+   (all.length?'<details><summary>Agenda por artigo e item</summary>'+due.concat(later).map(c=>'<p>'+safe(title(c.id))+(auditorANPD.caution(s,c.id)?' · Atenção jurídica':'')+' · '+date(c.due)+(c.strong?' · Erro com certeza':c.grade===0?' · Reaprender':'')+'</p>').join('')+'</details>':'<p>Conclua uma aula ou responda a uma questão para começar.</p>')+'</section>'
  }
  let selected=null
  function start(id=entries(current(),d)[0]?.id){
