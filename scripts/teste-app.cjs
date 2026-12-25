@@ -247,7 +247,7 @@ const assert=require('node:assert/strict')
     if($('#resultsLaw').children.length!==8||a.notice('55-B').includes('Praticar'))throw Error('histórico LGPD')
     if(!a.comparison(0).includes('histórico'))throw Error('gabarito LGPD')
    }
-   if(m.current()===2&&(!a.notice('P11').includes('§ 4º vetado')||!a.notice('C20').includes('ADI 4815')||!a.caution(2,'G20')))throw Error('ressalvas digitais')
+   if(m.current()===2&&(!a.notice('P11').includes('§ 4º vetado')||!a.notice('P11').includes('9126115')||!a.notice('C20').includes('ADI 4815')||!a.caution(2,'G20')))throw Error('ressalvas digitais')
    if(m.current()===1&&(!a.notice('L35').includes('§ 7º vetado')||a.assess(recordOf('D53')).inactive))throw Error('ressalvas ECA')
    const count=shelf.filter(x=>a.assess(x).checked).length
    m.start(readings[0][0]);m.reveal()

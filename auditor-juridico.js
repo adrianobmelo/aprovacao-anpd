@@ -55,7 +55,7 @@ const auditorANPD=(()=>{
   const x=recordOf(id)
   if(!x)return ''
   const a=assess(x),s=memoriaANPD.current()
-  const extra=(s&&notes[id]?'<p><b>Para a prova</b> · '+safe(notes[id])+'</p>':'')+(s===2?precedent(id):'')+(s===2&&/^[BP]/.test(id)?'<p>Conferência de conteúdo. A fonte apresentou falhas de codificação nos acentos, sem confirmação literal desses caracteres.</p>':'')
+  const extra=(s&&notes[id]?'<p><b>Para a prova</b> · '+safe(notes[id])+'</p>':'')+(s===2?precedent(id):'')+(s===2&&/^[BP]/.test(id)?'<p>'+link('https://legis.senado.leg.br/norma/'+(id[0]==='B'?'413161/publicacao/15762397':'572571/publicacao/34620969'),'Conferência complementar · Senado')+(id==='P11'?' · '+link('https://legis.senado.leg.br/sdleg-getter/documento?disposition=inline&dm=9126115#page=2','§ 5º atualizado · Lei 14.318/2022'):'')+'</p>':'')
   const note=a.inactive?'<p>'+safe(x.row[1])+'. Apenas para consulta histórica. Excluído da agenda.</p>':
    (a.tags.includes('check')&&!notes[id]?'<p>Há alteração ou ressalva. Confira a redação de cada inciso, incluindo vetos e revogações parciais.</p>':'')+
    (a.tags.includes('past')?'<p>Questões antigas podem usar nomenclatura anterior. Compare os arts. 5º, XIX, e 55-A com a Lei 15.352/2026.</p>':'')+
