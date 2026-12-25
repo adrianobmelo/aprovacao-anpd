@@ -64,3 +64,29 @@ main{padding-top:16px}
 }
 @media(prefers-reduced-motion:no-preference){.hero svg{animation:arrive .35s ease-out}button{transition:background-color .15s,box-shadow .15s}@keyframes arrive{from{opacity:0;transform:translateY(8px)}}}
 @media print{header,.system,.subjects,.tools,.hero svg{display:none}main{width:100%}}
+/* iPad em retrato, paisagem e janelas divididas */
+body{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+header{padding-top:env(safe-area-inset-top)}
+button,summary,.check{touch-action:manipulation;min-height:44px}
+input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:max(16px,1em)}
+textarea{scroll-margin-block:90px}
+.read,.statText{line-height:1.78}
+.statText{max-width:62ch}
+.tools{background:var(--surface);gap:6px;top:env(safe-area-inset-top)}
+.tools button{padding:11px 14px}
+@media(min-width:761px) and (max-width:1100px){
+header>div{flex-direction:column;gap:6px}
+nav{display:flex;flex-wrap:wrap;width:100%}
+nav button{font-size:15px;padding:9px 8px}
+.subjects button,.night .subjects button:not(.primary){min-height:52px}
+.metrics{gap:8px}.metrics article{padding:13px}.metrics small{font-size:14px}
+.system button{padding:10px 14px}
+}
+@media(min-width:1101px){nav{flex:1}nav button{padding-inline:9px}}
+@media(max-width:760px){.system #connection{display:block}.system #installInfo{flex-basis:70%;text-align:center}.system{justify-content:center}.system button{font-size:14px;padding:8px 10px}}
+html.focusUX header,html.focusUX .subjects,html.focusUX .system #connection,html.focusUX #installInfo:not(:has(button)){display:none}
+html.focusUX .system{position:sticky;top:0;background:var(--surface);margin:0 auto;width:100%;max-width:none;justify-content:center;padding:calc(5px + env(safe-area-inset-top)) 4px 5px;z-index:5;border-bottom:1px solid var(--edge)}
+html.focusUX .tools{top:calc(58px + env(safe-area-inset-top))}
+html.focusUX main{max-width:860px}
+html.focusUX #focusUX{background:var(--accent);color:white}
+@media(max-width:600px){html.focusUX .tools{position:static}}

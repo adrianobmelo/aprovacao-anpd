@@ -1,4 +1,4 @@
-const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'6.3-ux-v1';
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'6.3-ipad-v2';
 const files=['index.html','eca.html','digital.html','ux.css','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const items=await Promise.all(files.map(async url=>{

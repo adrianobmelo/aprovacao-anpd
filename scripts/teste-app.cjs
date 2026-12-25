@@ -14,14 +14,18 @@ const assert=require('node:assert/strict')
    await p.locator('.subjects [aria-current]').waitFor({timeout:5000})
    assert.equal((await p.locator('.subjects [aria-current]').innerText()).trim(),name)
    assert.equal(await p.locator('.hero .progress').count(),1)
-   for(const width of [320,390,768,1280]){
-     await p.setViewportSize({width,height:900})
+   for(const [width,height] of [[320,900],[507,1024],[768,1024],[1024,768],[820,1180],[1180,820]]){
+     await p.setViewportSize({width,height})
      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflow '+width)
      assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.subjects button')].every(b=>b.offsetHeight>=44)&&getComputedStyle(document.querySelector('.subjects')).display==='grid'),name+' css')
    }
    await p.setViewportSize({width:820,height:1180})
  }
  await checkUX('LGPD')
+ await p.locator('#focusUX').click()
+ assert.equal(await p.locator('header').isVisible(),false)
+ await p.locator('#focusUX').click()
+ assert.equal(await p.locator('header').isVisible(),true)
  await p.locator('#sizeUX').click()
  await p.getByText('Claro / escuro',{exact:true}).click()
  const result=await p.evaluate(async()=>{
