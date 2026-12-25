@@ -1,0 +1,134 @@
+// Mentor Estratégico • decisões locais, sem transmissão do histórico.
+;(()=>{
+const subjects=[
+ ['LGPD','anpd-1','./',13],
+ ['ECA Digital','anpd-eca-1','./eca.html',19],
+ ['Direito Digital','anpd-digital-1','./digital.html',24]
+]
+const current=subjects.findIndex(s=>s[1]===key)
+const budgets=[15,30,45,60,90,120,150,180,240]
+const storage='anpd-mentor-v1'
+const dateKey=()=>new Date().toLocaleDateString('pt-BR')
+const kindLabel={review:'Revisão',errors:'Caderno de erros',lesson:'Aula',practice:'Questões',write:'Discursiva'}
+let state={},warning=false,active=null
+function read(k){
+ try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch{warning=true;return {}}
+}
+function sync(){
+ const saved=read(storage)
+ const done=saved.day===dateKey()&&Array.isArray(saved.done)?saved.done.filter(t=>t&&Number.isInteger(t.s)&&subjects[t.s]&&Object.hasOwn(kindLabel,t.kind)&&Number.isInteger(t.minutes)&&t.minutes>0&&t.minutes<=240&&typeof t.id==='string'&&typeof t.title==='string'):[]
+ state={day:dateKey(),minutes:budgets.includes(saved.minutes)?saved.minutes:60,done}
+}
+function saveMentor(){
+ try{localStorage.setItem(storage,JSON.stringify(state))}catch{warning=true}
+}
+const spent=()=>state.done.reduce((sum,t)=>sum+t.minutes,0)
+function context(){
+ const day=new Date(),rotation=Math.floor(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())/86400000)%3
+ return subjects.map(([name,k,url,count],s)=>{
+  const data=s===current?d:read(k)
+  const done=data.done||{},ids=Array.from({length:count},(_,i)=>i+3)
+  const remaining=ids.filter(i=>!done[i])
+  const resume=remaining.includes(data.last)
+  const recent=(Array.isArray(data.attempts6)?data.attempts6:[]).filter(Array.isArray).slice(-20)
+  const net=recent.reduce((n,a)=>n+([-1,1].includes(a[1])?a[1]:0),0)
+  const due=(Array.isArray(data.review)?data.review:[]).filter(r=>r&&!r.ok&&r.time<=Date.now()).sort((a,b)=>a.time-b.time)
+  const errors=Array.isArray(data.errors)?data.errors.length:0
+  const rank=remaining.length/count+(resume ? .35 : 0)+(recent.length>=5?(1-net/recent.length)*.4:0)
+  return {name,s,due,errors,remaining,resume,next:resume?data.last:remaining[0],rank,net,n:recent.length,order:(s+3-rotation)%3}
+ }).sort((a,b)=>b.rank-a.rank||a.order-b.order)
+}
+function plan(){
+ const data=context(),items=[]
+ let left=state.minutes-spent()
+ function add(x,kind,title,reason,limit){
+  const id=x.s+'-'+kind
+  if(left<=0||state.done.some(t=>t.id===id))return
+  const minutes=Math.min(left,limit)
+  items.push({id,s:x.s,kind,title,reason,minutes,next:x.next})
+  left-=minutes
+ }
+ const due=data.filter(x=>x.due.length).sort((a,b)=>a.due[0].time-b.due[0].time)
+ const errors=data.filter(x=>x.errors).sort((a,b)=>b.errors-a.errors)
+ const learning=data.filter(x=>x.next)
+ const first=learning[0]||data[0]
+ const why=x=>x.n>=5?'Saldo de '+x.net+' nos últimos '+x.n+' itens.':'Prioridade por avanço no curso e rodízio diário.'
+ const study=x=>add(x,'lesson',(x.resume?'Retomar':'Estudar')+' aula '+String(x.next-2).padStart(2,'0'),(x.resume?'Continue do ponto em que parou. ':'Comece pela lei seca. ')+why(x),state.minutes<45?15:35)
+ for(const x of due)add(x,'review','Revisar de memória',x.due.length+' pendente(s). Comece pela revisão mais antiga, de '+new Date(x.due[0].time).toLocaleDateString('pt-BR')+'.',Math.min(15,x.due.length*5))
+ for(const x of errors)add(x,'errors','Refazer itens pendentes',x.errors+' no caderno. Explique a causa de cada erro.',Math.min(15,x.errors*5))
+ if(learning.length)study(first)
+ const practice=x=>add(x,'practice','Treinar certo ou errado',why(x)+' Registre sua confiança antes de responder.',25)
+ practice(first)
+ if(state.minutes>=90)add(first,'write','Escrever uma resposta','Defenda uma tese e justifique com o dispositivo estudado.',25)
+ for(const x of learning.slice(1))study(x)
+ for(const x of data)if(x!==first)practice(x)
+ for(const x of data)if(x!==first||state.minutes<90)add(x,'write','Treinar discursiva','Escreva uma resposta curta e confira a fundamentação.',25)
+ return items
+}
+const main=document.querySelector('main')
+function finishBlock(t){
+ if(state.day!==dateKey()){sync();active=null;page(0);return}
+ if(!state.done.some(x=>x.id===t.id)&&spent()+t.minutes<=state.minutes)state.done.push(t)
+ saveMentor();active=null;if(main.querySelector('#mentor'))render();else page(0)
+}
+function openBlock(t){
+ if(state.day!==dateKey()){sync();render();return}
+ if(t.s!==current){location.assign(subjects[t.s][2]+'#mentor-'+t.id);return}
+ active=t
+ if(t.kind==='lesson')lesson(t.next)
+ else if(t.kind==='errors'&&d.errors.length&&!d.run)start(2)
+ else page({review:5,errors:3,practice:3,write:4}[t.kind])
+}
+function render(){
+ const home=main.querySelector('.hero')
+ if(!home){
+  if(active&&!main.querySelector('.mentorReturn')){
+   const bar=document.createElement('div')
+   bar.className='mentorReturn'
+   bar.innerHTML='<b>'+kindLabel[active.kind]+' · '+active.minutes+' min</b><button>Voltar ao plano</button><button class="primary">Concluir bloco</button>'
+   bar.children[1].onclick=()=>page(0)
+   bar.children[2].onclick=()=>finishBlock(active)
+   main.prepend(bar)
+  }
+  return
+ }
+ active=null
+ let box=main.querySelector('#mentor')
+ if(!box){box=document.createElement('section');box.id='mentor';box.setAttribute('aria-label','Mentor Estratégico');home.before(box)}
+ const tasks=plan(),all=state.done.concat(tasks)
+ const first=tasks[0]
+ const row=(t,i)=>'<li><button class="mentorCheck" aria-pressed="'+(i<state.done.length)+'" aria-label="'+(i<state.done.length?'Desmarcar':'Concluir')+' bloco '+(i+1)+'">'+(i<state.done.length?'✓':i+1)+'</button><div><small>'+subjects[t.s][0]+' · '+t.minutes+' min</small><b>'+safe(t.title)+'</b>'+(i<state.done.length?'':('<small>'+t.reason+'</small>'))+'</div>'+(i<state.done.length?'':'<button class="goMentor">Abrir</button>')+'</li>'
+ const expanded=box.querySelector('details')?.open
+ box.innerHTML='<div class="mentorTop"><div><h2>Mentor Estratégico</h2><small>'+state.day+' · '+spent()+' de '+state.minutes+' min planejados concluídos</small></div><select aria-label="Tempo disponível hoje">'+budgets.map(m=>'<option '+(m===state.minutes?'selected ':'')+(m<spent()?'disabled ':'')+'value="'+m+'">'+m+' min</option>').join('')+'</select></div>'+
+ (first?'<div class="nextMentor"><div><small>Próximo bloco · '+first.minutes+' min</small><h3>'+subjects[first.s][0]+' · '+first.title+'</h3><p>'+first.reason+'</p></div><button class="primary">Iniciar bloco</button></div>':'<p role="status">Plano de hoje concluído. Revise suas anotações ou encerre por hoje.</p>')+
+ '<details '+(expanded?'open':'')+'><summary>Plano diário · '+state.done.length+' de '+all.length+' blocos</summary><ol>'+all.map(row).join('')+'</ol><small>Marque cada bloco após estudar. Os minutos são estimativas. O plano prioriza revisões vencidas, erros, aulas e prática. Ele se ajusta ao voltar ao início e recomeça a cada dia. O tempo escolhido fica salvo neste dispositivo.</small></details>'+
+ (warning?'<p role="alert">Não foi possível acessar todos os dados locais. Confira o armazenamento do navegador.</p>':'')
+ box.querySelector('select').onchange=e=>{state.minutes=Number(e.target.value);saveMentor();render()}
+ if(first)box.querySelector('.nextMentor button').onclick=()=>openBlock(first)
+ box.querySelectorAll('li').forEach((li,i)=>{
+  li.firstChild.onclick=()=>{
+   if(i>=state.done.length)return finishBlock(all[i])
+   state.done.splice(i,1);saveMentor();render()
+  }
+  const go=li.querySelector('.goMentor')
+  if(go)go.onclick=()=>openBlock(all[i])
+ })
+}
+sync()
+new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.id!=='mentor'&&n.className!=='mentorReturn')))render()}).observe(main,{childList:true})
+render()
+if(location.hash.startsWith('#mentor-')){
+ const task=plan().find(t=>t.s===current&&'#mentor-'+t.id===location.hash)
+ window.history.replaceState(null,'',location.pathname+location.search)
+ if(task)openBlock(task)
+}
+function refresh(){
+ if(document.hidden)return
+ if(state.day!==dateKey()||!warning)sync()
+ if(main.querySelector('.hero'))render()
+}
+window.addEventListener('pageshow',refresh)
+window.addEventListener('storage',refresh)
+document.addEventListener('visibilitychange',refresh)
+setInterval(()=>{if(state.day!==dateKey())refresh()},30000)
+})()
