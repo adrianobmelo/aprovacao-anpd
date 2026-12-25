@@ -35,10 +35,10 @@ const auditorANPD=(()=>{
  function panel(){
   const records=shelf.map(assess)
   const counts=Object.fromEntries(Object.keys(labels).map(k=>[k,records.filter(r=>r.tags.includes(k)).length]))
-  return '<section class="legalAudit"><h2>Auditor Jurídico</h2><p>'+counts.ok+' de '+records.length+' textos conferidos · '+counts.pending+' pendentes</p>'+
+  return '<section class="legalAudit"><h2>Auditor Jurídico</h2><p>'+counts.ok+' de '+records.length+' textos conferidos com a fonte oficial · '+counts.pending+' pendentes</p><small>A marca de texto conferido não certifica vigência nem gabarito.</small>'+
    '<label>Filtrar por situação <select id="state78" onchange="lookupLaw()"><option value="">Todos os registros</option>'+
    Object.keys(labels).filter(k=>counts[k]).map(k=>'<option value="'+k+'">'+labels[k]+' ('+counts[k]+')</option>').join('')+'</select></label>'+
-   '<details><summary>Fontes e limites do edital</summary><p>Comparação de texto com a fonte oficial em 25/12/2026. Os filtros podem se sobrepor. A conferência não valida vigência, comentários nem gabaritos. Os links externos exigem internet e podem mostrar redação posterior.</p>'+
+   '<details><summary>Fontes e limites do edital</summary><p>Comparação de texto com a fonte oficial em 25/12/2026. Os filtros podem se sobrepor. Os comentários são didáticos. Os links externos exigem internet e podem mostrar redação posterior.</p>'+
    '<p>Legislação em vigor até 21/12/2026. Normas fora de vigor só entram se expressamente previstas. Para jurisprudência dos tribunais superiores, observe a publicação até 30 dias antes da prova, ou seja, 19/03/2027 se mantida a data de 18/04/2027.</p>'+
    link(edital,'Edital de abertura · 16.32 a 16.33.1 e item 17')+'</details></section>'
  }

@@ -221,6 +221,7 @@ const assert=require('node:assert/strict')
  assert.equal(await p.locator('.memoryPanel').count(),0)
  assert.equal(await p.locator('#answer78').isVisible(),false)
  await p.getByRole('button',{name:'Conferir resposta',exact:true}).click()
+ assert.ok((await p.locator('#answer78 .statText').textContent()).includes('Art. 1'))
  await p.getByRole('button',{name:'Lembrei bem',exact:true}).click()
  assert.match(await p.locator('.memoryPanel').innerText(),/Sem revisões vencidas/)
  assert.ok(await p.evaluate(async()=>{
@@ -246,7 +247,11 @@ const assert=require('node:assert/strict')
     if($('#resultsLaw').children.length!==8||a.notice('55-B').includes('Praticar'))throw Error('histórico LGPD')
     if(!a.comparison(0).includes('histórico'))throw Error('gabarito LGPD')
    }
-   return shelf.filter(x=>a.assess(x).checked).length
+   const count=shelf.filter(x=>a.assess(x).checked).length
+   m.start(readings[0][0]);m.reveal()
+   if(!$('#answer78 .statText').textContent.includes('Art. 1')||$('#answer78').hidden)throw Error('lei seca offline')
+   page(6)
+   return count
   }),count)
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  }

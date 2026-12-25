@@ -115,11 +115,16 @@ const memoriaANPD=(()=>{
   selected={id,open:false}
   show(5,'<section class="read recall78">'+tag('Recuperação ativa · '+safe(title(id)))+'<h1>'+safe(q?q[1]:current()!==0?'Certo ou errado? '+row[6].slice(2):row[2])+'</h1><p>Responda de memória antes de conferir.</p>'+
    btn('Conferir resposta','memoriaANPD.reveal()','primary')+'<div id="answer78" aria-live="polite" hidden><p>'+safe(q?(q[0]==='C'?'Certo. ':'Errado. ')+q[2]:(current()!==0?(row[6][0]==='C'?'Certo. ':'Errado. '):'')+row[4])+'</p>'+
-   (q?'':auditorANPD.notice(id,false))+'<h2>Como foi sua lembrança?</h2>'+act(...labels.map((label,g)=>btn(label,'memoriaANPD.grade('+g+')')))+'</div>'+btn('Voltar à agenda','page(5)')+'</section>')
+   (q?'':auditorANPD.notice(id,false)+'<details><summary>Conferir lei seca no app</summary><div class="statText">'+paint(id)+'</div></details>')+'<h2>Como foi sua lembrança?</h2>'+act(...labels.map((label,g)=>btn(label,'memoriaANPD.grade('+g+')')))+'</div>'+btn('Voltar à agenda','page(5)')+'</section>')
  }
  function reveal(){
   selected.open=true
   $('#answer78').hidden=false
+  $('#answer78').querySelectorAll('button').forEach((b,g)=>{
+   const next=schedule(d.memory78[selected.id],g)
+   b.innerHTML=labels[g]+'<br><small>'+date(next.due)+'</small>'
+   b.setAttribute('aria-label',labels[g])
+  })
   $('.recall78 .primary').hidden=true
  }
  function grade(g){
