@@ -1,9 +1,9 @@
-const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'7.2-cebraspe-v1';
-const files=['index.html','eca.html','digital.html','ux.css','mentor.js','cebraspe.js','analista.js','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'7.3-memoria-v1';
+const files=['index.html','eca.html','digital.html','ux.css','mentor.js','memoria.js','cebraspe.js','analista.js','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const items=await Promise.all(files.map(async url=>{
  const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
- if(!response.ok||response.redirected||url.endsWith('.html')&&!(await response.clone().text()).includes('Preparando Versão 7.2'))throw Error('Arquivo indisponível');
+ if(!response.ok||response.redirected||url.endsWith('.html')&&!(await response.clone().text()).includes('Preparando Versão 7.3'))throw Error('Arquivo indisponível');
  return response;
  }));
  const cache=await caches.open(cacheName);
