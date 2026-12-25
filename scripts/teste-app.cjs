@@ -165,6 +165,30 @@ const assert=require('node:assert/strict')
    return [a.total.n,a.total.net,a.recent.net,a.delta,a.highErrors,a.ignored,analistaANPD.analyze({history:[0]}).total.precision,analistaANPD.analyze({history:[1,-1]}).delta,JSON.stringify(sample)===before]
  })
  assert.deepEqual(metrics,[40,15,-5,-25,1,1,'—',null,true])
+ // Treino autoral, retomada e separação das fontes em modo offline.
+ for(const name of ['ECA Digital','Direito Digital','LGPD']){
+  if(name!=='ECA Digital')await openCourse(name)
+  await p.evaluate(()=>{if(d.run)end();page(3)})
+  await p.locator('.cePanel').waitFor({timeout:6000})
+  const before=await p.evaluate(()=>d.history.length)
+  await p.getByRole('button',{name:'Treino recomendado',exact:true}).click()
+  const ids=await p.evaluate(()=>d.run.ids)
+  assert.ok(ids.length>0&&ids.length<=5&&new Set(ids).size===ids.length)
+  await p.evaluate(()=>{especialistaCE.training(-1,10)})
+  assert.deepEqual(await p.evaluate(()=>d.run.ids),ids)
+  assert.equal(await p.locator('.ceTip').count(),0)
+  await p.getByRole('button',{name:'Em branco',exact:true}).click()
+  assert.equal(await p.locator('.ceTip').count(),1)
+  assert.equal(await p.evaluate(()=>d.history.length),before+1)
+  await p.evaluate(()=>{end();page(3)})
+  assert.ok(await p.evaluate(()=>especialistaCE.choose()>=0))
+  if(name==='ECA Digital')assert.match(await p.locator('.cePanel').innerText(),/apenas treino autoral/)
+  else {
+   await p.getByText('Artigos mais presentes no acervo',{exact:true}).click()
+   await p.locator('.cePanel details').last().locator('button').first().click()
+   assert.ok(await p.locator('main a[href*="cebraspe.org.br"]').count()>0)
+  }
+ }
  assert.deepEqual(errors,[])
  console.log('OK • migração, grifos, navegação, treino, notas e recarga offline',result)
  } finally {await browser.close()}
