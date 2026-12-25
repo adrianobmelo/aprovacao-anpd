@@ -20,9 +20,7 @@ const especialistaCE=(()=>{
  function training(mode=-1,size=5){
   if(d.run)return quiz()
   const pool=bank.map((_,i)=>i).filter(i=>valid(i)&&(mode<0||classify(bank[i][1])===mode))
-  const missed=new Set(d.errors)
-  const sure=new Set((d.attempts6||[]).filter(a=>a[1]===-1&&a[2]===3).map(a=>a[0]))
-  const rank=i=>missed.has(i)?(sure.has(i)?2:1):0
+  const rank=armadilhasCE.priority()
   const shift=d.history.length%Math.max(1,pool.length)
   const ids=pool.slice(shift).concat(pool.slice(0,shift)).sort((a,b)=>rank(b)-rank(a)).slice(0,size)
   if(!ids.length)return page(3)
@@ -31,7 +29,7 @@ const especialistaCE=(()=>{
  }
  function feedback(id){
   const [title,,tip]=patterns[classify(bank[id][1])]
-  return '<div class="ceTip"><b>Leitura do item · '+title+'</b><p>'+tip+'</p></div>'
+  return armadilhasCE.feedback(id)+'<div class="ceTip"><b>Leitura do item · '+title+'</b><p>'+tip+'</p></div>'
  }
  function ranking(){
   const lg=key==='anpd-1'
@@ -63,4 +61,88 @@ const especialistaCE=(()=>{
    '<details><summary>Treinar por tipo de enunciado</summary><p>Até cinco itens por bloco. Justifique sua marcação antes de conferir a resposta.</p>'+patterns.map(([title],i)=>counts[i]?'<button class="ceArticle" onclick="especialistaCE.training('+i+')">'+title+' · '+counts[i]+' no banco · '+groups[i].length+' pendentes</button>':'').join('')+'</details>'+frequency()+'</section>'
  }
  return {panel,feedback,training,provas,choose,recommend:()=>training(choose())}
+})()
+
+// Treino de leitura sobre o banco autoral existente. A primeira opção é a pista comentada.
+const armadilhasCE=(()=>{
+ const sets=[
+ [
+ [0,'em papel','Fichas','dados pessoais','O suporte é o detalhe em discussão. Compare com o item que limita a lei ao meio digital.'],
+ [1,'indireta','identificação','dado pessoal','Teste se o vínculo com a pessoa depende de identificação direta.'],
+ [4,'integra','encarregado','controlador','A função de interlocução foi confundida com a categoria de agente de tratamento.'],
+ [5,'sem alterar','Consultar','um cliente','Não confunda tratamento com modificação do registro.'],
+ [8,'tabela de correspondência acessível','Trocar nomes','matrículas','A tabela permite refazer o vínculo. Trocar o identificador não resolve a questão da reversibilidade.'],
+ [10,'exclusivamente','LGPD','tratamento','O advérbio exclui os registros físicos. Teste a frase com uma ficha em papel.'],
+ [11,'se permitir identificar','endereço IP','pessoa natural','A condição evita generalizar para todo endereço IP.'],
+ [14,'mesmo sem','coleta','armazenamento','A coleta já é uma operação. Guardar depois é outra etapa.']
+ ],
+ [
+ [0,'basta','sede','lei','O enunciado transforma a sede em critério suficiente. Confira os critérios de acesso no Brasil.'],
+ [2,'elimina','orientação familiar','fornecedor','O verbo troca a coexistência de deveres pela exclusão de um deles.'],
+ [3,'compatível','autonomia progressiva','proteção integral','Confira se os dois princípios realmente se excluem.'],
+ [5,'só nasce após','dever preventivo','primeira denúncia','O item transforma prevenção em reação à denúncia.'],
+ [7,'e sistemas','gestão','funcionalidades','Observe o segundo elemento da enumeração. Ele também integra a análise.'],
+ [8,'mera','autodeclaração','art. 9º','A questão é a suficiência da declaração isolada.'],
+ [11,'também','atribui','terminais','A palavra amplia o conjunto de responsáveis. Confira quem o artigo inclui.'],
+ [14,'exonera','loja','demais agentes','O item presume que o cumprimento de um dever libera todos os outros agentes.']
+ ],
+ [
+ [0,'somente','Marco Civil','relações','O termo exclui as demais relações abrangidas pelo Marco Civil.'],
+ [1,'incompatível','livre iniciativa','defesa do consumidor','A questão cria uma oposição entre fundamentos que podem coexistir.'],
+ [3,'de todos','Promover','objetivo legal','Uma expressão ampla pode reproduzir o objetivo legal. Evite marcar errado só por causa dela.'],
+ [4,'equivalentes','registros de conexão','acesso a aplicações','Compare o que cada registro documenta antes de equipará-los.'],
+ [6,'inclusive','pedido','registros','O termo estende a exclusão aos registros sujeitos a guarda obrigatória.'],
+ [10,'não afasta automaticamente','sede estrangeira','lei brasileira','Observe a negação e a ressalva. A sede por si só não encerra a análise.'],
+ [12,'Seis meses','prazo comum','art. 13','O prazo de acesso a aplicações foi transportado para a guarda de registros de conexão.'],
+ [13,'vedada','provisão de conexão','registros','Verifique a proibição na perspectiva de quem fornece a conexão.']
+ ]]
+ const rows=()=>sets[memoriaANPD.current()]
+ const find=id=>rows().find(row=>row[0]===id)
+ function priority(){
+  const sure=new Set()
+  for(const [id,v,c] of d.attempts6||[]){
+   if(v===-1&&c===3)sure.add(id)
+   else sure.delete(id)
+  }
+  const missed=new Set(d.errors)
+  return id=>missed.has(id)?sure.has(id)?2:1:0
+ }
+ function panel(){
+  const n=rows().filter(([id])=>d.errors.includes(id)).length
+  return '<section class="memoryPanel traps80"><h2>Especialista em Armadilhas Cebraspe</h2><p>Escolha o trecho decisivo e julgue o item. Só o julgamento vale pontos.</p><small>8 itens autorais comentados · '+n+' pendentes nesta disciplina</small>'+btn(d.run?'Retomar treino aberto':'Treinar armadilhas','armadilhasCE.start()','primary')+'</section>'
+ }
+ function start(){
+  if(d.run)return quiz()
+  const rank=priority(),ids=rows().map(r=>r[0])
+  const shift=(d.trapOffset80||0)%ids.length
+  d.run={ids:ids.slice(shift).concat(ids.slice(0,shift)).sort((a,b)=>rank(b)-rank(a)).slice(0,4),j:0,total:0,trap80:true}
+  d.trapOffset80=(shift+4)%ids.length
+  save();quiz()
+ }
+ function prompt(r){
+  if(r.trap80!==true)return ''
+  const row=find(r.ids[r.j])
+  if(!row)return ''
+  const offset=(row[0]+r.j)%3
+  return '<fieldset class="trapChoice"><legend>Qual trecho decide o julgamento?</legend>'+[0,1,2].map(i=>{
+   const n=(i+offset)%3
+   return '<button type="button" aria-pressed="'+(r.pick80===n)+'" onclick="armadilhasCE.pick('+n+')">'+safe(row[n+1])+'</button>'
+  }).join('')+'</fieldset>'
+ }
+ function pick(n){
+  if(!d.run?.trap80||d.run.a)return
+  d.run.pick80=n
+  save()
+  document.querySelectorAll('.trapChoice button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===find(d.run.ids[d.run.j])[n+1])))
+ }
+ function feedback(id){
+  const row=find(id)
+  if(!row)return ''
+  const q=bank[id][1],i=q.indexOf(row[1])
+  if(i<0)return ''
+  const status=d.run?.trap80&&d.run.ids[d.run.j]===id&&d.run.pick80!==undefined?(d.run.pick80===0?'Você identificou a pista. ':'Compare sua leitura com a pista sugerida. '):''
+  return '<div class="trapResult"><b>'+status+'Trecho decisivo</b><p>'+safe(q.slice(0,i))+'<mark>'+safe(row[1])+'</mark>'+safe(q.slice(i+row[1].length))+'</p><p>'+safe(row[4])+'</p></div>'
+ }
+ const valid=x=>(x.trapOffset80===undefined||[0,4].includes(x.trapOffset80))&&(!x.run||x.run.trap80===undefined||x.run.trap80===true&&Array.isArray(x.run.ids)&&x.run.ids.every(id=>find(id))&&[undefined,0,1,2].includes(x.run.pick80))
+ return {panel,start,prompt,pick,feedback,valid,priority,rows}
 })()
