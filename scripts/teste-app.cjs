@@ -144,10 +144,27 @@ const assert=require('node:assert/strict')
  await p.locator('.mentorReturn').waitFor({timeout:5500})
  assert.ok(await p.locator('.statText').count()>0)
  await p.getByRole('button',{name:'Voltar ao plano',exact:true}).click()
- await p.locator('#mentor summary').click()
+ await p.locator('#mentor details').first().locator('summary').click()
  await p.locator('.mentorCheck').first().click()
  await p.locator('.mentorCheck').first().click()
  assert.match(await p.locator('.mentorTop').innerText(),/0 de 30/)
+ const analyst=p.locator('#performanceANPD')
+ await analyst.locator('summary').click()
+ assert.equal(await analyst.locator('article').count(),3)
+ assert.match(await analyst.innerText(),/Saldo líquido/)
+ for(const width of [320,507,820,1180]){
+   await p.setViewportSize({width,height:1024})
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'analista '+width)
+ }
+ await p.locator('#mentor select').selectOption('45')
+ assert.equal(await analyst.locator('article').first().isVisible(),true)
+ const metrics=await p.evaluate(()=>{
+   const sample={history:[...Array(20).fill(1),...Array(10).fill(-1),...Array(5).fill(0),...Array(5).fill(1),null],attempts6:[[0,-1,3,100],[1,1,1,101]]}
+   const before=JSON.stringify(sample)
+   const a=analistaANPD.analyze(sample)
+   return [a.total.n,a.total.net,a.recent.net,a.delta,a.highErrors,a.ignored,analistaANPD.analyze({history:[0]}).total.precision,analistaANPD.analyze({history:[1,-1]}).delta,JSON.stringify(sample)===before]
+ })
+ assert.deepEqual(metrics,[40,15,-5,-25,1,1,'—',null,true])
  assert.deepEqual(errors,[])
  console.log('OK • migração, grifos, navegação, treino, notas e recarga offline',result)
  } finally {await browser.close()}
