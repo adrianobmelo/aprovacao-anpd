@@ -41,6 +41,45 @@ const assert=require('node:assert/strict')
  await p.reload();await ctx.setOffline(true);await p.reload()
  await p.getByRole('button',{name:'Estratégia',exact:true}).first().click({timeout:5000})
  assert.ok((await p.locator('main').innerText()).includes('204.00'))
+ // A nova disciplina deve funcionar mesmo sem rede e preservar os outros cursos.
+ const openCourse=async name=>{
+   await p.getByRole('button',{name,exact:true}).click({timeout:5000})
+   await p.waitForSelector('nav button',{timeout:5000})
+ }
+ await openCourse('Direito Digital')
+ await p.waitForURL('**/digital.html',{timeout:5000})
+ const digital=await p.evaluate(async()=>{
+   const check=(ok,m)=>{if(!ok)throw Error(m)}
+   const original=localStorage.getItem('anpd-1')
+   check(key==='anpd-digital-1'&&course.length===24&&bank.length===93,'disciplina')
+   check(new Set(shelf.map(x=>x.id)).size===93,'artigos distintos')
+   for(let i=0;i<7;i++)page(i)
+   for(const [i,c] of course.entries())for(const [j,row] of c[3].entries()){
+     lesson(i+3,j)
+     check(document.querySelector('.statText').textContent.length>20 && bank[row[8]][1]===row[6].slice(2),'aula '+i)
+   }
+   library();$('#findLaw').value='Art. 16-L';lookupLaw()
+   check(document.querySelectorAll('.entry').length===1 && $('#resultsLaw').innerText.includes('Presunção relativa'),'busca')
+   realBank()
+   check(document.querySelectorAll('.officialEntry').length===35,'acervo real')
+   check(officialItems.every(x=>recordOf(x[3])&&officialSources[x[0]][1].startsWith('https://cdn.cebraspe.org.br/')),'fontes')
+   markOfficial(0,0);check($('#respReal0').innerText.includes('Acerto'),'correção')
+   markOfficial(0,-1);check(!d.official[officialKey(0)],'refazer')
+   journal('M19').note='STF';lesson(3,0);inlineAnswer(0,2)
+   const saved=localStorage.getItem(key)
+   journal('M19').note=''
+   await restore({files:[new File([saved],'digital.json')]})
+   check(journal('M19').note==='STF'&&d.errors.includes(0),'backup digital')
+   check(original===localStorage.getItem('anpd-1'),'isolamento')
+   return course.length
+ })
+ assert.equal(digital,24)
+ await openCourse('ECA Digital')
+ await p.waitForURL('**/eca.html',{timeout:5000})
+ assert.equal(await p.evaluate(()=>course.length),19)
+ await openCourse('LGPD')
+ await p.waitForURL('http://127.0.0.1:8765/',{timeout:5000})
+ assert.equal(await p.evaluate(()=>d.writing6[0]),'redação')
  assert.deepEqual(errors,[])
  console.log('OK • migração, grifos, navegação, treino, notas e recarga offline',result)
  } finally {await browser.close()}
