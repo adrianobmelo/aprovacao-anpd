@@ -36,7 +36,7 @@ function context(){
   const due=memoriaANPD.entries(s,data)
   const errors=Array.isArray(data.errors)?data.errors.length:0
   const rank=remaining.length/count+(resume ? .35 : 0)+stats.weight
-  return {name,s,due,errors,remaining,resume,next:resume?data.last:remaining[0],rank,net,stats,n:recent.n,order:(s+3-rotation)%3}
+  return {writing:corretorANPD.priority(data,k),name,s,due,errors,remaining,resume,next:resume?data.last:remaining[0],rank,net,stats,n:recent.n,order:(s+3-rotation)%3}
  }).sort((a,b)=>b.rank-a.rank||a.order-b.order)
 }
 function plan(data=context()){
@@ -46,7 +46,7 @@ function plan(data=context()){
   const id=x.s+'-'+kind
   if(left<=0||state.done.some(t=>t.id===id))return
   const minutes=Math.min(left,limit)
-  items.push({id,s:x.s,kind,title,reason,minutes,next:x.next})
+  items.push({id,s:x.s,kind,title,reason,minutes,next:x.next,proposal:kind==='write'?x.writing?.id:undefined})
   left-=minutes
  }
  const due=data.filter(x=>x.due.length).sort((a,b)=>a.due[0].time-b.due[0].time)
@@ -57,13 +57,15 @@ function plan(data=context()){
  const study=x=>add(x,'lesson',(x.resume?'Retomar':'Estudar')+' aula '+String(x.next-2).padStart(2,'0'),(x.resume?'Continue do ponto em que parou. ':'Comece pela lei seca. ')+why(x),state.minutes<45?15:35)
  for(const x of due)add(x,'review','Revisar de memória',x.due.length+' pendente(s). Comece pela revisão mais antiga, de '+new Date(x.due[0].time).toLocaleDateString('pt-BR')+'.',Math.min(15,x.due.length*5))
  for(const x of errors)add(x,'errors','Refazer itens pendentes',x.errors+' no caderno. Explique a causa de cada erro.',Math.min(15,x.errors*5))
+ const target=data.filter(x=>x.writing).sort((a,b)=>a.writing.n-b.writing.n)[0]
+ if(target&&left>=15)add(target,'write','Reescrever · '+target.writing.title,'Última estimativa '+target.writing.n.toFixed(2).replace('.',',')+'/20. '+target.writing.reason,25)
  if(learning.length)study(first)
  const practice=x=>add(x,'practice','Cebraspe · treino autoral',why(x)+' '+x.stats.advice,25)
  practice(first)
- if(state.minutes>=90)add(first,'write','Escrever uma resposta','Defenda uma tese e justifique com o dispositivo estudado.',25)
+ if(!target&&state.minutes>=90)add(first,'write','Escrever uma resposta','Defenda uma tese e justifique com o dispositivo estudado.',25)
  for(const x of learning.slice(1))study(x)
  for(const x of data)if(x!==first)practice(x)
- for(const x of data)if(x!==first||state.minutes<90)add(x,'write','Treinar discursiva','Escreva uma resposta curta e confira a fundamentação.',25)
+ for(const x of data)if(!target&&(x!==first||state.minutes<90))add(x,'write','Treinar discursiva','Escreva uma resposta curta e confira a fundamentação.',25)
  return items
 }
 const main=document.querySelector('main')
@@ -77,6 +79,7 @@ function openBlock(t){
  if(t.s!==current){location.assign(subjects[t.s][2]+'#mentor-'+t.id);return}
  active=t
  if(t.kind==='lesson')lesson(t.next)
+ else if(t.kind==='write'&&current===0&&t.proposal!==undefined&&t.proposal!=='caso')write6(Number(t.proposal))
  else if(t.kind==='review')memoriaANPD.start()
  else if(t.kind==='practice')especialistaCE.recommend()
  else if(t.kind==='errors'&&d.errors.length&&!d.run)start(2)

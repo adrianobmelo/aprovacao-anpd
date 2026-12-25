@@ -128,4 +128,31 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 
 .legalAudit{padding:20px;border:1px solid var(--edge);border-radius:16px;background:var(--surface);margin:14px 0}.legalAudit small{display:block;margin-bottom:10px}.auditLink{margin-top:10px}
 
-.writingReview{padding:20px;border:1px solid var(--edge);border-radius:16px;background:var(--surface);margin:16px 0}.writingReview label{display:flex;gap:12px;align-items:center;background:transparent;color:var(--ink);font-weight:400}.writingReview input{flex:none}
+
+/* Oficina de discursivas • linhas de altura fixa para teclado e escrita do iPad */
+.sheet75{--lh:34px;display:grid;grid-template-columns:42px minmax(0,1fr);height:calc(20 * var(--lh) + 2px);max-height:62vh;max-height:62dvh;background:var(--surface);border:1px solid var(--edge);border-radius:14px;overflow:hidden;margin:12px 0}
+.largeText .sheet75{--lh:40px}
+.sheet75>div{overflow:hidden;white-space:pre;text-align:center;color:var(--link);background:var(--soft);font:600 14px/var(--lh) system-ui;user-select:none}
+.sheet75>div,.sheet75 textarea,.sheet75 #paper6{height:100%;min-height:0;min-width:0;margin:0;padding:0 8px;border:0;border-radius:0}
+.sheet75 textarea,.night .sheet75 textarea,.sheet75 #paper6{width:100%;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--edge) calc(var(--lh) - 1px) var(--lh)) local;color:var(--ink);resize:none;overflow:auto;white-space:pre;overflow-wrap:normal;font:18px/var(--lh) Georgia,serif}
+.largeText .sheet75 textarea,.largeText .sheet75 #paper6{font-size:22px}
+.sheet75:focus-within{outline:2px solid var(--link)}
+.time75,.marks75{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+.time75{position:sticky;top:env(safe-area-inset-top);background:var(--surface);border-bottom:1px solid var(--edge);padding:8px;z-index:2}
+.focusUX .time75{top:calc(56px + env(safe-area-inset-top))}
+.time75 label,.writingReview label,.night .time75 label,.night .writingReview label:not(.check){padding:4px 0;color:var(--ink);background:transparent;display:block;font-weight:500}
+.time75 output{font:700 21px system-ui;font-variant-numeric:tabular-nums;color:var(--link)}
+.time75 span,.writingReview .result75,.writingReview .msg75{color:var(--link);font-weight:650}
+.time75 input,.writingReview input[type=number]{width:82px;height:44px;border:1px solid var(--edge);border-radius:10px;background:var(--surface);color:var(--ink);padding:6px}
+.writingReview{margin:0 0 16px;padding:clamp(12px,2vw,24px);border-radius:16px;background:var(--surface);border:1px solid var(--edge)}
+.writingReview details{padding:12px;margin:10px 0}
+.writingReview .tick75,.night .writingReview label.tick75{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--edge)}
+.writingReview .tick75 input{width:24px;height:24px}
+.writingReview textarea{height:160px;min-height:110px;display:block;margin:10px 0}
+.writingReview [hidden]{display:none}
+.writingReview .marks75 label{flex:1 1 160px}
+.writingReview .marks75 input{display:block;width:100%;margin-top:6px}
+.writingReview .previous75{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+.chart75>div{display:grid;grid-template-columns:48px minmax(0,1fr) 58px;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.chart75 meter{width:100%;height:26px;accent-color:var(--accent)}
+@media(max-width:600px){.time75{position:static}.time75 button{padding-inline:10px}.writingReview .actions button{width:100%}}
