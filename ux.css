@@ -201,3 +201,11 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 #folha88 :is(textarea,input){font-size:16px;max-width:100%}
 @media(max-width:540px){#mentor .atalhos92{grid-template-columns:repeat(2,minmax(0,1fr))}#mentor input[type=search]{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#mentor *,#folha88 *{transition:none!important;animation:none!important}}
+
+#mapa84 .breve93{margin:10px 0 16px;padding:0 14px;border:1px solid var(--edge);border-left:4px solid var(--link);border-radius:12px;background:var(--surface);color:var(--ink)}
+#mapa84 .breve93 summary{color:var(--link);font-weight:700}
+#mapa84 .breve93 p{line-height:1.65;margin:8px 0 16px}
+#mapa84 .breve93 a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px;color:var(--link)}
+#mapa84 .breve93 button{min-width:85px;margin-right:8px}
+#mapa84 .breve93 button[aria-pressed=true]{background:#14566b;color:white}
+#mapa84 .breve93 [role=status]:not(:empty){background:var(--soft);padding:12px;border-radius:8px}

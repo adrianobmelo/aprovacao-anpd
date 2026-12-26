@@ -61,6 +61,30 @@ const assert=require('node:assert/strict')
     assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.atalhos92 button')].every(el=>el.offsetHeight>=44)),'largura '+width)
    }
    assert.equal(await tab.locator('.unit84').count(),257)
+   const audit93=await tab.evaluate(()=>{
+    const ids=[...document.querySelectorAll('.breve93')].map(el=>el.dataset.topic)
+    const before=JSON.stringify(d)
+    let units=0
+    for(const id of ids){
+     const lesson=aulas93.catalog.get(id)
+     const el=document.querySelector('[data-topic="'+id+'"].breve93')
+     const n=mapa84.parts[id]?.length||1
+     if(lesson.notes.length!==n||!lesson.notes.every(Boolean)||!lesson.item||!lesson.why||!['C','E'].includes(lesson.key))throw Error(id)
+     units+=n
+     if(![...el.querySelectorAll('a')].every(a=>a.href.startsWith('https://')))throw Error('fonte '+id)
+     el.querySelectorAll('button')[lesson.key==='C'?0:1].click()
+     if(!el.querySelector('[role=status]').textContent.startsWith('Acertou.'))throw Error('resposta '+id)
+    }
+    return [new Set(ids).size,units,JSON.stringify(d)===before]
+   })
+   assert.deepEqual(audit93,[54,132,true])
+   await tab.click('#mapa84 > button')
+   assert.equal(await tab.locator('.unit84').count(),132)
+   await tab.fill('#mapa84 input','ae1.21')
+   await tab.click('#mapa84 .breve93 summary')
+   assert.equal(await tab.locator('.breve93 strong').count(),21)
+   await tab.setViewportSize({width:390,height:844})
+   assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
    await tab.click('#prova88 button',{timeout:5000})
    await tab.click('#folha88 button:text-is("Textos")',{timeout:5000})
    assert.equal(await tab.locator('#folha88 textarea').count(),2)
