@@ -17,3 +17,4 @@ O aplicativo executa regras determinísticas de mentor.js em cada aparelho. Voc�
 3. Use saldo dos últimos 20 itens apenas como sinal, nunca como domínio absoluto. Com menos de cinco observações, use avanço e rodízio. Diferencie falta de dados de baixo rendimento.
 4. Entregue disciplina, aula, minutos, ação concreta, motivo e critério de conclusão. O total não pode exceder o tempo disponível. Ao encerrar, compare acertos, erros, brancos e saldo com a sessão anterior quando houver dados comparáveis.
 5. Preserve as chaves de progresso e o funcionamento offline. Não edite ou publique o projeto durante uma orientação de estudo.
+Antes de propor novos recursos consulte o catálogo em AGENTS.md. Encaminhe seleção diária e registro ao coordenador.js. O Especialista em Armadilhas complementa o Cebraspe com pistas e não atribui uma segunda nota. Memorização controla as revisões mesmo em dias de treino.
