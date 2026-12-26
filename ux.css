@@ -189,3 +189,15 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 #folha88{width:min(90vw,720px);max-height:88vh;box-sizing:border-box;border:1px solid var(--edge);padding:20px;background:var(--surface);color:var(--ink);border-radius:16px;overscroll-behavior:contain}#folha88::backdrop{background:#10213499}#folha88 button{margin:4px;min-height:44px}#folha88 button[aria-pressed=true]{color:white;background:#14566b}#folha88 details{margin:12px 0}#folha88 textarea{width:100%;box-sizing:border-box}
 
 #mentor form input,#mentor input[type=search]{width:100%;max-width:100%;box-sizing:border-box;min-height:44px}#tutor91 section{border-top:1px solid var(--edge);padding:12px 0}
+
+#mentor .atalhos92{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0}
+#mentor .atalhos92 button{margin:0;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.35;min-height:46px;background:var(--soft);border:1px solid var(--edge);color:var(--ink);padding:8px}
+#mentor>details{scroll-margin-top:128px;max-width:100%;box-sizing:border-box}
+#mentor details summary{min-height:44px;box-sizing:border-box;padding:10px 0;white-space:normal;overflow-wrap:anywhere}
+#mentor details :is(input[type=file],input[type=search],button){max-width:100%;box-sizing:border-box}
+#mentor details :is(button,input[type=search]),#folha88 button{min-height:44px;touch-action:manipulation}
+#mentor :focus-visible,#folha88 :focus-visible{outline:3px solid var(--link);outline-offset:3px}
+#folha88{max-height:88dvh;padding-bottom:max(20px,env(safe-area-inset-bottom));overflow-wrap:anywhere}
+#folha88 :is(textarea,input){font-size:16px;max-width:100%}
+@media(max-width:540px){#mentor .atalhos92{grid-template-columns:repeat(2,minmax(0,1fr))}#mentor input[type=search]{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#mentor *,#folha88 *{transition:none!important;animation:none!important}}

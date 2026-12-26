@@ -49,6 +49,22 @@ const assert=require('node:assert/strict')
     await tab.locator('#tutor91 section button').first().click()
     assert.ok(await tab.locator('main .read').count()>0)
    }
+   await tab.goto('http://127.0.0.1:8765/')
+   await tab.waitForSelector('.atalhos92',{timeout:5000})
+   assert.equal(await tab.locator('.atalhos92 button').count(),9)
+   for(const b of await tab.locator('.atalhos92 button').all()){
+    await b.click({timeout:4000})
+    assert.ok(await b.evaluate(el=>document.getElementById(el.getAttribute('aria-controls')).open))
+   }
+   for(const width of [320,390,768,820,1024,1180]){
+    await tab.setViewportSize({width,height:950})
+    assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.atalhos92 button')].every(el=>el.offsetHeight>=44)),'largura '+width)
+   }
+   assert.equal(await tab.locator('.unit84').count(),257)
+   await tab.click('#prova88 button',{timeout:5000})
+   await tab.click('#folha88 button:text-is("Textos")',{timeout:5000})
+   assert.equal(await tab.locator('#folha88 textarea').count(),2)
+   await tab.click('#folha88 [data-close]')
    await tab.close()
  }
  async function checkUX(name){
