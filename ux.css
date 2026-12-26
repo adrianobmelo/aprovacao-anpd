@@ -230,3 +230,14 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 
 .agenda95{scroll-margin-top:100px}
 @media(max-width:850px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.subjects button{overflow-wrap:anywhere;white-space:normal}}
+
+.curso952 .admin95{padding:1rem;margin:.75rem 0;border:1px solid var(--edge);border-radius:16px;background:var(--surface)}
+.curso952 summary,.curso952 a{display:block;cursor:pointer;min-height:44px;padding:.75rem 0}
+.curso952 summary{display:list-item;font-weight:650}
+.curso952 [hidden]{display:none!important}
+.curso952 button{margin:4px;min-height:44px}
+.curso952 textarea,.curso952 input{width:100%;margin:.8rem 0}
+.curso952 .progress{display:block}
+.curso952 .hero .line{margin:12px 0}
+.curso952 .hero .line i{background:currentColor}
+.curso952 a{color:var(--link)}

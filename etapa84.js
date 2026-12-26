@@ -97,27 +97,6 @@ const mapa84=(()=>{
  }
  window.addEventListener('hashchange',go)
  window.addEventListener('load',go)
- function administrativo(){
-  if(key!=='anpd-1'){location.assign('./#direito-administrativo');return}
-  if(!document.querySelector('#mapa84'))page(0)
-  requestAnimationFrame(()=>{
-   const root=document.querySelector('#mapa84')
-   if(!root)return
-   root.open=true
-   root.querySelector('button').setAttribute('aria-pressed','false')
-   const input=root.querySelector('input')
-   input.value='Direito Administrativo'
-   input.dispatchEvent(new Event('input'))
-   const panel=root.querySelector('.agenda95')
-   panel.tabIndex=-1
-   panel.focus({preventScroll:true})
-   panel.scrollIntoView({block:'start'})
-  })
- }
- function openAdmin(){
-  if(location.hash==='#direito-administrativo')administrativo()
- }
- window.addEventListener('pageshow',openAdmin)
- window.addEventListener('hashchange',openAdmin)
+ function administrativo(){cursoAdm.enter()}
  return {parts,lessons,subject,administrativo}
 })()
