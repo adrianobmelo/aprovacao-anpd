@@ -24,7 +24,8 @@ const mapa84=(()=>{
    const ids=[...administrativo95.catalog.keys()]
    const seen=ids.filter(id=>administrativo95.card(data,id))
    const due=seen.filter(id=>data.admin95[id].due<=Date.now()).sort((a,b)=>data.admin95[a].due-data.admin95[b].due)
-   panel.textContent='Administrativo · '+seen.length+'/64 unidades praticadas · '+due.length+' para revisar. '
+   panel.innerHTML='<h3>Direito Administrativo</h3>'
+   panel.append(seen.length+'/64 unidades praticadas · '+due.length+' para revisar. ')
    for(const [title,q] of [['Básico','ab'],['Específico','ae'],['Revisar próxima',due[0]]]){
     if(!q)continue
     const b=document.createElement('button')
@@ -96,5 +97,27 @@ const mapa84=(()=>{
  }
  window.addEventListener('hashchange',go)
  window.addEventListener('load',go)
- return {parts,lessons,subject}
+ function administrativo(){
+  if(key!=='anpd-1'){location.assign('./#direito-administrativo');return}
+  if(!document.querySelector('#mapa84'))page(0)
+  requestAnimationFrame(()=>{
+   const root=document.querySelector('#mapa84')
+   if(!root)return
+   root.open=true
+   root.querySelector('button').setAttribute('aria-pressed','false')
+   const input=root.querySelector('input')
+   input.value='Direito Administrativo'
+   input.dispatchEvent(new Event('input'))
+   const panel=root.querySelector('.agenda95')
+   panel.tabIndex=-1
+   panel.focus({preventScroll:true})
+   panel.scrollIntoView({block:'start'})
+  })
+ }
+ function openAdmin(){
+  if(location.hash==='#direito-administrativo')administrativo()
+ }
+ window.addEventListener('pageshow',openAdmin)
+ window.addEventListener('hashchange',openAdmin)
+ return {parts,lessons,subject,administrativo}
 })()
