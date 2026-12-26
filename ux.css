@@ -183,3 +183,5 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 #edital83 summary{line-height:1.5;white-space:normal}
 
 #mentor .unit84{display:block;text-align:left;width:100%;margin:5px 0;min-height:44px}#mentor .unit84[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}#mapa84 input{width:100%;margin:10px 0}#mapa84 a{display:inline-block;padding:8px 0}
+
+#dominio85 section{padding:12px;margin:8px 0;border:1px solid var(--edge);border-radius:12px}#dominio85 h4{margin:6px 0}
