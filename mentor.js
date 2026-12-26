@@ -113,10 +113,12 @@ function dashboard83(box,rows,previous){
    d.coverage83=Object.fromEntries(all.filter(t=>t.id===id?n.checked:marked(t.id)).map(t=>[t.id,true]))
    if(!save()){if(old===undefined)delete d.coverage83;else d.coverage83=old}
    draw()
+   box.querySelector('#mapa84')?.dispatchEvent(new Event('sync84'))
    const focus=root.querySelector('[data-item="'+id+'"]')||root.querySelector('[data-code="'+group+'"] summary')||root.querySelector('[aria-pressed=true]')
    focus.focus({preventScroll:true})
   })
  }
+ root.addEventListener('refresh84',draw)
  draw()
  box.append(root)
  if(jump83){jump83=false;requestAnimationFrame(()=>root.scrollIntoView({block:'center'}))}
@@ -221,6 +223,8 @@ function render(){
  const first=tasks[0]
  const planned=all.reduce((sum,t)=>sum+t.minutes,0)
  const row=(t,i)=>'<li><button class="mentorCheck" aria-pressed="'+(i<state.done.length)+'" aria-label="'+(i<state.done.length?'Desmarcar':'Concluir')+' bloco '+(i+1)+'">'+(i<state.done.length?'✓':i+1)+'</button><div><small>'+subjects[t.s][0]+' · '+t.minutes+' min</small><b>'+safe(t.title)+'</b>'+(i<state.done.length?'':('<small>'+t.reason+'</small>'))+'</div>'+(i<state.done.length?'':'<button class="goMentor">Abrir</button>')+'</li>'
+ const previous=document.createElement('div')
+ for(const el of box.querySelectorAll(':scope > details[id]')){const copy=document.createElement('details');copy.id=el.id;copy.open=el.open;previous.append(copy)}
  const previous83=box.querySelector('#edital83')
  const wasOpen=box.querySelector("#integrado82")?.open
  const performanceOpen=box.querySelector('#performanceANPD')?.open
@@ -233,6 +237,7 @@ function render(){
  box.insertAdjacentHTML('beforeend','<button class="auditLink">Consultar Auditor Jurídico</button>')
  integrated82(box,wasOpen)
  dashboard83(box,rows,previous83)
+ for(const mount of etapasANPD)mount({box,current,subjects,syllabus83,read,previous,rows})
  box.querySelector('.auditLink').onclick=()=>page(6)
  box.querySelector('select').onchange=e=>{state.minutes=Number(e.target.value);saveMentor();render()}
  if(first)box.querySelector('.nextMentor button').onclick=()=>openBlock(first)
