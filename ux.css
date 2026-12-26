@@ -219,3 +219,11 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 .tree94 details{position:relative;margin:.4rem 0}
 .tree94 details:before{content:"";position:absolute;right:100%;top:50%;width:.85rem;border-top:2px solid #649b96}
 @media(max-width:720px){.map94 .tree94{grid-template-columns:1fr;gap:.4rem}.tree94>div{margin-left:.6rem}}
+
+#mapa84 .admin95{padding:.65rem;border:1px solid #789c98;border-radius:12px;margin-top:1rem;overflow-wrap:anywhere}
+#mapa84 .admin95 summary,#mapa84 .admin95 a{min-height:44px;padding:.7rem .25rem;cursor:pointer}
+#mapa84 .admin95 a,#mapa84 .admin95 small{display:block}
+.admin95 .tree94{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:center;gap:1rem;margin:1rem 0}
+.agenda95{padding:.8rem 0}
+.agenda95 button,.admin95 button{min-height:44px;margin:.25rem}
+@media(max-width:720px){.admin95 .tree94{grid-template-columns:1fr}}

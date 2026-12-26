@@ -93,5 +93,5 @@ const aulas93=(()=>{
   el.append(aprofundar94.build(id))
   return el
  }
- return {catalog,build}
+ return {catalog,build,urls}
 })()
