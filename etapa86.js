@@ -7,6 +7,7 @@ const banco86=(()=>{
  [120,'E','Recurso contra suspeição rejeitada • Lei 9.784, art. 21','O recurso é cabível. O erro é lhe atribuir efeito suspensivo.',base+'leis/l9784.htm']]
  function list(current){
   const entries=extra.map(([n,k,t,c,law])=>['CNMP · Estatística · 2023',n,k,t,c,paper,keyUrl,law])
+  entries.push(...aprofundar94.official.map(item=>item.row))
   if(current===0)for(const [i,n,k,arts,title,note,trap,p,g,date] of exams)entries.push([origins[i]+' · '+date,n,k,title+' · LGPD '+arts.join(', '),note+' '+trap,p,g,null,i===24&&n===88?'Divergência':i===11||i===14?'Múltipla escolha':i===22&&n===98||i===1&&n===93||i===15&&n===68||i===11&&n===39?'Revisar atualização':''])
   if(current===2)for(const [i,n,k,id,t,c,a] of officialItems){
    const [org,p,g]=officialSources[i]
@@ -25,7 +26,7 @@ const banco86=(()=>{
   const root=document.createElement('details')
   root.id='banco86'
   const rows=list(current)
-  root.innerHTML='<summary>Banco Cebraspe · '+rows.length+' referências</summary><p>Acervo desta página e três itens interdisciplinares do CNMP. Abra o caderno para ler o enunciado original. Os comentários são resumos. Confira a norma aplicável à sua prova.</p><input aria-label="Buscar referências" type="search" placeholder="Órgão, número ou tema"><button aria-pressed="false">Só C/E sem alertas cadastrados</button><p role="status"></p><div></div>'
+  root.innerHTML='<summary>Banco Cebraspe · '+rows.length+' referências</summary><p>Acervo desta página e itens interdisciplinares do CNMP e da Anatel. Abra o caderno para ler o enunciado original. Os comentários são resumos. Confira a norma aplicável à sua prova.</p><input aria-label="Buscar referências" type="search" placeholder="Órgão, número ou tema"><button aria-pressed="false">Só C/E sem alertas cadastrados</button><p role="status"></p><div></div>'
   const input=root.querySelector('input'),btn=root.querySelector('button'),out=root.querySelector('div')
   let only=false
   function draw(){

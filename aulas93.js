@@ -90,6 +90,7 @@ const aulas93=(()=>{
     out.textContent=(key===lesson.key?'Acertou. ':'Revise. ')+(lesson.key==='C'?'Certo. ':'Errado. ')+lesson.why
    }
   }
+  el.append(aprofundar94.build(id))
   return el
  }
  return {catalog,build}
