@@ -241,3 +241,22 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 .curso952 .hero .line{margin:12px 0}
 .curso952 .hero .line i{background:currentColor}
 .curso952 a{color:var(--link)}
+
+#sobreApp{background:var(--surface);color:var(--ink);padding:0;border:1px solid var(--edge);border-radius:20px;width:min(94vw,590px);max-width:94vw;max-height:89vh;max-height:89dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 90px #091f3940}
+#sobreApp::backdrop{background:#061827b3}
+body:has(#sobreApp[open]){overflow:hidden}
+.sobreBar,.sobreMarca{display:flex;align-items:center;gap:12px}
+.sobreBar{position:sticky;top:0;background:var(--surface);justify-content:space-between;border-bottom:1px solid var(--edge);padding:8px 16px;z-index:1}
+.sobreBar button,#sobreApp summary{min-height:44px}
+.sobreBody{padding:clamp(14px,4vw,28px);line-height:1.55;font-size:16px}
+.sobreMarca img{border-radius:13px}
+#sobreApp h2{font-size:clamp(19px,4vw,24px);line-height:1.2;margin:0}
+#sobreApp h3{margin:22px 0 10px}
+#sobreApp figure{margin:0}
+#sobreApp svg{display:block;width:100%;max-width:440px;margin:auto;height:auto}
+#sobreApp figcaption,#sobreApp .sobreNota{font-size:14px;margin:12px 0;line-height:1.5}
+#sobreApp details{padding:0;border:0;border-top:1px solid var(--edge);margin:0;background:transparent}
+#sobreApp summary{padding:14px 0;cursor:pointer;font-weight:650}
+#sobreApp p,#sobreApp small{color:inherit}
+
+#sobreApp ol{padding-left:1.4em;margin-top:0}#sobreApp li{margin:0 0 .8em}#sobreApp li::marker{color:var(--link);font-weight:700}
