@@ -26,6 +26,7 @@ Consulte este catálogo e os perfis em .github/agents. Registre no PR o fluxo j�
 
 | Responsável | Escopo |
 | --- | --- |
+| simulados.js | Seleção adaptativa, folha temporária, prazo e relatórios. Somente o coordenador lança as respostas no encerramento. |
 | mentor.js | Plano diário, orçamento, retomada e prioridade entre blocos |
 | coordenador.js | Tentativa autoral, histórico, erros, seleção sem repetição diária por disciplina |
 | cebraspe.js | Treinos e pistas de armadilhas, separados do acervo oficial |

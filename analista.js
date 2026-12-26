@@ -59,5 +59,5 @@ const analistaANPD=(()=>{
    '<small>C = acertos, E = erros e B = brancos. Saldo = acertos menos erros. O percentual líquido usa todas as tentativas. A precisão exclui brancos. Cada nova tentativa conta, inclusive ao refazer. A comparação segue a ordem de resposta, sem separar por data ou dificuldade. Confiança aparece apenas quando registrada e não aumenta os totais. Simulados lançados manualmente e o acervo separado de questões reais de Direito Digital ficam fora do histórico de treino.</small>'+
    (ordered.some(x=>x.stats.ignored)?'<p>Registros inválidos foram ignorados.</p>':'')+'</details>'
  }
- return {analyze,panel}
+ return {score,analyze,panel}
 })()

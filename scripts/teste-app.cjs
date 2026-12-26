@@ -348,6 +348,38 @@ const assert=require('node:assert/strict')
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'folha '+width)
   }
  }
+ for(const name of ['Direito Digital','LGPD','ECA Digital']){
+  if(name!=='Direito Digital')await openCourse(name)
+  await p.evaluate(()=>{
+   const api=simuladoANPD
+   if(d.run)end()
+   for(const n of [10,20,30,50]){
+    const ids=api.select(n).map(x=>x[0])
+    if(new Set(ids).size!==n||ids.some(id=>coordenadorANPD.seen(d).has(id)))throw Error('seleção '+n)
+   }
+   page(3);api.start(10)
+   const r=d.run
+   api.edit(0,bank[r.ids[0]][0]==='C'?0:1);api.edit(1,1);api.edit(2,true)
+   api.edit(3,1);api.edit(0,bank[r.ids[1]][0]==='C'?1:0);api.edit(1,3)
+   if($('.trapResult')||!api.valid(d)||!JSON.parse(localStorage.getItem(key)).run.sheet81[0][2])throw Error('folha')
+  })
+  await p.reload()
+  await p.evaluate(async()=>{
+   const r=d.run,n=d.history.length,api=simuladoANPD
+   page(3)
+   if(r.j!==1||!r.sheet81[0][2]||!$('#clock81'))throw Error('retomada')
+   const bad=JSON.parse(JSON.stringify(d));bad.run.ids[1]=bad.run.ids[0]
+   if(api.valid(bad))throw Error('duplicata')
+   r.start81=Date.now()-900001;r.end81=r.start81+900000
+   api.render();api.finish()
+   if(d.run||d.history.length!==n+10||d.history.at(-10)!==1||d.history.at(-9)!==-1||!$('main').innerText.includes('0 de 10 pontos líquidos'))throw Error('encerramento')
+   if(!api.valid(d)||api.select(10).some(([i])=>r.ids.includes(i)))throw Error('repetição')
+   const copy=JSON.stringify(d)
+   delete d.reports81
+   await restore({files:[new File([copy],'simulado.json')]})
+   if(!d.reports81?.length)throw Error('restauração do simulado')
+  })
+ }
  assert.deepEqual(errors,[])
  console.log('OK • migração, grifos, navegação, treino, notas e recarga offline',result)
  } finally {await browser.close()}

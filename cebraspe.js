@@ -61,7 +61,7 @@ const especialistaCE=(()=>{
    '<div class="actions">'+btn('Treino recomendado','especialistaCE.recommend()','primary')+btn('Treino misto · 10 itens','especialistaCE.training(-1,10)')+'</div>'+
    '<details><summary>Treinar por tipo de enunciado</summary><p>Até cinco itens por bloco. Justifique sua marcação antes de conferir a resposta.</p>'+patterns.map(([title],i)=>counts[i]?'<button class="ceArticle" onclick="especialistaCE.training('+i+')">'+title+' · '+counts[i]+' no banco · '+groups[i].length+' pendentes</button>':'').join('')+'</details>'+frequency()+'</section>'
  }
- return {panel,feedback,training,provas,choose,recommend:()=>training(choose(true),5,true)}
+ return {pool:()=>bank.map((_,i)=>i).filter(valid),panel,feedback,training,provas,choose,recommend:()=>training(choose(true),5,true)}
 })()
 
 // Treino de leitura sobre o banco autoral existente. A primeira opção é a pista comentada.

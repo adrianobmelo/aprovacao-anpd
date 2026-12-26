@@ -42,19 +42,26 @@ const coordenadorANPD=(()=>{
   if(run?.trap80&&run.pick80===undefined&&k!==2){alert('Escolha o trecho decisivo antes de julgar.');return}
   if(key==='anpd-1'){
    if(!track6(id,v,target))return
-   tally(id,v)
+
   }
   if(run){run.a=a;run.total+=v}
   else answered.add(box)
+  commit(id,v)
+  save()
+  return v
+ }
+ function commit(id,v,confidence){
+  if(key==='anpd-1'){
+   if(confidence!==undefined)(d.attempts6??=[]).push([id,v,confidence,Date.now()])
+   tally(id,v)
+  }
   const ids=seen(d)
   ids.add(id)
   d.activity801={day:day(),ids:[...ids]}
   d.history.push(v)
-  memoriaANPD.track(id,v)
+  memoriaANPD.track(id,v,confidence)
   d.errors=d.errors.filter(x=>x!==id)
   if(v!==1)d.errors.push(id)
-  save()
-  return v
  }
  function answer(i){
   const r=d.run
@@ -64,5 +71,5 @@ const coordenadorANPD=(()=>{
   const n=seen(d).size
   return n?'<p role="status">'+n+' itens distintos respondidos hoje. As sugestões evitam repetições. Para refazer, use o treino manual ou o caderno de erros. As revisões seguem a agenda.</p>':''
  }
- return {answer,record,valid,seen,pending,priority,select,errors,notice}
+ return {commit,answer,record,valid,seen,pending,priority,select,errors,notice}
 })()
