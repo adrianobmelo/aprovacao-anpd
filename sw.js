@@ -1,9 +1,9 @@
-const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'9.5.1-menu-v1';
-const files=['administrativo95.js','aprofundar94.js','aulas93.js','etapa92.js','etapa91.js','etapa90.js','etapa810.js','etapa89.js','etapa88.js','etapa87.js','etapa86.js','etapa85.js','etapa84.js','index.html','eca.html','digital.html','ux.css','simulados.js','mentor.js','corretor.js','auditor-juridico.js','memoria.js','coordenador.js','cebraspe.js','analista.js','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'9.5.2-curso-v1';
+const files=['curso-adm.js','administrativo95.js','aprofundar94.js','aulas93.js','etapa92.js','etapa91.js','etapa90.js','etapa810.js','etapa89.js','etapa88.js','etapa87.js','etapa86.js','etapa85.js','etapa84.js','index.html','eca.html','digital.html','ux.css','simulados.js','mentor.js','corretor.js','auditor-juridico.js','memoria.js','coordenador.js','cebraspe.js','analista.js','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const items=await Promise.all(files.map(async url=>{
  const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
- if(!response.ok||response.redirected||url.endsWith('.html')&&!(await response.clone().text()).includes('Preparando Versão 9.5.1'))throw Error('Arquivo indisponível');
+ if(!response.ok||response.redirected||url.endsWith('.html')&&!(await response.clone().text()).includes('Preparando Versão 9.5.2'))throw Error('Arquivo indisponível');
  return response;
  }));
  const cache=await caches.open(cacheName);

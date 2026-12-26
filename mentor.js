@@ -204,6 +204,7 @@ function openBlock(t){
  else page({review:5,errors:3,practice:3,write:4}[t.kind])
 }
 function render(){
+ if(main.querySelector('.curso952'))return
  const home=main.querySelector('.hero')
  if(!home){
   if(active&&!main.querySelector('.mentorReturn')){
@@ -263,6 +264,7 @@ function refresh(){
  if(state.day!==dateKey()||!warning)sync()
  if(main.querySelector('.hero'))render()
 }
+cursoAdm.init(syllabus83)
 window.addEventListener('pageshow',refresh)
 window.addEventListener('storage',refresh)
 document.addEventListener('visibilitychange',refresh)
