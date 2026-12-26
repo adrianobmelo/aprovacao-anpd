@@ -11,7 +11,7 @@ nav .on,.night nav .on{background:var(--soft);color:var(--link);box-shadow:inset
 .system{font-size:13px;gap:8px}
 .system #connection,.tag,a,.entry>summary b,.night .entry>summary b,.night :is(.tag,a,#connection){color:var(--link)}
 .system button{padding:8px 12px;min-height:44px}
-.subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px auto 0;padding:5px;width:min(1040px,94%);border:1px solid var(--edge);background:var(--surface);border-radius:17px}
+.subjects{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:6px;margin:10px auto 0;padding:5px;width:min(1040px,94%);border:1px solid var(--edge);background:var(--surface);border-radius:17px}
 .subjects button,.night .subjects button:not(.primary){display:flex;gap:9px;align-items:center;justify-content:center;background:transparent;color:var(--ink);padding:10px 4px;font-size:16px}
 .subjects svg{width:21px;height:21px;flex:none}
 .subjects button[aria-current],.night .subjects button[aria-current],button.primary,.night button.primary{background:var(--accent);color:white}
@@ -227,3 +227,6 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 .agenda95{padding:.8rem 0}
 .agenda95 button,.admin95 button{min-height:44px;margin:.25rem}
 @media(max-width:720px){.admin95 .tree94{grid-template-columns:1fr}}
+
+.agenda95{scroll-margin-top:100px}
+@media(max-width:850px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.subjects button{overflow-wrap:anywhere;white-space:normal}}
