@@ -61,6 +61,66 @@ function integrated82(box,wasOpen){
  plan.querySelector('[data-subject]').onclick=()=>s===current?library():location.assign(subjects[s][2])
  plan.querySelector('[data-write]').onclick=()=>page(4)
 }
+// Cargo 2 • identificadores estáveis por disciplina e número principal.
+const syllabus83=[
+ ['pt','Português','Interpretação|Tipos e gêneros|Ortografia|Coesão e verbos|Morfossintaxe|Reescrita|Correspondência oficial'],
+ ['et','Ética pública','Ética e Decreto 1.171|Deveres e Lei 8.112|Conflitos e imparcialidade'],
+ ['rg','Regulação','Estado e falhas de mercado|Lei 13.848|Governança|Intervenções|Agenda e participação|Planejamento|Monitoramento da agenda|Avaliação de resultados|Regulação responsiva|Agências e controle|Entidades federais|Transformação digital|LINDB, arts. 20 a 30|Liberdade econômica'],
+ ['ab','Administrativo básico','Fontes e princípios|Atos e decadência|Agentes públicos|Poderes|Regime jurídico|Organização|Controle e improbidade|Processo administrativo|Competência|Acesso à informação|Dirigentes de agências'],
+ ['pb','Proteção e plataformas','Direitos fundamentais|LGPD|Proteção de menores|Marco Civil e plataformas|ANPD e regimento'],
+ ['cf','Constitucional','Ciclos constitucionais|Classificações|Poder constituinte|Controle de constitucionalidade|Interpretação|Direitos fundamentais|Administração pública|Finanças e ordem econômica'],
+ ['ae','Administrativo específico','Atos administrativos|Controle e responsabilização|Agentes públicos|Regime jurídico|Agências|Processo administrativo|Poderes e deveres|Fiscalização e processo sancionador|Dosimetria'],
+ ['lg','Proteção de dados','Fundamentos e alcance|Bases legais|Direitos dos titulares|Agentes e responsabilidade|Governança e segurança|Transferências internacionais|Poder público|Fiscalização e sanções|Incidentes|Dados de crianças e adolescentes',0],
+ ['ec','ECA Digital','Histórico|Fundamentos e proteção integral|Desenvolvimento e riscos|Medidas de proteção|Aferição de idade|Supervisão parental|Publicidade|Design persuasivo|Violências digitais|Inteligência artificial',1],
+ ['dd','Direito Digital','Sociedade da informação|Marco Civil|Decretos 12.975 e 12.976|Civil e consumidor|Processo eletrônico|Inteligência artificial',2]
+].map(([code,title,list,subject],i)=>({code,title,subject,block:i<5?'Básicos':'Específicos',items:list.split('|').map((name,j)=>({id:code+(j+1),text:(j+1)+'. '+name}))}))
+let filter83='Todos',jump83=location.hash==='#edital83'
+function dashboard83(box,rows,previous){
+ const root=document.createElement('details')
+ root.id='edital83'
+ root.open=jump83||!!previous?.open
+ const opened=new Set([...previous?.querySelectorAll('details[open]')||[]].map(n=>n.dataset.code))
+ const source=current===0?d:read(subjects[0][1])
+ const marked=id=>source?.coverage83?.[id]===true
+ const all=syllabus83.flatMap(g=>g.items)
+ const count=items=>items.filter(t=>marked(t.id)).length
+ function draw(){
+  const total=count(all)
+  const meter=(name,items)=>'<div><b>'+name+'</b><br>'+count(items)+' / '+items.length+'<progress aria-label="'+name+'" max="'+items.length+'" value="'+count(items)+'"></progress></div>'
+  root.innerHTML='<summary>Edital · Direito · '+total+'/'+all.length+' estudados · '+Math.round(total*100/all.length)+'%</summary>'+
+   '<div class="meters83">'+['Básicos','Específicos'].map(b=>meter(b,syllabus83.filter(g=>g.block===b).flatMap(g=>g.items))).join('')+'</div>'+
+   '<p>Marque após revisar os subitens do <a target="_blank" rel="noopener" href="https://cdn.cebraspe.org.br/concursos/ANPD_26/arquivos/377D9A2E4AD60C674546E6DD5AA50A1989AFE4FCADDB7868CEB38F4B39233F02.pdf#page=53">edital de abertura</a>. Cada tópico principal vale uma unidade. A cobertura é declarada e acompanha o backup da LGPD.</p>'+
+   (current?'<p><a href="./#edital83">Editar marcações na LGPD</a></p>':'')+
+   '<div class="filters83">'+['Todos','Pendentes','Básicos','Específicos'].map(f=>'<button data-filter="'+f+'" aria-pressed="'+(f===filter83)+'">'+f+'</button>').join('')+'</div>'+
+   '<div role="status">'+(all.length-total)+' tópicos pendentes no edital</div>'+
+   syllabus83.map(g=>{
+    if(!['Todos','Pendentes',g.block].includes(filter83))return ''
+    const items=g.items.filter(t=>filter83!=='Pendentes'||!marked(t.id))
+    if(!items.length)return ''
+    const row=rows.find(x=>x.s===g.subject)
+    const r=row?.stats.recent
+    const metric=row?'<p>'+ (subjects[g.subject][3]-row.remaining.length)+'/'+subjects[g.subject][3]+' aulas · '+(r.n?'Saldo '+r.net+' em '+r.n+' itens recentes · '+'acertos '+r.hits+', erros '+r.errors+', em branco '+r.blank+'. '+row.stats.advice:'Sem tentativas nesta disciplina.')+'</p>':''
+    return '<details data-code="'+g.code+'" '+(opened.has(g.code)?'open':'')+'><summary>'+g.title+' · '+count(g.items)+'/'+g.items.length+'</summary>'+metric+
+     items.map(t=>'<label><input type="checkbox" data-item="'+t.id+'" '+(marked(t.id)?'checked ':'')+(current?'disabled':'')+'>'+t.text+'</label>').join('')+'</details>'
+   }).join('')+
+   '<p><small>O saldo considera até 20 tentativas por disciplina com curso no app. Acerto soma um ponto, erro desconta um e branco vale zero. O resultado não estima a nota da prova nem o domínio de cada subitem.</small></p>'
+  root.querySelectorAll('[data-code]').forEach(n=>n.ontoggle=()=>{if(root.contains(n))n.open?opened.add(n.dataset.code):opened.delete(n.dataset.code)})
+  root.querySelectorAll('[data-filter]').forEach(n=>n.onclick=()=>{filter83=n.dataset.filter;draw();root.querySelector('[aria-pressed=true]').focus()})
+  if(!current)root.querySelectorAll('[data-item]').forEach(n=>n.onchange=()=>{
+   const id=n.dataset.item,old=d.coverage83
+   const group=n.closest('details').dataset.code
+   opened.add(group)
+   d.coverage83=Object.fromEntries(all.filter(t=>t.id===id?n.checked:marked(t.id)).map(t=>[t.id,true]))
+   if(!save()){if(old===undefined)delete d.coverage83;else d.coverage83=old}
+   draw()
+   const focus=root.querySelector('[data-item="'+id+'"]')||root.querySelector('[data-code="'+group+'"] summary')||root.querySelector('[aria-pressed=true]')
+   focus.focus({preventScroll:true})
+  })
+ }
+ draw()
+ box.append(root)
+ if(jump83){jump83=false;requestAnimationFrame(()=>root.scrollIntoView({block:'center'}))}
+}
 function read(k){
  try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch{warning=true;return {}}
 }
@@ -161,6 +221,7 @@ function render(){
  const first=tasks[0]
  const planned=all.reduce((sum,t)=>sum+t.minutes,0)
  const row=(t,i)=>'<li><button class="mentorCheck" aria-pressed="'+(i<state.done.length)+'" aria-label="'+(i<state.done.length?'Desmarcar':'Concluir')+' bloco '+(i+1)+'">'+(i<state.done.length?'✓':i+1)+'</button><div><small>'+subjects[t.s][0]+' · '+t.minutes+' min</small><b>'+safe(t.title)+'</b>'+(i<state.done.length?'':('<small>'+t.reason+'</small>'))+'</div>'+(i<state.done.length?'':'<button class="goMentor">Abrir</button>')+'</li>'
+ const previous83=box.querySelector('#edital83')
  const wasOpen=box.querySelector("#integrado82")?.open
  const performanceOpen=box.querySelector('#performanceANPD')?.open
  const expanded=box.querySelector('details')?.open
@@ -171,6 +232,7 @@ function render(){
  box.insertAdjacentHTML('beforeend',analistaANPD.panel(rows,performanceOpen))
  box.insertAdjacentHTML('beforeend','<button class="auditLink">Consultar Auditor Jurídico</button>')
  integrated82(box,wasOpen)
+ dashboard83(box,rows,previous83)
  box.querySelector('.auditLink').onclick=()=>page(6)
  box.querySelector('select').onchange=e=>{state.minutes=Number(e.target.value);saveMentor();render()}
  if(first)box.querySelector('.nextMentor button').onclick=()=>openBlock(first)
