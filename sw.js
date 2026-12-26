@@ -1,9 +1,9 @@
-const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'8.3-edital-v1';
-const files=['index.html','eca.html','digital.html','ux.css','simulados.js','mentor.js','corretor.js','auditor-juridico.js','memoria.js','coordenador.js','cebraspe.js','analista.js','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'8.4-verticalizacao-v3';
+const files=['etapa84.js','index.html','eca.html','digital.html','ux.css','simulados.js','mentor.js','corretor.js','auditor-juridico.js','memoria.js','coordenador.js','cebraspe.js','analista.js','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const items=await Promise.all(files.map(async url=>{
  const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
- if(!response.ok||response.redirected||url.endsWith('.html')&&!(await response.clone().text()).includes('Preparando Versão 8.3'))throw Error('Arquivo indisponível');
+ if(!response.ok||response.redirected||url.endsWith('.html')&&!(await response.clone().text()).includes('Preparando Versão 8.4'))throw Error('Arquivo indisponível');
  return response;
  }));
  const cache=await caches.open(cacheName);
@@ -18,6 +18,6 @@ self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET')return;
  const url=new URL(req.url);url.search='';url.hash='';
- const key=url.href===self.registration.scope?files[0]:url.href;
+ const key=url.href===self.registration.scope?new URL('index.html',self.registration.scope).href:url.href;
  if(files.includes(key))event.respondWith(caches.open(cacheName).then(c=>c.match(key,{ignoreVary:true})).then(res=>res||fetch(req)));
 })

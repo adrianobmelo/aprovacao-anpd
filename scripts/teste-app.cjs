@@ -13,7 +13,9 @@ const assert=require('node:assert/strict')
  // Cobertura declarada e desempenho são independentes.
  {
    const tab=await browser.newPage({viewport:{width:390,height:844}})
+   tab.on('pageerror',e=>console.error(e.message))
    await tab.goto('http://127.0.0.1:8765/#edital83')
+   await tab.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
    await tab.evaluate(()=>{d.history=[1,1,-1,0];save()})
    await tab.reload()
    const panel=tab.locator('#edital83')
