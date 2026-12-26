@@ -13,9 +13,9 @@ const mapa84=(()=>{
   root.open=!!previous?.querySelector('#mapa84')?.open
   box.append(root)
   const saved=t=>t.id===t.parent?data?.coverage83?.[t.id]===true:data?.parts84?.[t.id]===true
-  const missing=t=>!links[t.parent]
+  const missing=t=>!links[t.parent]&&!aulas93.catalog.has(t.parent)
   const name=id=>groups.find(g=>g.code===id.slice(0,2)).title+' '+id.slice(2)
-  root.innerHTML='<summary></summary><p>Direito · edital de abertura, páginas 53–58. Os 231 subitens e os 26 tópicos sem subdivisão formam 257 unidades. As marcações gerais de 8.3 não preenchem os subitens.</p><p><a target="_blank" rel="noopener" href="https://cdn.cebraspe.org.br/concursos/ANPD_26/arquivos/377D9A2E4AD60C674546E6DD5AA50A1989AFE4FCADDB7868CEB38F4B39233F02.pdf#page=53">Conferir redação oficial</a> · Rótulos resumidos. Vínculos são pontos de partida, sem certificação de vigência ou cobertura integral.</p><input type="search" placeholder="Ex. competência ou lg4.3" aria-label="Pesquisar no edital"><button aria-pressed="false">Só lacunas de aulas</button><p role="status"></p><div class="parts84"></div>'
+  root.innerHTML='<summary></summary><p>Direito · edital de abertura, páginas 53–58. Os 231 subitens e os 26 tópicos sem subdivisão formam 257 unidades. As marcações gerais de 8.3 não preenchem os subitens.</p><p><a target="_blank" rel="noopener" href="https://cdn.cebraspe.org.br/concursos/ANPD_26/arquivos/377D9A2E4AD60C674546E6DD5AA50A1989AFE4FCADDB7868CEB38F4B39233F02.pdf#page=53">Conferir redação oficial</a> · Rótulos resumidos. Vínculos são pontos de partida, sem certificação de vigência ou cobertura integral.</p><p>54 aulas breves · 132 unidades. Abra a disciplina, consulte a fonte e responda à questão. Use os botões de cada unidade para registrar o estudo.</p><input type="search" placeholder="Ex. competência ou lg4.3" aria-label="Pesquisar no edital"><button aria-pressed="false">Só aulas breves</button><p role="status"></p><div class="parts84"></div>'
   const search=root.querySelector('input'),btn=root.querySelector('button'),out=root.querySelector('.parts84')
   const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
   function update(){
@@ -31,13 +31,14 @@ const mapa84=(()=>{
     block.open=!!search.value
     for(const t of g.items){
      const id=t.id
-     const rows=topics.filter(r=>r.parent===id&&(!missing(r)?btn.getAttribute('aria-pressed')!=='true':true)&&norm([r.id,r.name,t.text,g.title].join(' ')).includes(norm(search.value.trim())))
+     const rows=topics.filter(r=>r.parent===id&&(btn.getAttribute('aria-pressed')!=='true'||aulas93.catalog.has(id))&&norm([r.id,r.name,t.text,g.title,aulas93.catalog.get(id)?.ref||''].join(' ')).includes(norm(search.value.trim())))
      if(!rows.length)continue
      n+=rows.length
      const refs=[...new Set(shared.filter(a=>a.includes(id)).flat())].filter(x=>x!==id)
      const s=subject(id),ids=lessons(id)
      block.insertAdjacentHTML('beforeend','<h4>'+t.text+'</h4>'+(refs.length?'<small>Revise junto com '+refs.map(name).join(' · ')+'</small>':'')+
-      (ids.length?'<p>'+subjects[s][0]+' · '+ids.map(i=>'<a href="'+subjects[s][2]+'#aula84-'+i+'">Aula '+(i-2)+'</a>').join(' · ')+'</p>':'<p>Sem aula vinculada</p>'))
+      (ids.length?'<p>'+subjects[s][0]+' · '+ids.map(i=>'<a href="'+subjects[s][2]+'#aula84-'+i+'">Aula '+(i-2)+'</a>').join(' · ')+'</p>':''))
+     if(aulas93.catalog.has(id))block.append(aulas93.build(id,parts[id]))
      for(const r of rows){
       const el=document.createElement('button')
       el.className='unit84'
@@ -56,7 +57,7 @@ const mapa84=(()=>{
     }
     if(block.children.length>1)out.append(block)
    }
-   root.querySelector('[role=status]').textContent=n+' unidades exibidas · '+topics.filter(missing).length+' sem aula vinculada no total.'+(current?' Edite as marcações na LGPD.':'')
+   root.querySelector('[role=status]').textContent=n+' unidades exibidas · '+topics.filter(missing).length+' sem vínculo. Aulas breves são introdutórias.'+(current?' Edite as marcações na LGPD.':'')
   }
   search.oninput=render
   btn.onclick=()=>{btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'));render()}
