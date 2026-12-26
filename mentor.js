@@ -36,7 +36,7 @@ function context(){
   const due=memoriaANPD.entries(s,data)
   const errors=data.run?0:coordenadorANPD.pending(data).length
   const rank=remaining.length/count+(resume ? .35 : 0)+stats.weight
-  return {running:!!data.run,writing:corretorANPD.priority(data,k),name,s,due,errors,remaining,resume,next:resume?data.last:remaining[0],rank,net,stats,n:recent.n,order:(s+3-rotation)%3}
+  return {sim:!!data.run?.sheet81,ready:!data.run&&recent.n>=10&&coordenadorANPD.seen(data).size===0, running:!!data.run,writing:corretorANPD.priority(data,k),name,s,due,errors,remaining,resume,next:resume?data.last:remaining[0],rank,net,stats,n:recent.n,order:(s+3-rotation)%3}
  }).sort((a,b)=>b.rank-a.rank||a.order-b.order)
 }
 function plan(data=context()){
@@ -60,7 +60,11 @@ function plan(data=context()){
  const target=data.filter(x=>x.writing).sort((a,b)=>a.writing.n-b.writing.n)[0]
  if(target&&left>=15)add(target,'write','Reescrever · '+target.writing.title,'Última estimativa '+target.writing.n.toFixed(2).replace('.',',')+'/20. '+target.writing.reason,25)
  if(learning.length)study(first)
- const practice=x=>!x.errors&&add(x,'practice',x.running?'Retomar treino aberto':'Cebraspe · treino autoral',why(x)+' '+x.stats.advice,25)
+ const practice=x=>{
+  if(x.errors)return
+  const suggest=x.ready&&left>=15
+  add(x,'practice',x.sim?'Retomar simulado':x.running?'Retomar treino aberto':suggest?'Simulado rápido · 10 itens':'Cebraspe · treino autoral',why(x)+' '+x.stats.advice,suggest?15:25)
+ }
  practice(first)
  if(!target&&state.minutes>=90)add(first,'write','Escrever uma resposta','Defenda uma tese e justifique com o dispositivo estudado.',25)
  for(const x of learning.slice(1))study(x)
@@ -81,6 +85,7 @@ function openBlock(t){
  if(t.kind==='lesson')lesson(t.next)
  else if(t.kind==='write'&&current===0&&t.proposal!==undefined&&t.proposal!=='caso')write6(Number(t.proposal))
  else if(t.kind==='review')memoriaANPD.start()
+ else if(t.kind==='practice'&&t.title==='Simulado rápido · 10 itens')simuladoANPD.start(10)
  else if(t.kind==='practice')especialistaCE.recommend()
  else if(t.kind==='errors')coordenadorANPD.errors()
  else page({review:5,errors:3,practice:3,write:4}[t.kind])

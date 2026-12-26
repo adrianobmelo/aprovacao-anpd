@@ -72,10 +72,10 @@ const memoriaANPD=(()=>{
   const now=Date.now()
   for(const id of groups[current()][i-3]||[])d.memory78[id]??={due:limit(now,day)}
  }
- function track(i,v){
+ function track(i,v,confidence){
   const id=cardId(i)
   if(!id)return
-  const c=current()===0?d.attempts6?.at(-1)?.[2]:0
+  const c=confidence??(current()===0?d.attempts6?.at(-1)?.[2]:0)
   const prev=d.memory78[id],now=Date.now()
   // Um acerto repetido logo depois de um erro não dispensa a recuperação ativa.
   if(v===1&&prev?.grade===0)return
