@@ -19,3 +19,20 @@ Nunca use a branch app/anpd-v4 desse outro projeto, arquivos de conversas, HTML 
 - Revise a diferença completa e teste biblioteca, mapas, questões, discursiva, importação e modo offline. Informe testes não executados.
 - Use pull request para mudanças do aplicativo. Evite push direto e nunca force atualizações. Confira o SHA da base antes da integração.
 - Consulte README.md para recuperação e limites dos testes.
+
+## Coordenação obrigatória antes de cada recurso
+
+Consulte este catálogo e os perfis em .github/agents. Registre no PR o fluxo já existente, a lacuna, o módulo responsável e o teste de não duplicação. Reutilize a implementação existente. Atualize a tabela ao mudar responsabilidades.
+
+| Responsável | Escopo |
+| --- | --- |
+| mentor.js | Plano diário, orçamento, retomada e prioridade entre blocos |
+| coordenador.js | Tentativa autoral, histórico, erros, seleção sem repetição diária por disciplina |
+| cebraspe.js | Treinos e pistas de armadilhas, separados do acervo oficial |
+| memoria.js | Um cartão por artigo ou item misto e prazos de recuperação |
+| auditor-juridico.js | Fontes, vigência, alertas e comparação histórica |
+| analista.js | Leitura estatística do histórico |
+| corretor.js | Rubrica, arquivo de versões e prioridade de reescrita |
+| ux.css e páginas | Apresentação e interação acessível no iPad |
+
+Nenhum novo treino deve gravar em paralelo no histórico ou reagendar por conta própria. Mantenha a revisão programada e a repetição manual. Teste duplo toque, retomada, mudança de dia, isolamento entre disciplinas e cópia antiga. O código do app é local. Os perfis de desenvolvimento não são agentes executados em segundo plano.

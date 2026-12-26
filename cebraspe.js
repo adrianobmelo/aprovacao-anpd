@@ -13,17 +13,18 @@ const especialistaCE=(()=>{
   const ids=new Set(d.errors.filter(valid))
   return patterns.map((_,i)=>[...ids].filter(id=>classify(bank[id][1])===i))
  }
- function choose(){
-  const groups=pending()
+ function choose(fresh=false){
+  const used=coordenadorANPD.seen(d)
+  const groups=pending().map(g=>g.filter(id=>!fresh||!used.has(id)))
   return groups.some(g=>g.length)?groups.findIndex(g=>g.length===Math.max(...groups.map(x=>x.length))):-1
  }
- function training(mode=-1,size=5){
+ function training(mode=-1,size=5,auto=false){
   if(d.run)return quiz()
   const pool=bank.map((_,i)=>i).filter(i=>valid(i)&&(mode<0||classify(bank[i][1])===mode))
   const rank=armadilhasCE.priority()
   const shift=d.history.length%Math.max(1,pool.length)
-  const ids=pool.slice(shift).concat(pool.slice(0,shift)).sort((a,b)=>rank(b)-rank(a)).slice(0,size)
-  if(!ids.length)return page(3)
+  const ids=auto?coordenadorANPD.select(pool,size,shift):pool.slice(shift).concat(pool.slice(0,shift)).sort((a,b)=>rank(b)-rank(a)).slice(0,size)
+  if(!ids.length){page(3);alert('Não há novos itens para hoje. Você pode refazer um treino manual.');return}
   d.run={ids,j:0,total:0}
   save();quiz()
  }
@@ -52,7 +53,7 @@ const especialistaCE=(()=>{
   show(3,btn('Voltar ao treino','page(3)')+'<h1>LGPD · Art. '+safe(id)+'</h1><p>Consulte o PDF oficial. Itens anulados ou em revisão podem aparecer como referência e não entram na frequência.</p><div id="pastList">'+examLinks(id)+'</div>')
  }
  function panel(){
-  const focus=choose(),groups=pending(),counts=patterns.map(()=>0)
+  const focus=choose(true),groups=pending(),counts=patterns.map(()=>0)
   bank.forEach(([k,q],id)=>{if(valid(id))counts[classify(q)]++})
   const stats=analistaANPD.analyze(d)
   const intro=focus<0?'Comece com um bloco misto.':('Prioridade sugerida · '+patterns[focus][0]+' ('+groups[focus].length+' pendentes).')
@@ -60,7 +61,7 @@ const especialistaCE=(()=>{
    '<div class="actions">'+btn('Treino recomendado','especialistaCE.recommend()','primary')+btn('Treino misto · 10 itens','especialistaCE.training(-1,10)')+'</div>'+
    '<details><summary>Treinar por tipo de enunciado</summary><p>Até cinco itens por bloco. Justifique sua marcação antes de conferir a resposta.</p>'+patterns.map(([title],i)=>counts[i]?'<button class="ceArticle" onclick="especialistaCE.training('+i+')">'+title+' · '+counts[i]+' no banco · '+groups[i].length+' pendentes</button>':'').join('')+'</details>'+frequency()+'</section>'
  }
- return {panel,feedback,training,provas,choose,recommend:()=>training(choose())}
+ return {panel,feedback,training,provas,choose,recommend:()=>training(choose(true),5,true)}
 })()
 
 // Treino de leitura sobre o banco autoral existente. A primeira opção é a pista comentada.
@@ -98,24 +99,18 @@ const armadilhasCE=(()=>{
  ]]
  const rows=()=>sets[memoriaANPD.current()]
  const find=id=>rows().find(row=>row[0]===id)
- function priority(){
-  const sure=new Set()
-  for(const [id,v,c] of d.attempts6||[]){
-   if(v===-1&&c===3)sure.add(id)
-   else sure.delete(id)
-  }
-  const missed=new Set(d.errors)
-  return id=>missed.has(id)?sure.has(id)?2:1:0
- }
+ const priority=coordenadorANPD.priority
  function panel(){
   const n=rows().filter(([id])=>d.errors.includes(id)).length
   return '<section class="memoryPanel traps80"><h2>Especialista em Armadilhas Cebraspe</h2><p>Escolha o trecho decisivo e julgue o item. Só o julgamento vale pontos.</p><small>8 itens autorais comentados · '+n+' pendentes nesta disciplina</small>'+btn(d.run?'Retomar treino aberto':'Treinar armadilhas','armadilhasCE.start()','primary')+'</section>'
  }
  function start(){
   if(d.run)return quiz()
-  const rank=priority(),ids=rows().map(r=>r[0])
+  const ids=rows().map(r=>r[0])
   const shift=(d.trapOffset80||0)%ids.length
-  d.run={ids:ids.slice(shift).concat(ids.slice(0,shift)).sort((a,b)=>rank(b)-rank(a)).slice(0,4),j:0,total:0,trap80:true}
+  const fresh=coordenadorANPD.select(ids,4,shift)
+  if(!fresh.length&&!confirm('Você já respondeu a todos os itens de armadilhas hoje. Deseja repetir quatro itens manualmente?'))return
+  d.run={ids:fresh.length?fresh:ids.slice(shift,shift+4),j:0,total:0,trap80:true}
   d.trapOffset80=(shift+4)%ids.length
   save();quiz()
  }

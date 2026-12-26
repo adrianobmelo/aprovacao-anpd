@@ -16,13 +16,13 @@ function validate(repo,base,next) {
  const fail=msg=>{throw Error(msg)}
  if(repo.toLowerCase()!=='adrianobmelo/aprovacao-anpd')fail('Repositório incorreto')
  const version=x=>{
-  const tags=[...x.html.matchAll(/Versão (\d+)\.(\d+)(?![\d.])/g)]
+  const tags=[...x.html.matchAll(/Versão (\d+)\.(\d+)(?:\.(\d+))?(?![\d.])/g)]
   if(tags.length<2||tags.some(t=>t[0]!==tags[0][0]))fail('Versão ausente ou divergente')
-  return tags[0].slice(1).map(Number)
+  return tags[0].slice(1).map(n=>Number(n||0))
  }
- const [a,b]=version(base),[c,d]=version(next)
- if(c<5||c<a||c===a&&d<b)fail('Regressão de versão')
- if(base.html!==next.html&&a===c&&b===d)fail('Atualize a versão da interface')
+ const [a,b,patch]=version(base),[c,d,revision]=version(next)
+ if(c<5||c<a||c===a&&(d<b||d===b&&revision<patch))fail('Regressão de versão')
+ if(base.html!==next.html&&a===c&&b===d&&patch===revision)fail('Atualize a versão da interface')
  const cache=x=>x.sw.match(/cacheName\s*=\s*prefix\s*\+\s*['"]([^'"]+)/)?.[1]
  if(!cache(next)||base.assets!==next.assets&&cache(base)===cache(next))fail('Cache offline inválido ou reutilizado')
  const old=base.data,n=next.data
@@ -31,7 +31,7 @@ function validate(repo,base,next) {
   if(n[k].length<Math.max(min,old[k].length))fail('Acervo reduzido em '+k)
   if(old[k].some((id,i)=>id!==n[k][i]))fail('Identificador alterado em '+k+' sem migração')
  }
- return [c,d].join('.')
+ return [c,d,revision].join('.')
 }
 function inspect(ref){
  const read=file=>git('show',ref+':'+file).replace(/\r\n/g,'\n')
