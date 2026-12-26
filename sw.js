@@ -1,9 +1,9 @@
-const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'8.6-banco-v1';
-const files=['etapa86.js','etapa85.js','etapa84.js','index.html','eca.html','digital.html','ux.css','simulados.js','mentor.js','corretor.js','auditor-juridico.js','memoria.js','coordenador.js','cebraspe.js','analista.js','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'8.7-trilhas-v1';
+const files=['etapa87.js','etapa86.js','etapa85.js','etapa84.js','index.html','eca.html','digital.html','ux.css','simulados.js','mentor.js','corretor.js','auditor-juridico.js','memoria.js','coordenador.js','cebraspe.js','analista.js','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const items=await Promise.all(files.map(async url=>{
  const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
- if(!response.ok||response.redirected||url.endsWith('.html')&&!(await response.clone().text()).includes('Preparando Versão 8.6'))throw Error('Arquivo indisponível');
+ if(!response.ok||response.redirected||url.endsWith('.html')&&!(await response.clone().text()).includes('Preparando Versão 8.7'))throw Error('Arquivo indisponível');
  return response;
  }));
  const cache=await caches.open(cacheName);
