@@ -17,13 +17,36 @@ const mapa84=(()=>{
   const name=id=>groups.find(g=>g.code===id.slice(0,2)).title+' '+id.slice(2)
   root.innerHTML='<summary></summary><p>Direito · edital de abertura, páginas 53–58. Os 231 subitens e os 26 tópicos sem subdivisão formam 257 unidades. As marcações gerais de 8.3 não preenchem os subitens.</p><p><a target="_blank" rel="noopener" href="https://cdn.cebraspe.org.br/concursos/ANPD_26/arquivos/377D9A2E4AD60C674546E6DD5AA50A1989AFE4FCADDB7868CEB38F4B39233F02.pdf#page=53">Conferir redação oficial</a> · Rótulos resumidos. Vínculos são pontos de partida, sem certificação de vigência ou cobertura integral.</p><p>54 aulas breves · 132 unidades. Abra a disciplina, consulte a fonte e responda à questão. Use os botões de cada unidade para registrar o estudo.</p><input type="search" placeholder="Ex. competência ou lg4.3" aria-label="Pesquisar no edital"><button aria-pressed="false">Só aulas breves</button><p role="status"></p><div class="parts84"></div>'
   const search=root.querySelector('input'),btn=root.querySelector('button'),out=root.querySelector('.parts84')
+  const panel=document.createElement('section')
+  panel.className='agenda95'
+  root.insertBefore(panel,out)
+  const refresh=()=>{
+   const ids=[...administrativo95.catalog.keys()]
+   const seen=ids.filter(id=>administrativo95.card(data,id))
+   const due=seen.filter(id=>data.admin95[id].due<=Date.now()).sort((a,b)=>data.admin95[a].due-data.admin95[b].due)
+   panel.textContent='Administrativo · '+seen.length+'/64 unidades praticadas · '+due.length+' para revisar. '
+   for(const [title,q] of [['Básico','ab'],['Específico','ae'],['Revisar próxima',due[0]]]){
+    if(!q)continue
+    const b=document.createElement('button')
+    b.type='button';b.textContent=title
+    b.onclick=()=>{
+     search.value=q
+     render()
+     const target=out.querySelector('[data-unit="'+q+'"]')
+     if(target){target.open=true;target.querySelector('summary').focus()}
+    }
+    panel.append(b)
+   }
+  }
   const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
   function update(){
    root.querySelector('summary').textContent='Edital detalhado · '+topics.filter(saved).length+'/'+topics.length+' estudados'
   }
   function render(){
    update()
+   refresh()
    out.replaceChildren()
+   const q=norm(search.value.trim())
    let n=0
    for(const g of groups){
     const block=document.createElement('details')
@@ -31,7 +54,7 @@ const mapa84=(()=>{
     block.open=!!search.value
     for(const t of g.items){
      const id=t.id
-     const rows=topics.filter(r=>r.parent===id&&(btn.getAttribute('aria-pressed')!=='true'||aulas93.catalog.has(id))&&norm([r.id,r.name,t.text,g.title,aulas93.catalog.get(id)?.ref||''].join(' ')).includes(norm(search.value.trim())))
+     const rows=topics.filter(r=>r.parent===id&&(btn.getAttribute('aria-pressed')!=='true'||aulas93.catalog.has(id))&&(q==='ae'||q==='ab'?r.id.startsWith(q):administrativo95.catalog.has(q)?r.id===q:norm([r.id,r.name,t.text,g.title,aulas93.catalog.get(id)?.ref||''].join(' ')).includes(q)))
      if(!rows.length)continue
      n+=rows.length
      const refs=[...new Set(shared.filter(a=>a.includes(id)).flat())].filter(x=>x!==id)
@@ -52,6 +75,7 @@ const mapa84=(()=>{
        draw();update()
        if(k==='coverage83')box.querySelector('#edital83').dispatchEvent(new Event('refresh84'))
       }
+      if(administrativo95.catalog.has(r.id))block.append(administrativo95.build(r,data,current,refresh))
       block.append(el)
      }
     }
