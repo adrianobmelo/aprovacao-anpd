@@ -38,6 +38,17 @@ const assert=require('node:assert/strict')
    await tab.click('#sync90 div button')
    await tab.waitForFunction(()=>d.history.length===5,null,{timeout:6000})
    assert.equal(await tab.evaluate(()=>JSON.parse(localStorage.getItem(copia810.undo)).data[key].history.length),4)
+   await tab.context().setOffline(true)
+   for(const [file,q] of [['index.html','consentimento'],['eca.html','idade'],['digital.html','registros']]){
+    await tab.goto('http://127.0.0.1:8765/'+file)
+    await tab.click('#tutor91 summary',{timeout:5000})
+    await tab.fill('#tutor91 input',q)
+    await tab.click('#tutor91 form button')
+    await tab.waitForSelector('#tutor91 section',{timeout:4000})
+    assert.equal(await tab.evaluate(()=>tutor91.predict('xzyqvvv').length),0)
+    await tab.locator('#tutor91 section button').first().click()
+    assert.ok(await tab.locator('main .read').count()>0)
+   }
    await tab.close()
  }
  async function checkUX(name){
