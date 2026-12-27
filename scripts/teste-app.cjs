@@ -333,6 +333,29 @@ const assert=require('node:assert/strict')
  await openCourse('LGPD')
  await p.waitForURL('http://127.0.0.1:8765/',{timeout:5000})
  assert.equal(await p.evaluate(()=>d.writing6[0]),'redação')
+ // A fila deve abrir a questão vencida em outra disciplina sem reagendá-la.
+ {
+  const tab=await browser.newPage({viewport:{width:507,height:1024}})
+  await tab.goto('http://127.0.0.1:8765/eca.html')
+  tab.on('pageerror',e=>errors.push(e.message))
+  const seed=await tab.evaluate(()=>{
+   const [id,future]=Array.from(administrativo95.catalog.keys())
+   const now=Date.now(),card={...memoriaANPD.schedule(null,0,now-86400000),hits:0,total:1}
+   localStorage.setItem('anpd-1',JSON.stringify({...empty,subject:'lgpd',admin95:{[id]:card,[future]:{...card,due:now+86400000}}}))
+   return {id,card}
+  })
+  await tab.reload()
+  assert.match(await tab.locator('.nextMentor').innerText(),/Direito Administrativo/)
+  await tab.click('.nextMentor button')
+  await tab.waitForSelector('.curso952 .admin95',{timeout:6000})
+  assert.deepEqual(await tab.evaluate(()=>d.runAdm952.ids),[seed.id])
+  assert.deepEqual(await tab.evaluate(id=>d.admin95[id],seed.id),seed.card)
+  await tab.click('.mentorReturn button:first-of-type')
+  await tab.waitForSelector('.nextMentor')
+  assert.match(await tab.locator('.nextMentor').innerText(),/Retomar treino aberto/)
+  assert.equal(await tab.locator('#retencao955 b').count(),4)
+  await tab.close()
+ }
  // Mentor em contexto isolado. Usa apenas histórico sintético.
  await p.evaluate(()=>{
    for(const k of ['anpd-1','anpd-eca-1','anpd-digital-1'])localStorage.removeItem(k)

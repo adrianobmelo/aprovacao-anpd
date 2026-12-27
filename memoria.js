@@ -84,11 +84,14 @@ const memoriaANPD=(()=>{
   d.memory78[id]=schedule(prev,grade,now,v===-1?c:0)
  }
  const sort=(a,b)=>b.risk-a.risk||a.due-b.due
+ function assess(s,id,c,now){
+   const r=c.s?recall(c,now):null
+   const risk=(s!==3&&auditorANPD.caution(s,id)?0.05:0)+(c.strongError?3:0)+(c.grade===0?2:0)+(r===null?0.1:1-r)+Math.min(2,Math.max(0,(now-c.due)/day)/7)
+   return {id,due:c.due,r,risk,stable:c.s>=21&&r>=.9&&c.grade>=2,grade:c.grade,strong:c.strongError}
+ }
  function queue(s,data,now){
   return Object.entries(migrate(s,data)).filter(([id,c])=>validDate(c?.due)&&(active[s].has(id)||s===0&&/^Q\d+$/.test(id))).map(([id,c])=>{
-   const r=c.s?recall(c,now):null
-   const risk=(auditorANPD.caution(s,id)?0.05:0)+(c.strongError?3:0)+(c.grade===0?2:0)+(r===null?0.1:1-r)+Math.min(2,Math.max(0,(now-c.due)/day)/7)
-   return {id,due:c.due,r,risk,stable:c.s>=21&&r>=.9&&c.grade>=2,grade:c.grade,strong:c.strongError}
+   return assess(s,id,c,now)
   })
  }
  const entries=(s,data,now=Date.now())=>queue(s,data,now).filter(c=>c.due<=now).sort(sort)
@@ -140,5 +143,5 @@ const memoriaANPD=(()=>{
   page(5)
   $('.memoryPanel').insertAdjacentHTML('afterbegin','<p role="status">'+safe(title(id))+' · Nova revisão em '+date(next.due)+'</p>')
  }
- return {current,init,valid,schedule,entries,sort,cardId,finish,track,panel,start,reveal,grade}
+ return {current,init,valid,schedule,assess,queue,entries,sort,cardId,finish,track,panel,start,reveal,grade}
 })()
