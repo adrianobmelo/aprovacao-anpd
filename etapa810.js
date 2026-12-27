@@ -1,6 +1,6 @@
 const copia810=(()=>{
  const keys=['anpd-1','anpd-eca-1','anpd-digital-1','anpd-mentor-v1','anpd-prova-88']
- const names=['LGPD e edital','ECA Digital','Direito Digital','Mentor','Simulado e textos']
+ const names=['LGPD, Português e edital','ECA Digital','Direito Digital','Mentor','Simulado e textos']
  const undo='anpd-anterior-810'
  const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
  const maxJSON=12000000
@@ -71,6 +71,7 @@ const copia810=(()=>{
   }
   if(v.reports81!==undefined&&(!Array.isArray(v.reports81)||v.reports81.length>20||!v.reports81.every(r=>validSheet(r)&&date(r.closed81)&&r.closed81>=r.start81&&r.closed81<=r.end81)))
    throw Error('Relatórios incompatíveis')
+  if(v.pt96!==undefined&&(i!==0||!cursoPT.valid(v.pt96)))throw Error('Progresso de Português inválido')
   admin(v)
   // Os validadores dependentes do acervo precisam da página da disciplina correspondente.
   if(typeof key!=='undefined'&&key===k){
@@ -160,7 +161,7 @@ const copia810=(()=>{
  etapasANPD.push(({box,previous})=>{
   const root=document.createElement('details')
   root.id='copia810';root.open=!!previous.querySelector('#copia810')?.open
-  root.innerHTML='<summary>Backup completo e recuperação</summary><p>Inclui as quatro áreas, edital, Mentor, simulado e textos. O JSON contém suas anotações em texto aberto. Guarde em local privado. Importe só arquivos seus. Feche outras abas antes de restaurar.</p><button>Exportar tudo</button><p><label>Restaurar cópia completa <input type="file" accept=".json,application/json"></label></p><button>Desfazer última restauração</button> <button>Exportar cópia anterior</button><p role="status"></p>'
+  root.innerHTML='<summary>Backup completo e recuperação</summary><p>Inclui as cinco áreas, edital, Mentor, simulado e textos. O JSON contém suas anotações em texto aberto. Guarde em local privado. Importe só arquivos seus. Feche outras abas antes de restaurar.</p><button>Exportar tudo</button><p><label>Restaurar cópia completa <input type="file" accept=".json,application/json"></label></p><button>Desfazer última restauração</button> <button>Exportar cópia anterior</button><p role="status"></p>'
   const msg=root.querySelector('[role=status]'),[out,back,previousCopy]=root.querySelectorAll('button')
   function error(e){msg.textContent='Não foi possível concluir. Confira o espaço disponível e o arquivo. '+e.message}
   function restore(pack){

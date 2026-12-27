@@ -19,6 +19,26 @@ const previous=pack()
 delete previous.data[lgpd].subject
 assert.equal(api.parse(encode(previous)).data[lgpd].history.length,1)
 const admin={s:1,difficulty:2,last:100,due:200,grade:2,strongError:false,hits:1,total:1}
+// O conteúdo é carregado de verdade para conferir os IDs do simulado restaurado.
+const lessons=vm.runInContext(fs.readFileSync(path.join(root,'portugues-dados.js'),'utf8')+'\n;aulasPT',ctx)
+vm.runInContext(fs.readFileSync(path.join(root,'portugues.js'),'utf8'),ctx)
+const ids=['pt1','pt2','pt3',...[2,8,4,4].flatMap((n,i)=>Array.from({length:n},(_,j)=>'pt'+(4+i)+'.'+(1+j)))]
+assert.deepEqual(Array.from(lessons,t=>t.id),ids)
+const texts=new Set()
+for(const t of lessons){
+ assert.ok(t.titulo&&t.teoria&&t.exemplo&&t.dica&&t.mapa.length>=3)
+ assert.equal(t.questoes.length,3)
+ for(const [text,key,note] of t.questoes){
+  assert.ok(text&&['C','E'].includes(key)&&note&&!texts.has(text))
+  texts.add(text)
+ }
+}
+const ptPack=pack()
+ptPack.data[lgpd].pt96={cards:{pt1:admin},items:{},runs:0,run:{ids:ids.map(id=>id+'/0'),answers:['E']}}
+assert.equal(api.parse(encode(ptPack)).data[lgpd].pt96.run.answers[0],'E')
+ptPack.data[lgpd].pt96.run.ids[1]='pt1/0'
+throws(()=>api.parse(encode(ptPack)))
+console.log('Português · 21 aulas, 63 itens únicos, retomada e rejeição de IDs duplicados')
 const withAdmin=pack()
 Object.assign(withAdmin.data[lgpd],{admin95:{ab1:admin},runAdm952:{ids:['ab1','ab2.1'],j:0,hits:1,answer:'C'},notesAdm952:{ab1:'anotação'},textAdm952:'texto'})
 api.parse(encode(withAdmin))

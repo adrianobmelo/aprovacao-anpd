@@ -74,7 +74,7 @@ const assert=require('node:assert/strict')
    assert.equal(await tab.evaluate(()=>JSON.parse(localStorage.getItem(copia810.undo)).data[key].history.length),4)
    async function auditUX(){
     await tab.emulateMedia({reducedMotion:'reduce'})
-    const labels=['LGPD','ECA Digital','Direito Digital','Direito Administrativo']
+    const labels=['LGPD','ECA Digital','Direito Digital','Direito Administrativo','Português']
     assert.deepEqual(await tab.locator('.subjects button').allTextContents(),labels)
     assert.equal(await tab.locator('.subjects [aria-current]').count(),1)
     for(const night of [false,true]){
@@ -333,6 +333,52 @@ const assert=require('node:assert/strict')
  await openCourse('LGPD')
  await p.waitForURL('http://127.0.0.1:8765/',{timeout:5000})
  assert.equal(await p.evaluate(()=>d.writing6[0]),'redação')
+ // Português usa os dados da página principal, inclusive ao chegar de outra área.
+ {
+  const tab=await browser.newPage({viewport:{width:507,height:1024}})
+  tab.on('pageerror',e=>errors.push(e.message))
+  tab.setDefaultTimeout(5500)
+  const click=name=>tab.locator('.cursoPT').getByRole('button',{name,exact:true}).click()
+  await tab.goto('http://127.0.0.1:8765/digital.html')
+  await tab.click('.subjects button:text-is("Português")')
+  await tab.waitForSelector('.ptTopics button')
+  assert.equal(await tab.locator('.ptTopics button').count(),21)
+  assert.equal(await tab.locator('.subjects [aria-current]').innerText(),'Português')
+  await tab.locator('.ptTopics button').first().click()
+  assert.equal(await tab.locator('.ptMap li').count(),3)
+  await click('Concluir aula')
+  await click('Resolver questões')
+  await click('Em branco')
+  assert.match(await tab.locator('.cursoPT').innerText(),/Gabarito/)
+  await click('Português')
+  await click('Provas oficiais')
+  assert.equal(await tab.locator('.cursoPT details').count(),10)
+  await click('Voltar a Português')
+  await click('Simulado')
+  await click('Iniciar simulado')
+  await click('Certo')
+  assert.equal(await tab.evaluate(()=>{
+   const pack=copia810.snapshot()
+   copia810.parse(JSON.stringify(pack))
+   pack.data[key].pt96.run.answers[0]='?'
+   try{copia810.parse(JSON.stringify(pack));return false}catch{return true}
+  }),true)
+  await tab.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+  await tab.context().setOffline(true)
+  await tab.reload()
+  await tab.locator('.ptTopics button').first().click()
+  await click('Resolver questões')
+  assert.match(await tab.locator('.cursoPT h2').innerText(),/Questões comentadas/)
+  await click('Português')
+  await click('Retomar simulado')
+  assert.deepEqual(await tab.evaluate(()=>d.pt96.run.answers),['C'])
+  for(let i=1;i<21;i++)await click('Em branco')
+  assert.equal(await tab.evaluate(()=>d.pt96.runs),1)
+  await click('Voltar ao início')
+  await tab.waitForSelector('#mentor')
+  assert.equal(await tab.locator('.subjects [aria-current]').innerText(),'LGPD')
+  await tab.close()
+ }
  // A fila deve abrir a questão vencida em outra disciplina sem reagendá-la.
  {
   const tab=await browser.newPage({viewport:{width:507,height:1024}})
@@ -353,7 +399,7 @@ const assert=require('node:assert/strict')
   await tab.click('.mentorReturn button:first-of-type')
   await tab.waitForSelector('.nextMentor')
   assert.match(await tab.locator('.nextMentor').innerText(),/Retomar treino aberto/)
-  assert.equal(await tab.locator('#retencao955 b').count(),4)
+  assert.equal(await tab.locator('#retencao955 b').count(),5)
   await tab.close()
  }
  // Mentor em contexto isolado. Usa apenas histórico sintético.

@@ -1,11 +1,11 @@
 {
   "perfil": "ux-anpd",
-  "revisao": "d4f7c7ca78a98acefab6d792acd80858576278f636eafd0a4e15cab4e865e3d8",
-  "obstaculo": "O Mentor omitia as revisões vencidas de Direito Administrativo.",
-  "proposta": "Incluir a agenda administrativa e abrir o tópico ou treino indicado, com prioridade por risco e tempo disponível.",
-  "jornada": "A avaliação prévia pediu retomada sem perda de progresso. A revisão final conferiu acesso entre áreas, separação entre estudo marcado e retenção estimada, orçamento e retomada.",
-  "evidencias": "Instância independente ux-anpd aprovou base955..8364803 após revisar o diff e o cenário ECA → Administrativo. Executou com sucesso git diff --check e testes de cache, salvamento, simulados e backup.",
-  "limitacoes": "Chrome na CI pendente na revisão local. Safari, iPad físico e Pencil não ensaiados. Risco por bloco, recorrência e confiança dependem do histórico disponível.",
+  "revisao": "ce98f6fbb49164f98e7d21a1cab1fe96573077a92a42ff71b1beec70d3ef2e2c",
+  "obstaculo": "Português estava fragmentado, sem entrada própria nem treino contínuo.",
+  "proposta": "Quinta aba acessível nas três páginas, com 21 aulas, prática, simulado retomável e agenda do Mentor.",
+  "jornada": "Revisão prévia definiu acesso direto, alvos de toque e preservação dos dados. Revisão final identificou e confirmou a correção da retomada indevida de prova ao abrir exercícios de aula.",
+  "evidencias": "Instância independente ux-anpd aprovou base96..43e9d68 após revisão de código e do cenário offline, testes de backup, cache, salvamento, simulados, sintaxe e diff.",
+  "limitacoes": "Chrome na CI pendente na revisão local. Safari, iPad físico e Pencil não ensaiados. PDFs oficiais exigem internet.",
   "bloqueios": [],
   "parecer": "aprovado"
 }
