@@ -38,6 +38,34 @@ const assert=require('node:assert/strict')
    await tab.click('#sync90 div button')
    await tab.waitForFunction(()=>d.history.length===5,null,{timeout:6000})
    assert.equal(await tab.evaluate(()=>JSON.parse(localStorage.getItem(copia810.undo)).data[key].history.length),4)
+   async function auditUX(){
+    await tab.emulateMedia({reducedMotion:'reduce'})
+    const labels=['LGPD','ECA Digital','Direito Digital','Direito Administrativo']
+    assert.deepEqual(await tab.locator('.subjects button').allTextContents(),labels)
+    assert.equal(await tab.locator('.subjects [aria-current]').count(),1)
+    for(const night of [false,true]){
+     await tab.evaluate(n=>{document.documentElement.classList.toggle('night',n);document.documentElement.classList.toggle('largeText',n)},night)
+     for(const [width,height] of [[320,900],[507,1024],[768,1024],[1024,768],[820,1180],[1180,820]]){
+      await tab.setViewportSize({width,height})
+      const problems=await tab.evaluate(()=>{
+       const issues=[]
+       if(document.documentElement.scrollWidth>innerWidth)issues.push('rolagem horizontal')
+       for(const b of document.querySelectorAll('.subjects button,#sobreBtn')){
+        const rect=b.getBoundingClientRect()
+        if(rect.width<44||rect.height<44||b.scrollWidth>b.clientWidth+1||rect.right>innerWidth+1||rect.left<0)issues.push(b.textContent)
+       }
+       return issues
+      })
+      assert.deepEqual(problems,[],tab.url()+' · '+width+' · escuro='+night)
+     }
+    }
+    await tab.evaluate(()=>document.documentElement.classList.remove('night','largeText'))
+    await tab.locator('#sobreBtn').focus()
+    await tab.keyboard.press('Enter')
+    await tab.waitForSelector('#sobreApp[open]',{timeout:3000})
+    await tab.keyboard.press('Escape')
+    assert.ok(await tab.evaluate(()=>document.activeElement.id==='sobreBtn'&&!document.querySelector('#sobreApp').open))
+   }
    async function checkAbout(){
     const before=await tab.evaluate(()=>[location.href,JSON.stringify(d),document.querySelector('main').innerHTML])
     await tab.click('#sobreBtn',{timeout:4000})
@@ -58,6 +86,7 @@ const assert=require('node:assert/strict')
    await tab.context().setOffline(true)
    for(const [file,q] of [['index.html','consentimento'],['eca.html','idade'],['digital.html','registros']]){
     await tab.goto('http://127.0.0.1:8765/'+file)
+    await auditUX()
     await checkAbout()
     await tab.click('#tutor91 summary',{timeout:5000})
     await tab.fill('#tutor91 input',q)
@@ -102,6 +131,7 @@ const assert=require('node:assert/strict')
    await tab.click('.subjects button:text-is("Direito Administrativo")')
    assert.equal(await tab.locator('.subjects [aria-current]').innerText(),'Direito Administrativo')
    assert.equal(await tab.locator('.curso952 .hero').count(),1)
+   await auditUX()
    const admNav=name=>tab.click('nav button:text-is("'+name+'")',{timeout:4000})
    await admNav('Aulas')
    assert.equal(await tab.locator('.curso952 article').count(),64)

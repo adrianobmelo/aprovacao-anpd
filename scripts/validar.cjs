@@ -54,3 +54,5 @@ function inspect(ref){
 const original=inspect(floor),previous=inspect(base),candidate=inspect(tip)
 validate(repo,original,candidate)
 console.log('Aprovação ANPD',validate(repo,previous,candidate),'· estrutura e compatibilidade conferidas')
+require('./revisao-ux.cjs').check(base,tip)
+require('./teste-revisao-ux.cjs')
