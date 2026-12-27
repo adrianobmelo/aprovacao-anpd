@@ -21,31 +21,54 @@ const prova88=(()=>{
    const dlg=document.createElement('dialog')
    dlg.id='folha88'
    document.body.append(dlg)
-   let x=read(),tab='item',timer
-   const write=()=>{try{localStorage.setItem(key88,JSON.stringify(x));return true}catch{alert('Não foi possível salvar a prova. Verifique o armazenamento.');return false}}
+   let x=read(),tab='item',timer,expiryFailed=false
+   function saveState(next){
+    try{localStorage.setItem(key88,JSON.stringify(next));return true}catch{return false}
+   }
+   function warning(){
+    const message='Não foi possível salvar a prova. Verifique o armazenamento e tente novamente.'
+    const status=dlg.querySelector('[role="alert"]')
+    if(status)status.textContent=message
+    else alert(message)
+   }
+   const write=()=>{
+    if(!saveState(x)){warning();return false}
+    const status=dlg.querySelector('[role="alert"]')
+    if(status)status.textContent=''
+    return true
+   }
+   function persist(next,nextTab){
+    if(!saveState(next)){warning();return false}
+    x=next;tab=nextTab;expiryFailed=false;return true
+   }
    function reset(){
-    x={edition:1,end:Date.now()+18000000,a:Array(120).fill(''),i:0,finished:false}
-    tab='item';return write()
+    return persist({edition:1,end:Date.now()+18000000,a:Array(120).fill(''),i:0,finished:false},'item')
    }
    if(!valid(x)&&!reset()){dlg.remove();return}
    function finish(){
-    x.finished=true;tab='item';write();draw()
+    if(persist({...x,finished:true},'item'))draw()
+    else if(Date.now()>=x.end)expiryFailed=true
    }
    function tick(){
     if(x.finished)return
     const seconds=Math.ceil((x.end-Date.now())/1000)
-    if(seconds<=0){finish();return}
+    if(seconds<=0){
+     const time=dlg.querySelector('time')
+     if(time)time.textContent='00:00:00'
+     if(!expiryFailed)finish()
+     return
+    }
     dlg.querySelector('time').textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(i=>String(i).padStart(2,'0')).join(':')
    }
    function draw(){
     const i=x.i,a=x.a,n=a.filter(Boolean).length
-    dlg.innerHTML='<button data-close style="float:right">Fechar</button><h3>'+(x.finished?'Resultado':'<time></time>')+'</h3>'
+    dlg.innerHTML='<button data-close style="float:right">Fechar</button><h3>'+(x.finished?'Resultado':'<time></time>')+'</h3><p role="alert"></p>'
     dlg.querySelector('[data-close]').onclick=()=>dlg.close()
     const add=(label,fn,on=false)=>{
      const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(on));b.onclick=()=>{if(!x.finished&&Date.now()>=x.end){finish();return}fn()};dlg.append(b);return b
     }
     const para=s=>{const p=document.createElement('p');p.textContent=s;dlg.append(p)}
-    const move=j=>{x.i=j;tab='item';write();draw()}
+    const move=j=>{if(persist({...x,i:j},'item'))draw()}
     if(x.finished){
      const b=score(x,0,50),e=score(x,50,120)
      para('Básicos '+b+'/50 · Específicos '+e+'/70 · Total '+(b+e)+'/120')
@@ -73,7 +96,7 @@ const prova88=(()=>{
      else{
       para((i<50?'Básicos':'Específicos')+' · Item '+(i+1))
       para(bank88[i][1])
-      for(const [v,name] of [['C','Certo'],['E','Errado'],['','Em branco']])add(name,()=>{a[i]=v;write();draw()},v===a[i])
+      for(const [v,name] of [['C','Certo'],['E','Errado'],['','Em branco']])add(name,()=>{const answers=x.a.slice();answers[i]=v;if(persist({...x,a:answers},tab))draw()},v===a[i])
       dlg.append(document.createElement('hr'))
       add('Anterior',()=>move(i-1)).disabled=i===0
       add('Próximo',()=>move(i+1)).disabled=i===119

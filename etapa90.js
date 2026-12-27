@@ -16,7 +16,7 @@ const sync90=(()=>{
   root.id='sync90';root.open=!!previous.querySelector('#sync90')?.open
   root.innerHTML='<summary>Sincronizar iPad e computador</summary><p>Gere o arquivo no aparelho de origem e guarde em pasta privada acessível aos dois. No destino, escolha sua cópia e compare os registros. A troca é manual. Cada seleção substitui o registro inteiro, inclusive anotações. Registros ausentes na origem não apagam o destino.</p><button>Gerar arquivo de troca</button><p><label>Arquivo do outro aparelho <input type="file" accept=".json,application/json"></label></p><p role="status"></p><div></div><p>Depois da conferência, exporte a nova cópia para levar ao primeiro aparelho. Feche as outras abas durante a troca.</p>'
   const out=root.querySelector('div'),msg=root.querySelector('[role=status]')
-  root.querySelector('button').onclick=()=>{try{a.exportAll()}catch{msg.textContent='Falha ao exportar.'}}
+  root.querySelector('button').onclick=()=>{try{msg.textContent=a.exportAll()==='anpd-recovery-1'?'Arquivo de recuperação gerado; contém dados inválidos e não pode ser usado para sincronização.':'Arquivo de troca exportado.'}catch{msg.textContent='Falha ao exportar.'}}
   root.querySelector('input').onchange=async e=>{
    out.replaceChildren()
    try{
@@ -37,6 +37,7 @@ const sync90=(()=>{
      try{
       const selected=[...out.querySelectorAll('input:checked')].map(n=>n.value)
       if(!selected.length){msg.textContent='Selecione um registro.';return}
+      if(document.querySelector('#warn')){msg.textContent='Há progresso não salvo. Exporte uma cópia e resolva a falha de salvamento antes de sincronizar.';return}
       if(!same(a.snapshot().data,local.data)){msg.textContent='O progresso mudou. Selecione o arquivo novamente.';return}
       if(!confirm('Substituir os registros selecionados? A cópia anterior ficará em Backup completo.'))return
       a.apply(remote,selected);location.reload()

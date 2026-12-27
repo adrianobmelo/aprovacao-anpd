@@ -70,9 +70,11 @@ const simuladoANPD=(()=>{
   const r=d.run
   if(!r?.sheet81)return
   if(Date.now()>=r.end81)return finish()
-  if(field===3)r.j=value
-  else r.sheet81[r.j][field]=value
-  save();render()
+  if(![0,1,2,3].includes(field)||field===0&&![0,1,2].includes(value)||field===1&&![0,1,2,3].includes(value)||field===2&&typeof value!=='boolean'||field===3&&(!Number.isInteger(value)||value<0||value>=r.ids.length))return
+  if(coordenadorANPD.persist(()=>{
+   if(field===3)r.j=value
+   else r.sheet81[r.j][field]=value
+  }))render()
  }
  function render(){
   const r=d.run
