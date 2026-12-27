@@ -260,3 +260,14 @@ body:has(#sobreApp[open]){overflow:hidden}
 #sobreApp p,#sobreApp small{color:inherit}
 
 #sobreApp ol{padding-left:1.4em;margin-top:0}#sobreApp li{margin:0 0 .8em}#sobreApp li::marker{color:var(--link);font-weight:700}
+
+.subjects{grid-template-columns:1fr 1fr 1.1fr 1.5fr 1fr}
+.subjects button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:1000px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.subjects button:last-child{grid-column:1/-1}}
+.cursoPT{max-width:850px;margin:auto;overflow-wrap:anywhere;line-height:1.6}
+.cursoPT :is(button,select,summary,a){min-height:44px;max-width:100%;white-space:normal}
+.cursoPT a,.cursoPT summary{display:flex;align-items:center}
+.cursoPT .actions,.cursoPT .ptTopics{display:flex;flex-wrap:wrap;gap:8px}
+.cursoPT .ptTopics button{flex:1 1 240px;text-align:left}
+.cursoPT aside,.cursoPT .ptMap li{border-inline-start:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);padding:12px;margin-block:10px;border-radius:6px}
+.cursoPT .ptMap{list-style:none;padding:0 0 0 16px;border-inline-start:1px solid var(--accent)}
