@@ -71,8 +71,35 @@ ae9|16 Resolução CD/ANPD 4/2023, art. 8º|Classifique a infração antes de gr
   const c=data?.admin95?.[id]
   return c&&[c.s,c.difficulty,c.last,c.due,c.hits,c.total].every(Number.isFinite)&&c.s>0?c:null
  }
- function build(r,data,current,refresh){
-  const {ref,theory,example,key,item,why}=catalog.get(r.id)
+ function validRun(run){
+  return !!run&&typeof run==='object'&&Array.isArray(run.ids)&&run.ids.length>0&&
+   new Set(run.ids).size===run.ids.length&&run.ids.every(id=>catalog.has(id))&&
+   Number.isInteger(run.j)&&run.j>=0&&run.j<run.ids.length&&
+   (run.answer===undefined||typeof run.answer==='string'&&run.answer.length>0)&&
+   Number.isInteger(run.hits)&&run.hits>=0&&run.hits<=run.j+Number(!!run.answer)
+ }
+ function respond(id,choice,current,run=null){
+  const row=catalog.get(id)
+  if(!row||!['C','E'].includes(choice)||run&&
+   (run!==d.runAdm952||!validRun(run)||run.answer||run.ids[run.j]!==id))return null
+  const {key,why}=row,correct=choice===key
+  const feedback=(correct?'Acertou. ':'Revise. ')+(key==='C'?'Certo. ':'Errado. ')+why
+  if(current)return {message:feedback+' Para registrar, responda na página LGPD.',registered:false}
+  const now=Date.now(),prev=card(d,id),free=!!prev&&prev.due>now
+  const message=feedback+(free?' Prática livre. A revisão já está agendada.':'')
+  if(!free||run){
+   if(!coordenadorANPD.persist(()=>{
+    if(!free){
+     const next={...memoriaANPD.schedule(prev,correct?2:0,now),hits:(prev?.hits||0)+Number(correct),total:(prev?.total||0)+1}
+     d.admin95={...d.admin95,[id]:next}
+    }
+    if(run){run.hits+=Number(correct);run.answer=message}
+   }))return null
+  }
+  return {message,registered:!free}
+ }
+ function build(r,data,current,refresh,run=null){
+  const {ref,theory,example,item}=catalog.get(r.id)
   const root=document.createElement('details')
   root.className='admin95'
   root.dataset.unit=r.id
@@ -116,19 +143,15 @@ ae9|16 Resolução CD/ANPD 4/2023, art. 8º|Classifique a infração antes de gr
    const b=add('button',choice==='C'?'Certo':'Errado',controls)
    b.type='button'
    b.onclick=()=>{
-    const correct=choice===key
-    out.textContent=(correct?'Acertou. ':'Revise. ')+(key==='C'?'Certo. ':'Errado. ')+why
-    if(current){out.textContent+=' Para registrar, responda na página LGPD.';return}
-    const now=Date.now(),prev=card(d,r.id)
-    if(prev&&prev.due>now){out.textContent+=' Prática livre. A revisão já está agendada.';return}
-    const next={...memoriaANPD.schedule(prev,correct?2:0,now),hits:(prev?.hits||0)+Number(correct),total:(prev?.total||0)+1}
-    const old=d.admin95
-    d.admin95={...old,[r.id]:next}
-    if(!save()){d.admin95=old;out.textContent+=' Falha ao salvar.';return}
-    draw();refresh()
+    if(run?.answer)return false
+    const result=respond(r.id,choice,current,run)
+    if(!result){out.textContent='Não foi possível salvar a resposta. O progresso anterior foi mantido. Tente novamente.';return false}
+    out.textContent=result.message
+    if(result.registered){draw();refresh()}
+    return true
    }
   }
   return root
  }
- return {catalog,card,build}
+ return {catalog,card,build,validRun,respond}
 })()

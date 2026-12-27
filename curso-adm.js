@@ -8,6 +8,7 @@ const cursoAdm=(()=>{
  const done=r=>d[field(r)]?.[r.id]===true
  const label=r=>(r.id.startsWith('ab')?'Básico':'Específico')+' · '+r.id.slice(2)
  const due=()=>units.filter(r=>memory(r)?.due<=Date.now()).sort((a,b)=>memory(a).due-memory(b).due)
+ const validSession=run=>administrativo95.validRun(run)&&run.ids.every(id=>units.some(r=>r.id===id))
  function put(parent,tag,text='',cls=''){
   const n=document.createElement(tag)
   n.className=cls;n.textContent=text;parent.append(n);return n
@@ -33,8 +34,8 @@ const cursoAdm=(()=>{
   window.scrollTo(0,0)
   return view
  }
- function panel(r){
-  return administrativo95.build(r,d,0,()=>{})
+ function panel(r,run=null){
+  return administrativo95.build(r,d,0,()=>{},run)
  }
  function list(view,rows,fn){
   const input=put(view,'input')
@@ -66,14 +67,18 @@ const cursoAdm=(()=>{
   note.placeholder='Minhas anotações sobre esta aula'
   note.setAttribute('aria-label',note.placeholder)
   note.value=d.notesAdm952?.[r.id]||''
-  note.oninput=()=>{d.notesAdm952={...d.notesAdm952,[r.id]:note.value};save()}
+  const status=put(v,'small')
+  status.setAttribute('role','status')
+  note.oninput=()=>{
+   d.notesAdm952={...d.notesAdm952,[r.id]:note.value}
+   status.textContent=save()?'Anotação salva':'Não foi possível salvar. O texto permanece aqui; exporte o progresso antes de sair.'
+  }
   const actions=put(v,'div','','actions')
   const i=units.indexOf(r)
   if(i)button(actions,'Anterior',()=>lesson(units[i-1]))
   button(actions,done(r)?'Marcar como pendente':'Concluir aula',()=>{
-   const k=field(r),old=d[k]
-   d[k]={...old,[r.id]:!done(r)}
-   if(!save()){d[k]=old;return}
+   const k=field(r)
+   if(!coordenadorANPD.persist(()=>{d[k]={...d[k],[r.id]:!done(r)}}))return
    if(done(r)&&units[i+1])lesson(units[i+1])
    else open(2)
   },'primary')
@@ -82,15 +87,17 @@ const cursoAdm=(()=>{
  }
  function start(rows){
   if(!rows.length)return
-  d.runAdm952={ids:rows.map(r=>r.id),j:0,hits:0}
-  save();quiz()
+  if(d.runAdm952&&!validSession(d.runAdm952)&&!confirm('O treino salvo é inválido. Substituir apenas esta sequência por um novo treino? As revisões registradas serão mantidas.'))return
+  if(coordenadorANPD.persist(()=>{d.runAdm952={ids:rows.map(r=>r.id),j:0,hits:0}}))quiz()
  }
  function quiz(){
   const run=d.runAdm952
+  if(!validSession(run))return open(3)
   const r=units.find(x=>x.id===run.ids[run.j])
+  if(!r)return open(3)
   const v=screen(3,'Questão '+(run.j+1)+' de '+run.ids.length)
   put(v,'p',label(r)+' · '+r.name)
-  const a=panel(r)
+  const a=panel(r,run)
   a.open=true
   const hints=[...a.querySelectorAll('summary, small, a, .tree94')]
   for(const n of hints)n.hidden=true
@@ -104,39 +111,40 @@ const cursoAdm=(()=>{
    button(actions,last?'Ver resultado':'Próxima questão',()=>{
     if(d.runAdm952!==run||!run.answer)return
     if(last){
-     delete d.runAdm952;save()
+     if(!coordenadorANPD.persist(()=>{delete d.runAdm952}))return
      const end=screen(3,'Resultado do treino')
      put(end,'h2',run.hits+' de '+run.ids.length+' acertos')
      button(end,'Novas questões',()=>open(3),'primary')
      button(end,'Revisão',()=>open(5))
-    }else{run.j++;delete run.answer;save();quiz()}
+    }else if(coordenadorANPD.persist(()=>{run.j++;delete run.answer}))quiz()
    },'primary')
   }
   if(run.answer){
    a.querySelector('[role=status]').textContent=run.answer
    reveal()
-  }else controls.forEach((b,i)=>{
+  }else controls.forEach(b=>{
    const answer=b.onclick
    b.onclick=()=>{
-    if(run.answer)return
-    answer()
-    if(info(r).key===(i?'E':'C'))run.hits++
-    run.answer=a.querySelector('[role=status]').textContent
-    save();reveal()
+    if(run.answer||d.runAdm952!==run)return
+    if(answer())reveal()
    }
   })
   button(actions,'Pausar',()=>open(0))
   button(actions,'Encerrar treino',()=>{
    if(!confirm('Encerrar esta sequência? As revisões já registradas serão mantidas.'))return
-   delete d.runAdm952;save();open(3)
+   if(coordenadorANPD.persist(()=>{delete d.runAdm952}))open(3)
   })
  }
  function open(p=0){
   const pending=units.filter(r=>!done(r)),next=pending[0]||units[0]
   const seen=units.filter(memory),review=due()
-  const run=d.runAdm952
-  if(p===3&&run&&Array.isArray(run.ids)&&run.ids[run.j]&&run.ids.every(id=>administrativo95.catalog.has(id)))return quiz()
+  const rawRun=d.runAdm952,run=validSession(rawRun)?rawRun:null
+  if(p===3&&run)return quiz()
   const v=screen(p,p?names[p]:'')
+  if(rawRun&&!run){
+   const warning=put(v,'p','Treino salvo inválido. As revisões e anotações permanecem disponíveis. Escolha um novo treino para substituir apenas a sequência inválida.')
+   warning.setAttribute('role','status')
+  }
   if(p===0){
    const hero=put(v,'section','','hero')
    put(hero,'div','Direito Administrativo','tag')
@@ -202,7 +210,8 @@ const cursoAdm=(()=>{
    const t=put(a,'textarea')
    t.rows=14;t.setAttribute('aria-label','Resposta discursiva');t.value=d.textAdm952||''
    const status=put(a,'small')
-   t.oninput=()=>{d.textAdm952=t.value;status.textContent=save()?'Rascunho salvo · '+t.value.length+' caracteres':'Falha ao salvar'}
+   status.setAttribute('role','status')
+   t.oninput=()=>{d.textAdm952=t.value;status.textContent=save()?'Rascunho salvo · '+t.value.length+' caracteres':'Não foi possível salvar. O texto permanece aqui; exporte o progresso antes de sair.'}
    const guide=put(a,'details')
    put(guide,'summary','Roteiro de autocorreção')
    for(const id of ['ab2.2','ab2.3','ae4.4'])put(guide,'p',administrativo95.catalog.get(id).theory)

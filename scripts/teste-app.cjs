@@ -10,6 +10,40 @@ const assert=require('node:assert/strict')
  await p.goto('http://127.0.0.1:8765/')
  await p.waitForSelector('nav button',{timeout:8000})
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+ // Falha real de escrita simulada em uma sessão de navegador isolada.
+ {
+  const tab=await browser.newPage({viewport:{width:820,height:1180}})
+  tab.on('pageerror',e=>errors.push(e.message))
+  await tab.goto('http://127.0.0.1:8765/')
+  await tab.waitForSelector('.subjects button',{timeout:8000})
+  await tab.evaluate(()=>{
+   const original=Storage.prototype.setItem
+   const fail=function(k,value){if(k===key)throw new DOMException('Quota simulada','QuotaExceededError');return original.call(this,k,value)}
+   start(0)
+   const before=JSON.stringify(d),stored=localStorage.getItem(key),count=d.history.length
+   const requireOK=(yes,msg)=>{if(!yes)throw Error(msg)}
+   $('main .levelPick').value='3'
+   try{
+    Storage.prototype.setItem=fail
+    answer(0)
+    requireOK(JSON.stringify(d)===before&&localStorage.getItem(key)===stored&&!d.run.a,'Resposta não persistida alterou progresso')
+    requireOK(document.querySelector('#warn[role=alert]')?.textContent.includes('Armazenamento indisponível'),'Aviso acessível ausente')
+    let activated=false
+    offer({postMessage(){activated=true}})
+    document.querySelector('#refresh').click()
+    requireOK(!activated,'Atualização permitida com falha de salvamento')
+   }finally{Storage.prototype.setItem=original}
+   $('main .levelPick').value='3'
+   answer(0);answer(0)
+   requireOK(d.history.length===count+1&&JSON.parse(localStorage.getItem(key)).history.length===count+1&&!document.querySelector('#warn'),'Nova tentativa não persistiu exatamente uma vez')
+   const invalid=copia810.snapshot()
+   invalid.data[key].runAdm952={ids:['inexistente'],j:0,hits:0}
+   let rejected=false
+   try{copia810.parse(JSON.stringify(invalid))}catch{rejected=true}
+   requireOK(rejected&&d.history.length===count+1,'Backup inválido não rejeitado')
+  })
+  await tab.close()
+ }
  // Cobertura declarada e desempenho são independentes.
  {
    const tab=await browser.newPage({viewport:{width:390,height:844}})

@@ -1,6 +1,7 @@
 // Node 20+ · sem dependências. Execute a partir da raiz.
 const {execFileSync}=require('node:child_process')
 const vm=require('node:vm')
+const offline=require('./cache-offline.cjs')
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024})
 const floor='d2d9ffc089bdbc87dd37ce7a8936ac81f09b81df'
 const base=process.argv[2]||process.env.BASE_SHA||'origin/main'
@@ -23,8 +24,7 @@ function validate(repo,base,next) {
  const [a,b,patch]=version(base),[c,d,revision]=version(next)
  if(c<5||c<a||c===a&&(d<b||d===b&&revision<patch))fail('Regressão de versão')
  if(base.html!==next.html&&a===c&&b===d&&patch===revision)fail('Atualize a versão da interface')
- const cache=x=>x.sw.match(/cacheName\s*=\s*prefix\s*\+\s*['"]([^'"]+)/)?.[1]
- if(!cache(next)||base.assets!==next.assets&&cache(base)===cache(next))fail('Cache offline inválido ou reutilizado')
+ offline.checkUpdate(base.offline,next.offline)
  const old=base.data,n=next.data
  if(n.key!=='anpd-1'||!n.saved)fail('Armazenamento incompatível')
  for(const [k,min] of Object.entries({topics:16,exams:61,bank:111,corpus:81,course:13,origins:27,names:8})){
@@ -33,10 +33,10 @@ function validate(repo,base,next) {
  }
  return [c,d,revision].join('.')
 }
-function inspect(ref){
+function inspect(ref,strict=false){
  const read=file=>git('show',ref+':'+file).replace(/\r\n/g,'\n')
  const html=read('index.html'),sw=read('sw.js')
- const assets=['index.html','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(p=>git('rev-parse',ref+':'+p).trim()).join(',')
+ const precache=offline.inspect(sw,p=>git('rev-parse','--verify',ref+':'+p).trim(),read,strict)
  JSON.parse(read('manifest.webmanifest'))
  new vm.Script(sw)
  const app=html.split('<script>')[1].split('</script>')[0]
@@ -49,10 +49,13 @@ function inspect(ref){
  bank:bank.map(t=>t[1]),exams:exams.map(t=>JSON.stringify([t[0],t[1],t[7]])),origins,
  features:[library,maps,saveBranch,highlight,speakLaw,performanceLaw,reinforce,pastExams,backup,restore].map(f=>f.name)
 })`,{}, {timeout:3000,contextCodeGeneration:{strings:false,wasm:false}}))
- return {html,sw,assets,data}
+ return {html,sw,offline:precache,data}
 }
-const original=inspect(floor),previous=inspect(base),candidate=inspect(tip)
+const original=inspect(floor),previous=inspect(base),candidate=inspect(tip,true)
 validate(repo,original,candidate)
 console.log('Aprovação ANPD',validate(repo,previous,candidate),'· estrutura e compatibilidade conferidas')
 require('./revisao-ux.cjs').check(base,tip)
 require('./teste-revisao-ux.cjs')
+require('./teste-cache-offline.cjs')
+require('./teste-salvamento.cjs')
+require('./teste-backup.cjs')
