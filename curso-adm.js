@@ -43,7 +43,19 @@ const interfaceCurso=(()=>{
   node(a,'p',metrics)
   return a
  }
- return {screen,dashboard}
+ function strategy(v,remaining,due,run,go){
+  const card=node(v,'article')
+  node(card,'h2','Próximo passo')
+  node(card,'p',remaining+' aulas pendentes · '+due+' revisões para hoje')
+  const steps=run?['Conclua o treino salvo antes de iniciar outro.','Retomar treino',3]:
+   due?['Recupere a resposta de memória antes de conferir a explicação.','Revisar agora',5]:
+   remaining?['Estude a próxima aula e resolva os itens do tópico.','Ver aulas',2]:
+   ['Teste sua retenção com um novo bloco de questões.','Treinar',3]
+  action(card,steps[1],()=>go(steps[2]),true)
+  node(card,'p',steps[0])
+  action(card,'Consultar plano',()=>go(1))
+ }
+ return {screen,dashboard,strategy}
 })()
 // O curso usa as mesmas marcações e a mesma agenda do edital.
 const cursoAdm=(()=>{
@@ -174,6 +186,7 @@ const cursoAdm=(()=>{
   const rawRun=d.runAdm952,run=validSession(rawRun)?rawRun:null
   if(p===3&&run)return quiz()
   const v=screen(p,p?names[p]:'')
+  if(p===8)return interfaceCurso.strategy(v,pending.length,review.length,run,open)
   if(rawRun&&!run){
    const warning=put(v,'p','Treino salvo inválido. As revisões e anotações permanecem disponíveis. Escolha um novo treino para substituir apenas a sequência inválida.')
    warning.setAttribute('role','status')

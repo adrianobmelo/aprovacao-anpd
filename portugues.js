@@ -74,6 +74,10 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   if(!valid(d[fieldName])||p===0)return open()
   if(p===5)return review()
   const v=screen(names[p],p)
+  if(p===8){
+   const x=agenda(d)
+   return interfaceCurso.strategy(v,aulas.length-x.studied,x.due.length,x.running,i=>x.running&&i===3?exam():go(i))
+  }
   if(p===4){
    const a=put(v,'article')
    put(a,'h2',subject===4?'Reescrita oficial':'Decisão fundamentada')
@@ -110,7 +114,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
      if(t.fonte){const link=put(a,'a','Consultar lei seca no Planalto ↗');link.href=t.fonte;link.target='_blank';link.rel='noopener'}
      put(a,'p',t.teoria)
     }
-    if(p===7)for(const item of t.mapa)put(a,'p',item)
+    if(p===7){a.classList.add('map94');mindMap(a,t,false)}
     button(a,'Estudar',()=>lesson(t.id),p!==3)
     button(a,'Treinar',()=>open('practice',t.id),p===3)
    }
@@ -128,19 +132,27 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   const q=questions.get(id),line=put(root,'p',(result(id,a)===1?'Acerto':a==='B'?'Em branco':'Erro')+' · Gabarito: '+word(q.answer)+'. '+q.why)
   line.setAttribute('role','status')
  }
+ function mindMap(v,t,expanded){
+  const map=put(v,'div','','tree94 ptMap')
+  put(map,'b',t.titulo)
+  const branches=put(map,'div')
+  for(const [i,text] of [t.teoria,t.exemplo,t.dica].entries()){
+   const branch=put(branches,'details')
+   branch.open=expanded
+   put(branch,'summary',['Conceito','Aplicação','Armadilha'][i])
+   put(branch,'p',text)
+  }
+  const steps=put(v,'ul')
+  for(const item of t.mapa)put(steps,'li',item)
+ }
  function lesson(id){
-  const t=topics.get(id),i=aulas.indexOf(t),v=screen(t.titulo,2)
+  const t=topics.get(id),i=aulas.indexOf(t),v=put(screen(t.titulo,2),'article','','map94')
   put(v,'small','Aula '+(i+1)+' de '+aulas.length+' · Edital '+id.slice(2))
   if(t.fonte){
    const link=put(v,'a','Consultar lei seca no Planalto ↗')
    link.href=t.fonte;link.target='_blank';link.rel='noopener'
   }
-  put(v,'p',t.teoria)
-  put(v,'h3','Aplicação');put(v,'p',t.exemplo)
-  put(v,'aside','Armadilha · '+t.dica)
-  put(v,'h3','Mapa mental')
-  const map=put(v,'ul','','ptMap')
-  for(const branch of t.mapa)put(map,'li',branch)
+  mindMap(v,t,true)
   const a=actions(v),done=studied(d,id)
   button(a,'Resolver questões',()=>open('practice',id),true)
   button(a,done?'Marcar como pendente':'Concluir aula',()=>{
@@ -160,6 +172,12 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   if(!row){
    const next=cards.sort((a,b)=>a.due-b.due)[0]
    put(v,'p',next?'Tudo em dia. Próxima revisão em '+stamp(next.due)+'.':'Conclua uma aula ou responda a uma questão para iniciar sua agenda.')
+   for(const c of cards){
+    const a=put(v,'article')
+    put(a,'h3',topics.get(c.id).titulo)
+    put(a,'p','Revisão em '+stamp(c.due))
+    button(a,'Rever aula',()=>lesson(c.id))
+   }
    return
   }
   const t=topics.get(row.id)
@@ -182,7 +200,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   },true)
  }
  function practice(ids,j=0,errors=false){
-  const v=screen(errors?'Caderno de erros':'Questões comentadas',3)
+  const v=put(screen(errors?'Caderno de erros':'Questões comentadas',3),'article')
   if(!ids.length){put(v,'p','Nenhum erro ou item em branco para refazer.');return}
   const id=ids[j],q=questions.get(id)
   put(v,'small','Autoral · '+(j+1)+' de '+ids.length+' · '+topics.get(q.topic).titulo)

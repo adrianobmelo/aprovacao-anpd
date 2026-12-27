@@ -269,5 +269,5 @@ body:has(#sobreApp[open]){overflow:hidden}
 
 
 
-.cursoPT aside,.cursoPT .ptMap li{border-inline-start:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);padding:12px;margin-block:10px;border-radius:6px}
-.cursoPT .ptMap{list-style:none;padding:0 0 0 16px;border-inline-start:1px solid var(--accent)}
+.cursoPT aside{border-inline-start:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);padding:12px;margin-block:10px;border-radius:6px}
+.courseShell input[type=search]{box-sizing:border-box;min-height:44px;padding:10px 14px;border:1px solid var(--edge);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
