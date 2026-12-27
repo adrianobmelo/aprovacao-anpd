@@ -21,6 +21,7 @@ assert.equal(api.parse(encode(previous)).data[lgpd].history.length,1)
 const admin={s:1,difficulty:2,last:100,due:200,grade:2,strongError:false,hits:1,total:1}
 // O conteúdo é carregado de verdade para conferir os IDs do simulado restaurado.
 const lessons=vm.runInContext(fs.readFileSync(path.join(root,'portugues-dados.js'),'utf8')+'\n;aulasPT',ctx)
+const ethics=vm.runInContext(fs.readFileSync(path.join(root,'etica-dados.js'),'utf8')+'\n;aulasET',ctx)
 vm.runInContext(fs.readFileSync(path.join(root,'portugues.js'),'utf8'),ctx)
 const ids=['pt1','pt2','pt3',...[2,8,4,4].flatMap((n,i)=>Array.from({length:n},(_,j)=>'pt'+(4+i)+'.'+(1+j)))]
 assert.deepEqual(Array.from(lessons,t=>t.id),ids)
@@ -33,6 +34,22 @@ for(const t of lessons){
   texts.add(text)
  }
 }
+const etIds=['et1.1','et2.1','et3.1','et3.2']
+assert.deepEqual(Array.from(ethics,t=>t.id),etIds)
+for(const t of ethics){
+ assert.ok(t.teoria&&t.dica&&t.exemplo&&t.mapa.length>=3&&new URL(t.fonte).protocol==='https:')
+ assert.equal(t.questoes.length,6)
+ for(const [text,key,why] of t.questoes){
+  assert.ok(text&&why&&!texts.has(text)&&['C','E'].includes(key))
+  texts.add(text)
+ }
+}
+const etPack=pack()
+etPack.data[lgpd].et97={cards:{'et1.1':admin},items:{},runs:0,run:{ids:etIds.map(id=>id+'/0'),answers:['C']}}
+assert.equal(api.parse(encode(etPack)).data[lgpd].et97.run.answers[0],'C')
+etPack.data[lgpd].et97.run.ids[0]='pt1/0'
+throws(()=>api.parse(encode(etPack)))
+console.log('Ética · 4 aulas, 24 itens e isolamento de Português')
 const ptPack=pack()
 ptPack.data[lgpd].pt96={cards:{pt1:admin},items:{},runs:0,run:{ids:ids.map(id=>id+'/0'),answers:['E']}}
 assert.equal(api.parse(encode(ptPack)).data[lgpd].pt96.run.answers[0],'E')

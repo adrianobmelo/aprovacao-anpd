@@ -18,16 +18,18 @@
   window.history.replaceState(null,'',location.pathname+location.search)
   leave()
  }
- window.abrirPT=(kind='home',id)=>{
+ window.abrirPT=(kind,id)=>openArea(4,route,cursoPT,'Português',kind,id)
+ window.abrirET=(kind,id)=>openArea(5,'#etica',cursoET,'Ética Pública',kind,id)
+ function openArea(index,route,course,name,kind='home',id){
   if(key!=='anpd-1')return location.assign('./'+route)
   if(document.querySelector('.curso952'))cursoAdm.exit()
   if(location.hash!==route)window.history.pushState(null,'',route)
   silence()
-  select(4)
+  select(index)
   tabs[0].onclick=window.sairPT
-  document.title='Português · Aprovação ANPD'
+  document.title=name+' · Aprovação ANPD'
   document.querySelector('nav').replaceChildren()
-  cursoPT.open(kind,id)
+  course.open(kind,id)
  }
  if(key==='anpd-1'){
   tabs[3].onclick=()=>{
@@ -35,11 +37,12 @@
    cursoAdm.enter()
   }
   function routeChange(){
-   if(location.hash===route)abrirPT()
+   if(location.hash==='#etica')abrirET()
+   else if(location.hash===route)abrirPT()
    else if(document.querySelector('.cursoPT'))leave()
   }
   window.addEventListener('hashchange',routeChange)
-  if(location.hash===route)window.addEventListener('load',routeChange,{once:true})
+  if(location.hash===route||location.hash==='#etica')window.addEventListener('load',routeChange,{once:true})
  }
  const notes=[
   ['E','Critério de pertencimento','O texto atribui a identificação ao próprio grupo. A imposição estatal inverteria essa premissa.'],
