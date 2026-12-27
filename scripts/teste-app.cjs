@@ -337,10 +337,11 @@ const assert=require('node:assert/strict')
  {
   const tab=await browser.newPage({viewport:{width:507,height:1024}})
   await tab.goto('http://127.0.0.1:8765/eca.html')
+  tab.on('pageerror',e=>errors.push(e.message))
   const seed=await tab.evaluate(()=>{
    const [id,future]=Array.from(administrativo95.catalog.keys())
    const now=Date.now(),card={...memoriaANPD.schedule(null,0,now-86400000),hits:0,total:1}
-   localStorage.setItem('anpd-1',JSON.stringify({admin95:{[id]:card,[future]:{...card,due:now+86400000}}}))
+   localStorage.setItem('anpd-1',JSON.stringify({...empty,subject:'lgpd',admin95:{[id]:card,[future]:{...card,due:now+86400000}}}))
    return {id,card}
   })
   await tab.reload()
