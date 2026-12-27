@@ -28,7 +28,6 @@
   select(index)
   tabs[0].onclick=window.sairPT
   document.title=name+' · Aprovação ANPD'
-  document.querySelector('nav').replaceChildren()
   course.open(kind,id)
  }
  if(key==='anpd-1'){
@@ -58,11 +57,9 @@
  ]
  window.provasPT=()=>{
   const base='https://cdn.cebraspe.org.br/concursos/cnmp_23/arquivos/'
-  const root=document.createElement('section')
-  root.className='cursoPT'
-  root.innerHTML='<button>Voltar a Português</button><h2>CNMP 2023 · Cebraspe</h2><p>Itens oficiais 1 a 10 · Caderno CB1, página 1. Leia o texto e os enunciados no PDF. Julgue cada item antes de abrir o comentário autoral. Esta consulta não altera o saldo.</p><a target="_blank" rel="noopener" href="'+base+'814_CNMP_CB1_01.PDF">Abrir prova oficial em outra aba · requer internet</a>'+notes.map(([key,topic,note],i)=>'<details><summary>Item '+(i+1)+' · '+topic+'</summary><p><b>'+(key==='C'?'Certo':'Errado')+'</b> · '+note+'</p></details>').join('')+'<a target="_blank" rel="noopener" href="'+base+'GAB_DEFINITIVO_814_CNMP_CB1_01.PDF">Conferir gabarito definitivo</a>'
+  const root=cursoPT.officialScreen()
+  root.insertAdjacentHTML('beforeend','<button>Voltar a Português</button><p>Itens oficiais 1 a 10 · Caderno CB1, página 1. Leia o texto e os enunciados no PDF. Julgue cada item antes de abrir o comentário autoral. Esta consulta não altera o saldo.</p><a target="_blank" rel="noopener" href="'+base+'814_CNMP_CB1_01.PDF">Abrir prova oficial em outra aba · requer internet</a>'+notes.map(([key,topic,note],i)=>'<details><summary>Item '+(i+1)+' · '+topic+'</summary><p><b>'+(key==='C'?'Certo':'Errado')+'</b> · '+note+'</p></details>').join('')+'<a target="_blank" rel="noopener" href="'+base+'GAB_DEFINITIVO_814_CNMP_CB1_01.PDF">Conferir gabarito definitivo</a>')
   root.querySelector('button').onclick=()=>abrirPT()
-  document.querySelector('main').replaceChildren(root)
   root.querySelector('button').focus()
  }
 })()

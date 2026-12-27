@@ -1,11 +1,11 @@
 {
   "perfil": "ux-anpd",
-  "revisao": "e456a6677ec8d5be5a85fbbf97814deb215f7bc61ae96106abe0966af9fdf4a3",
-  "obstaculo": "Ética estava fragmentada e faltava uma jornada própria.",
-  "proposta": "Sexta aba com quatro aulas, fontes oficiais e agenda própria no Mentor.",
-  "jornada": "A avaliação prévia exigiu separar o progresso das duas disciplinas. A revisão final conferiu navegação, prática, agenda e o cenário de retomada offline.",
-  "evidencias": "Instância independente ux-anpd aprovou base97..16bd10f após revisão do código e testes locais de backup, cache, salvamento, simulados, sintaxe e diff.",
-  "limitacoes": "Chrome previsto na CI. Safari em iPad físico e Pencil não testados. Normas integrais no Planalto exigem internet.",
+  "revisao": "1a3b1cc64cb720814d56c01e682b170e4aa9e789e988192d7f88318fca65b2e8",
+  "obstaculo": "Português e Ética apagavam o menu e trocavam o painel de estudo por uma lista de botões.",
+  "proposta": "Compartilhar com Administrativo os componentes de navegação, cabeçalho, progresso e desempenho. Verificar as telas nas duas orientações e temas.",
+  "jornada": "Antes da alteração, UX pediu um caminho previsível de estudo e retorno. Depois, UX e UI conferiram o painel, foco, catálogo, prática, retomada e isolamento do Mentor no código.",
+  "evidencias": "Instâncias independentes ux-anpd e ui-anpd aprovaram base971..f98f9b1 localmente. Testes de backup, salvamento, simulados, cache, sintaxe e diff passaram.",
+  "limitacoes": "Execução no Chrome e comparação das capturas por QA visual pendentes nesta etapa. Safari em iPad físico e Apple Pencil não testados.",
   "bloqueios": [],
   "parecer": "aprovado"
 }

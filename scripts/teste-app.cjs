@@ -341,20 +341,22 @@ const assert=require('node:assert/strict')
   const click=name=>tab.locator('.cursoPT').getByRole('button',{name,exact:true}).click()
   await tab.goto('http://127.0.0.1:8765/eca.html')
   await tab.click('.subjects button:text-is("Ética Pública")')
-  await tab.waitForSelector('.ptTopics button')
-  assert.equal(await tab.locator('.ptTopics button').count(),4)
+  await tab.waitForSelector('.cursoPT .hero')
+  await tab.click('nav button:text-is("Aulas")')
+  assert.equal(await tab.locator('.ptTopics article').count(),4)
   assert.equal(await tab.locator('.subjects [aria-current]').innerText(),'Ética Pública')
   await tab.locator('.ptTopics button').first().click()
   assert.match(await tab.locator('.cursoPT a').first().getAttribute('href'),/^https:/)
   await click('Concluir aula')
   await click('Resolver questões')
   await click('Em branco')
-  await click('Ética Pública')
+  await tab.click('nav button:text-is("Início")')
   await click('Simulado')
   await click('Iniciar simulado')
   await click('Errado')
   await tab.click('.subjects button:text-is("Português")')
-  assert.equal(await tab.locator('.ptTopics button').count(),21)
+  await tab.click('nav button:text-is("Aulas")')
+  assert.equal(await tab.locator('.ptTopics article').count(),21)
   assert.equal(await tab.evaluate(()=>!!d.pt96),false)
   await tab.click('.subjects button:text-is("Ética Pública")')
   await tab.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
@@ -369,6 +371,110 @@ const assert=require('node:assert/strict')
   assert.match(await tab.locator('#retencao955').textContent(),/Ética Pública/)
   await tab.close()
  }
+ // Contrato visual das disciplinas que compartilham a página principal.
+ {
+  const dir=require('node:path').join(require('node:os').tmpdir(),'anpd-visual')
+  require('node:fs').mkdirSync(dir,{recursive:true})
+  const tab=await browser.newPage({viewport:{width:820,height:1180},reducedMotion:'reduce'})
+  tab.on('pageerror',e=>errors.push(e.message))
+  tab.setDefaultTimeout(5000)
+  await tab.goto('http://127.0.0.1:8765/')
+  const sheets=[]
+  async function capture(){
+   const png=await tab.screenshot({animations:'disabled'})
+   sheets.push(png.toString('base64'))
+  }
+  const references=new Map()
+  const courses=[['adm','Direito Administrativo'],['pt','Português'],['et','Ética Pública']]
+  for(const [code,label] of courses){
+   await tab.locator('.subjects').getByRole('button',{name:label,exact:true}).click()
+   await tab.locator('.courseShell > .hero').waitFor()
+   await tab.mouse.move(0,0)
+   for(const [width,height] of [[320,900],[507,1024],[768,1024],[1024,768],[820,1180],[1180,820]]){
+    await tab.setViewportSize({width,height})
+    for(const dark of [false,true]){
+     const key=width+'-'+(dark?'escuro':'claro')
+     const result=await tab.evaluate(async({dark,label})=>{
+      const doc=document.documentElement
+      doc.classList.toggle('night',dark)
+      doc.classList.add('largeText')
+      window.scrollTo(0,0)
+      await document.fonts.ready
+      const find=s=>document.querySelector(s)
+      const issues=[],styles={}
+      let minTarget=Infinity
+      const current='.subjects [aria-current="page"]',selected='header nav [aria-current="page"]'
+      if(document.querySelectorAll(current).length!==1||find(current).innerText.trim()!==label)issues.push('aba selecionada')
+      if(document.querySelectorAll(selected).length!==1||find(selected).innerText.trim()!=='Início')issues.push('menu selecionado')
+      const labels=[...document.querySelectorAll('header nav button')].map(b=>b.innerText.trim())
+      const common=['Início','Aulas','Questões','Revisão']
+      if(labels.filter(t=>common.includes(t)).join('|')!==common.join('|'))issues.push('ordem do menu: '+labels)
+      if(find('.courseShell #mentor')||find('main #mentor'))issues.push('Mentor indevido')
+      if(doc.scrollWidth>innerWidth)issues.push('rolagem horizontal')
+      const shell='.courseShell > ',hero=shell+'section.hero',card=shell+'article:first-of-type'
+      if(find(card+' h2')?.innerText.trim()!=='Seu desempenho')issues.push('cartão de desempenho')
+      for(const selector of ['header nav',selected,hero,hero+' .tag',hero+' h1',hero+' p',hero+' .progress',hero+' .line',hero+' .actions button.primary',card,card+' h2',card+' button']){
+       const el=find(selector)
+       if(!el||!el.getClientRects().length){issues.push('ausente: '+selector);continue}
+       const css=getComputedStyle(el),r=el.getBoundingClientRect()
+       const signature=[css.fontFamily,css.fontSize,css.fontWeight,css.lineHeight,css.color,css.backgroundColor,css.backgroundImage,css.padding,css.borderRadius,css.borderWidth]
+       if(selector==='header nav')signature.push(labels.join('|'))
+       if([hero,card,hero+' .line',hero+' .progress'].includes(selector))signature.push(Math.round(r.x),Math.round(r.width))
+       if(el.matches('button'))signature.push(css.minHeight)
+       styles[selector]=signature
+      }
+      if(!find(hero+' .line i')?.style.width)issues.push('progresso sem valor')
+      for(const el of document.querySelectorAll('header nav button,.subjects button,.courseShell button,.courseShell h1,.courseShell h2,.courseShell .progress')){
+       if(!el.getClientRects().length)continue
+       const r=el.getBoundingClientRect()
+       if(el.matches('button'))minTarget=Math.min(minTarget,r.height,r.width)
+       if(el.matches('button')&&(r.height<44||r.width<44))issues.push('alvo pequeno: '+el.innerText)
+       if(r.left<-.5||r.right>innerWidth+.5||el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1)issues.push('corte: '+el.innerText)
+      }
+      return {issues,styles,metrics:[labels.join('|'),Math.round(find(hero)?.getBoundingClientRect().width||0),Math.round(find(card)?.getBoundingClientRect().width||0),Math.floor(minTarget),doc.scrollWidth-innerWidth]}
+     },{dark,label})
+     await capture()
+     console.log('QA visual [menu,hero px,cartão px,alvo mínimo px,excesso px]',code,key,JSON.stringify(result.metrics))
+     assert.deepEqual(result.issues,[],label+' '+key+' '+result.issues.join(', '))
+     if(code==='adm')references.set(key,result.styles)
+     else for(const [selector,signature] of Object.entries(references.get(key))){
+      assert.deepEqual(result.styles[selector],signature,label+' '+key+' difere de Administrativo em '+selector)
+     }
+    }
+   }
+   await tab.setViewportSize({width:820,height:1180})
+   await tab.evaluate(()=>{document.documentElement.classList.remove('night','largeText');window.scrollTo(0,0)})
+   await tab.click('nav button:text-is("Aulas")')
+   await capture()
+   await tab.locator('.courseShell article button').first().click()
+   await capture()
+   await tab.click('nav button:text-is("Questões")')
+   if(code==='adm')await tab.click('.curso952 button:text-is("Básico · 23")')
+   else await tab.click('.cursoPT button:text-is("Questões autorais")')
+   await tab.click('.courseShell button:text-is("Certo")')
+   await capture()
+   await tab.click('nav button:text-is("Revisão")')
+   await capture()
+  }
+  // Montagens só de telas sintéticas. Cada coluna corresponde a uma disciplina.
+  for(let start=0;start<16;start+=4){
+   const shots=Array.from({length:12},(_,i)=>sheets[i%3*16+start+Math.floor(i/3)])
+   const jpg=await tab.evaluate(async shots=>{
+    const c=document.createElement('canvas'),g=c.getContext('2d')
+    c.width=900;c.height=1520;g.fillStyle='#999';g.fillRect(0,0,c.width,c.height)
+    for(const [i,data] of shots.entries()){
+     const im=new Image();im.src='data:image/png;base64,'+data;await im.decode()
+     const scale=Math.min(298/im.width,378/im.height)
+     g.drawImage(im,i%3*300,Math.floor(i/3)*380,im.width*scale,im.height*scale)
+    }
+    return c.toDataURL('image/jpeg',.72).split(',')[1]
+   },shots)
+   require('node:fs').writeFileSync(dir+'/comparacao-'+start+'.jpg',Buffer.from(jpg,'base64'))
+   if(process.env.CI)for(const part of jpg.match(/.{1,3000}/g))console.log('ANPD_IMG_'+start+' '+part)
+  }
+  await tab.close()
+  console.log('Comparação visual: 3 disciplinas, 6 larguras e 2 temas com texto ampliado')
+ }
  // Português usa os dados da página principal, inclusive ao chegar de outra área.
  {
   const tab=await browser.newPage({viewport:{width:507,height:1024}})
@@ -377,8 +483,9 @@ const assert=require('node:assert/strict')
   const click=name=>tab.locator('.cursoPT').getByRole('button',{name,exact:true}).click()
   await tab.goto('http://127.0.0.1:8765/digital.html')
   await tab.click('.subjects button:text-is("Português")')
-  await tab.waitForSelector('.ptTopics button')
-  assert.equal(await tab.locator('.ptTopics button').count(),21)
+  await tab.waitForSelector('.cursoPT .hero')
+  await tab.click('nav button:text-is("Aulas")')
+  assert.equal(await tab.locator('.ptTopics article').count(),21)
   assert.equal(await tab.locator('.subjects [aria-current]').innerText(),'Português')
   await tab.locator('.ptTopics button').first().click()
   assert.equal(await tab.locator('.ptMap li').count(),3)
@@ -386,7 +493,7 @@ const assert=require('node:assert/strict')
   await click('Resolver questões')
   await click('Em branco')
   assert.match(await tab.locator('.cursoPT').innerText(),/Gabarito/)
-  await click('Português')
+  await tab.click('nav button:text-is("Início")')
   await click('Provas oficiais')
   assert.equal(await tab.locator('.cursoPT details').count(),10)
   await click('Voltar a Português')
@@ -402,10 +509,12 @@ const assert=require('node:assert/strict')
   await tab.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
   await tab.context().setOffline(true)
   await tab.reload()
+  await tab.waitForSelector('.cursoPT .hero')
+  await tab.click('nav button:text-is("Aulas")')
   await tab.locator('.ptTopics button').first().click()
   await click('Resolver questões')
-  assert.match(await tab.locator('.cursoPT h2').innerText(),/Questões comentadas/)
-  await click('Português')
+  assert.match(await tab.locator('.cursoPT h1').innerText(),/Questões comentadas/)
+  await tab.click('nav button:text-is("Início")')
   await click('Retomar simulado')
   assert.deepEqual(await tab.evaluate(()=>d.pt96.run.answers),['C'])
   for(let i=1;i<21;i++)await click('Em branco')

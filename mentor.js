@@ -247,7 +247,7 @@ function render(){
  const courseRoot=main.querySelector('.cursoPT')
  if(courseRoot&&active?.s!==Number(courseRoot.dataset.subject||4)){active=null;return}
  if(main.querySelector('.curso952')&&active?.s!==3)return
- const home=main.querySelector('.hero')
+ const home=main.querySelector(':scope > .hero')
  if(!home){
   if((active?.s===4||active?.s===5)&&!main.querySelector(".cursoPT"))active=null
   if(active?.s===3&&!main.querySelector('.curso952'))active=null
@@ -308,7 +308,7 @@ if(location.hash.startsWith('#mentor-')){
 function refresh(){
  if(document.hidden)return
  if(state.day!==dateKey()||!warning)sync()
- if(main.querySelector('.hero'))render()
+ if(main.querySelector(':scope > .hero'))render()
 }
 window.addEventListener('pageshow',refresh)
 window.addEventListener('storage',refresh)

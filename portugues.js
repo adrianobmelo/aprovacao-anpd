@@ -18,6 +18,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
  }
  function valid(x){
   if(x===undefined)return true
+  if(x?.draft!==undefined&&typeof x.draft!=='string')return false
   if(!object(x)||!object(x.cards)||!object(x.items)||!count(x.runs))return false
   if(x.run!==undefined&&!validExam(x.run,x.runs,false))return false
   if(x.runs?!validExam(x.last,x.runs-1,true):x.last!==undefined)return false
@@ -63,26 +64,72 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   b.onclick=()=>{if(b.isConnected)fn()}
   return b
  }
- function screen(title){
-  if(typeof silence==='function')silence()
-  const root=document.createElement('div')
-  root.className='cursoPT'
+ function screen(title,p=0){
+  const root=interfaceCurso.screen('cursoPT',name,p,title,go)
   root.dataset.subject=subject
-  document.querySelector('main').replaceChildren(root)
-  const nav=actions(root)
-  button(nav,'Voltar ao início',()=>window.sairPT())
-  if(title!==heading)button(nav,name,()=>open())
-  const h=put(root,'h2',title)
-  h.tabIndex=-1;h.focus({preventScroll:true})
-  root.scrollIntoView({block:'start'})
+  if(p===3&&title==='Resultado do simulado')button(root,'Voltar ao início',()=>window.sairPT())
   return root
+ }
+ function go(p){
+  if(!valid(d[fieldName])||p===0)return open()
+  if(p===5)return review()
+  const v=screen(names[p],p)
+  if(p===4){
+   const a=put(v,'article')
+   put(a,'h2',subject===4?'Reescrita oficial':'Decisão fundamentada')
+   put(a,'p',subject===4?'Reescreva como pedido oficial à chefia, com prazo e finalidade. “Manda logo os números porque a gente precisa fechar o relatório na sexta.” Justifique duas escolhas de linguagem.':'Uma servidora recebe um processo no qual atuou como perita. Indique o que deve fazer, fundamente sua resposta e diferencie impedimento de suspeição.')
+   const input=put(a,'textarea')
+   input.rows=12;input.value=state().draft||'';input.setAttribute('aria-label','Resposta discursiva')
+   const status=put(a,'small');status.setAttribute('role','status')
+   input.oninput=()=>{status.textContent=write(x=>{x.draft=input.value})?'Rascunho salvo':'Falha ao salvar. Copie o texto antes de sair.'}
+   const check=put(a,'details')
+   put(check,'summary','Roteiro de autocorreção')
+   put(check,'p',subject===4?'Confira se indicou destinatário, ação, prazo e finalidade. Explique como eliminou a ambiguidade e ajustou o registro.':'Compare sua resposta com os arts. 18 a 21 da Lei 9.784. Verifique a participação anterior, a comunicação e o dever de abstenção.')
+   return
+  }
+  if(p===3){
+   const a=put(v,'article')
+   put(a,'h2','Treino por assunto')
+   button(a,'Questões autorais',()=>practice([...questions.keys()]),true)
+   tools(a)
+  }
+  if(p===6&&subject===4)button(v,'Provas oficiais',window.provasPT)
+  const search=put(v,'input')
+  search.type='search';search.placeholder='Buscar por assunto ou número';search.setAttribute('aria-label',search.placeholder)
+  const list=put(v,'div','','ptTopics')
+  const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+  search.oninput=()=>{
+   list.replaceChildren()
+   for(const t of aulas){
+    if(!norm(t.id.slice(2)+' '+t.titulo+' '+t.teoria).includes(norm(search.value.trim())))continue
+    const a=put(list,'article')
+    put(a,'small','Edital '+t.id.slice(2)+(studied(d,t.id)?' · Concluída':''))
+    put(a,'h3',t.titulo)
+    if(p===1)put(a,'p',state().cards[t.id]?'Revisão em '+stamp(state().cards[t.id].due):'Estude a aula e resolva as questões.')
+    if(p===6){
+     if(t.fonte){const link=put(a,'a','Consultar lei seca no Planalto ↗');link.href=t.fonte;link.target='_blank';link.rel='noopener'}
+     put(a,'p',t.teoria)
+    }
+    if(p===7)for(const item of t.mapa)put(a,'p',item)
+    button(a,'Estudar',()=>lesson(t.id),p!==3)
+    button(a,'Treinar',()=>open('practice',t.id),p===3)
+   }
+   if(!list.children.length)put(list,'p','Nenhum resultado. Tente outro termo.')
+  }
+  search.oninput()
+ }
+ function tools(a){
+  button(a,'Caderno de erros ('+pending().length+')',()=>open('errors'))
+  if(!state().run)button(a,'Simulado',exam)
+  else button(a,'Retomar simulado',exam)
+  if(subject===4)button(a,'Provas oficiais',window.provasPT)
  }
  function explain(root,id,a){
   const q=questions.get(id),line=put(root,'p',(result(id,a)===1?'Acerto':a==='B'?'Em branco':'Erro')+' · Gabarito: '+word(q.answer)+'. '+q.why)
   line.setAttribute('role','status')
  }
  function lesson(id){
-  const t=topics.get(id),i=aulas.indexOf(t),v=screen(t.titulo)
+  const t=topics.get(id),i=aulas.indexOf(t),v=screen(t.titulo,2)
   put(v,'small','Aula '+(i+1)+' de '+aulas.length+' · Edital '+id.slice(2))
   if(t.fonte){
    const link=put(v,'a','Consultar lei seca no Planalto ↗')
@@ -109,7 +156,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   if(aulas[i+1])button(links,'Próxima aula',()=>lesson(aulas[i+1].id))
  }
  function review(id){
-  const {due,cards}=agenda(d),row=due.find(c=>c.id===id)||due[0],v=screen('Revisão de memória')
+  const {due,cards}=agenda(d),row=due.find(c=>c.id===id)||due[0],v=screen('Revisão de memória',5)
   if(!row){
    const next=cards.sort((a,b)=>a.due-b.due)[0]
    put(v,'p',next?'Tudo em dia. Próxima revisão em '+stamp(next.due)+'.':'Conclua uma aula ou responda a uma questão para iniciar sua agenda.')
@@ -126,7 +173,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
    const a=actions(v)
    ;['Não lembrei','Com dificuldade','Lembrei bem','Muito fácil'].forEach((label,g)=>button(a,label,()=>{
     if(write(x=>{x.cards[t.id]=memoriaANPD.schedule(x.cards[t.id].leitura?null:x.cards[t.id],g)})){
-     const next=screen('Revisão registrada')
+     const next=screen('Revisão registrada',5)
      put(next,'p',t.titulo+' · Próxima revisão em '+stamp(state().cards[t.id].due))
      if(agenda(d).due.length)button(next,'Continuar revisão',()=>review(),true)
      button(next,'Rever aula',()=>lesson(t.id))
@@ -135,7 +182,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   },true)
  }
  function practice(ids,j=0,errors=false){
-  const v=screen(errors?'Caderno de erros':'Questões comentadas')
+  const v=screen(errors?'Caderno de erros':'Questões comentadas',3)
   if(!ids.length){put(v,'p','Nenhum erro ou item em branco para refazer.');return}
   const id=ids[j],q=questions.get(id)
   put(v,'small','Autoral · '+(j+1)+' de '+ids.length+' · '+topics.get(q.topic).titulo)
@@ -161,7 +208,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   return hits+' acerto(s) · '+errors+' erro(s) · '+blank+' em branco · Saldo '+(hits-errors)
  }
  function stats(){
-  const v=screen('Desempenho em '+name),x=state()
+  const v=screen('Desempenho em '+name,1),x=state()
   put(v,'p',summary(Object.values(x.items)))
   put(v,'small','Todas as tentativas autorais, incluindo repetições e simulados entregues. Autoavaliações ficam fora do saldo.')
   if(x.last)button(v,'Último simulado',report)
@@ -175,7 +222,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   }
  }
  function report(){
-  const v=screen('Resultado do simulado'),{ids,answers}=state().last
+  const v=screen('Resultado do simulado',3),{ids,answers}=state().last
   const points=ids.map((id,i)=>result(id,answers[i]))
   put(v,'p',summary(points.map(n=>({hits:+(n===1),errors:+(n===-1),blank:+(n===0)}))))
   for(const [i,id] of ids.entries()){
@@ -186,7 +233,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   button(v,'Caderno de erros',()=>open('errors'))
  }
  function exam(){
-  const v=screen('Simulado de '+name),x=state(),run=x.run
+  const v=screen('Simulado de '+name,3),x=state(),run=x.run
   if(!run){
    put(v,'p',aulas.length+' itens autorais, um por tópico. Cada acerto vale 1, erro desconta 1 e branco vale 0. ' + aulas[0].questoes.length + ' séries em rodízio, com itens do treino.')
    put(v,'p','Cada escolha é definitiva e fica salva. A última entrega a prova e libera o gabarito comentado.')
@@ -229,22 +276,26 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   if(kind==='errors')return practice(pending(),0,true)
   if(kind==='stats')return stats()
   if(kind==='practice')return practice([...questions.keys()].filter(q=>!topics.has(id)||questions.get(q).topic===id))
-  const v=screen(heading)
-  put(v,'p',x.studied+' de '+aulas.length+' aulas marcadas · '+x.due.length+' revisões pendentes')
-  const a=actions(v)
-  if(x.running)button(a,'Retomar simulado',exam,true)
-  button(a,'Revisar de memória',()=>review(),!!x.due.length)
-  if(x.next)button(a,'Continuar aulas',()=>lesson(x.next),!x.due.length)
-  button(a,'Questões autorais',()=>practice([...questions.keys()]))
-  if(subject===4)button(a,'Provas oficiais',()=>window.provasPT())
-  button(a,'Caderno de erros ('+pending().length+')',()=>open('errors'))
-  if(!x.running)button(a,'Simulado',exam)
+  const v=screen('',0),next=topics.get(x.next)
+  const a=interfaceCurso.dashboard(v,{
+   area:name,next:next?.titulo,description:aulas.length+' aulas e '+questions.size+' questões autorais',
+   count:x.studied,total:aulas.length,study:()=>next?lesson(next.id):go(2),
+   train:()=>x.running?exam():go(3),training:x.running?'Retomar simulado':'Questões',
+   metrics:x.cards.length+' tópicos agendados · '+x.due.length+' revisões pendentes'
+  })
+  button(a,'Revisão',()=>go(5))
+  button(a,'Biblioteca',()=>go(6))
   button(a,'Desempenho',stats)
-  put(v,'h3','Aulas por tópico do edital')
-  const list=put(v,'div','','ptTopics')
-  for(const t of aulas)button(list,t.id.slice(2)+' · '+t.titulo+(studied(d,t.id)?' · Estudada':''),()=>lesson(t.id))
+  const b=put(v,'article')
+  put(b,'h2','Prática')
+  button(b,'Questões autorais',()=>practice([...questions.keys()]))
+  button(b,'Caderno de erros ('+pending().length+')',()=>open('errors'))
+  if(!x.running)button(b,'Simulado',exam)
+  if(subject===4)button(b,'Provas oficiais',window.provasPT)
+  button(v,'Voltar ao início',()=>window.sairPT())
  }
- return {open,agenda,valid}
+ return {open,agenda,valid,officialScreen:()=>screen('CNMP 2023 · Cebraspe',3)}
+
 }
 const cursoPT=criarCurso(aulasPT,'pt96',4,'Português','Língua Portuguesa')
 const cursoET=criarCurso(aulasET,'et97',5,'Ética Pública','Ética Pública e Responsabilidade Profissional')
