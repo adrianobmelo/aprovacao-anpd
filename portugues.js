@@ -1,7 +1,7 @@
 // A agenda usa os mesmos tópicos do edital. Marcação, estimativa de memória e nota são independentes.
-const cursoPT=(()=>{
- const topics=new Map(aulasPT.map(t=>[t.id,t]))
- const questions=new Map(aulasPT.flatMap(t=>t.questoes.map(([text,answer,why],i)=>[t.id+'/'+i,{topic:t.id,text,answer,why}])))
+function criarCurso(aulas,fieldName,subject,name,heading){
+ const topics=new Map(aulas.map(t=>[t.id,t]))
+ const questions=new Map(aulas.flatMap(t=>t.questoes.map(([text,answer,why],i)=>[t.id+'/'+i,{topic:t.id,text,answer,why}])))
  const object=x=>!!x&&typeof x==='object'&&!Array.isArray(x)
  const count=n=>Number.isSafeInteger(n)&&n>=0&&n<Number.MAX_SAFE_INTEGER
  const date=n=>count(n)&&n<8640000000000000
@@ -9,7 +9,7 @@ const cursoPT=(()=>{
  const field=id=>id.includes('.')?'parts84':'coverage83'
  const studied=(data,id)=>data?.[field(id)]?.[id]===true
  const empty=()=>({cards:{},items:{},runs:0})
- const examIds=n=>aulasPT.map(t=>t.id+'/'+(n%t.questoes.length))
+ const examIds=n=>aulas.map(t=>t.id+'/'+(n%t.questoes.length))
  function validExam(x,n,complete){
   if(!object(x)||!Array.isArray(x.ids)||!Array.isArray(x.answers))return false
   const expected=examIds(n)
@@ -29,16 +29,16 @@ const cursoPT=(()=>{
     count(q.hits+q.errors+q.blank)&&choice(q.last)&&q[q.last==='B'?'blank':questions.get(id).answer===q.last?'hits':'errors']>0)
  }
  function agenda(data,now=Date.now()){
-  const x=data?.pt96,ok=valid(x),remaining=aulasPT.filter(t=>!studied(data,t.id))
+  const x=data?.[fieldName],ok=valid(x),remaining=aulas.filter(t=>!studied(data,t.id))
   const cards=ok&&x?Object.entries(x.cards).map(([id,c])=>
    memoriaANPD.assess(3,id,c.leitura?{due:c.due}:c,now)):[]
-  return {s:4,cards,due:cards.filter(c=>c.due<=now).sort(memoriaANPD.sort),running:ok&&!!x?.run,
-   next:ok?remaining[0]?.id:undefined,studied:aulasPT.length-remaining.length}
+  return {s:subject,cards,due:cards.filter(c=>c.due<=now).sort(memoriaANPD.sort),running:ok&&!!x?.run,
+   next:ok?remaining[0]?.id:undefined,studied:aulas.length-remaining.length}
  }
  function write(fn){
-  return coordenadorANPD.persist(()=>fn(d.pt96??=empty()))
+  return coordenadorANPD.persist(()=>fn(d[fieldName]??=empty()))
  }
- const state=()=>d.pt96??empty()
+ const state=()=>d[fieldName]??empty()
  const stamp=n=>new Date(n).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})
  const result=(id,a)=>a==='B'?0:questions.get(id).answer===a?1:-1
  const word=a=>({C:'Certo',E:'Errado',B:'Em branco'})[a]
@@ -67,10 +67,11 @@ const cursoPT=(()=>{
   if(typeof silence==='function')silence()
   const root=document.createElement('div')
   root.className='cursoPT'
+  root.dataset.subject=subject
   document.querySelector('main').replaceChildren(root)
   const nav=actions(root)
   button(nav,'Voltar ao início',()=>window.sairPT())
-  if(title!=='Língua Portuguesa')button(nav,'Português',()=>open())
+  if(title!==heading)button(nav,name,()=>open())
   const h=put(root,'h2',title)
   h.tabIndex=-1;h.focus({preventScroll:true})
   root.scrollIntoView({block:'start'})
@@ -81,8 +82,12 @@ const cursoPT=(()=>{
   line.setAttribute('role','status')
  }
  function lesson(id){
-  const t=topics.get(id),i=aulasPT.indexOf(t),v=screen(t.titulo)
-  put(v,'small','Aula '+(i+1)+' de '+aulasPT.length+' · Edital '+id.slice(2))
+  const t=topics.get(id),i=aulas.indexOf(t),v=screen(t.titulo)
+  put(v,'small','Aula '+(i+1)+' de '+aulas.length+' · Edital '+id.slice(2))
+  if(t.fonte){
+   const link=put(v,'a','Consultar lei seca no Planalto ↗')
+   link.href=t.fonte;link.target='_blank';link.rel='noopener'
+  }
   put(v,'p',t.teoria)
   put(v,'h3','Aplicação');put(v,'p',t.exemplo)
   put(v,'aside','Armadilha · '+t.dica)
@@ -100,8 +105,8 @@ const cursoPT=(()=>{
   })
   put(v,'small',state().cards[id]?'Revisão em '+stamp(state().cards[id].due):'Concluir agenda a primeira recuperação em 10 minutos. A leitura não dá pontos.')
   const links=actions(v)
-  if(i)button(links,'Anterior',()=>lesson(aulasPT[i-1].id))
-  if(aulasPT[i+1])button(links,'Próxima aula',()=>lesson(aulasPT[i+1].id))
+  if(i)button(links,'Anterior',()=>lesson(aulas[i-1].id))
+  if(aulas[i+1])button(links,'Próxima aula',()=>lesson(aulas[i+1].id))
  }
  function review(id){
   const {due,cards}=agenda(d),row=due.find(c=>c.id===id)||due[0],v=screen('Revisão de memória')
@@ -156,11 +161,11 @@ const cursoPT=(()=>{
   return hits+' acerto(s) · '+errors+' erro(s) · '+blank+' em branco · Saldo '+(hits-errors)
  }
  function stats(){
-  const v=screen('Desempenho em Português'),x=state()
+  const v=screen('Desempenho em '+name),x=state()
   put(v,'p',summary(Object.values(x.items)))
   put(v,'small','Todas as tentativas autorais, incluindo repetições e simulados entregues. Autoavaliações ficam fora do saldo.')
   if(x.last)button(v,'Último simulado',report)
-  for(const t of aulasPT){
+  for(const t of aulas){
    const items=t.questoes.map((_,i)=>x.items[t.id+'/'+i]).filter(Boolean)
    const a=put(v,'article')
    put(a,'h3',t.titulo)
@@ -181,9 +186,9 @@ const cursoPT=(()=>{
   button(v,'Caderno de erros',()=>open('errors'))
  }
  function exam(){
-  const v=screen('Simulado de Português'),x=state(),run=x.run
+  const v=screen('Simulado de '+name),x=state(),run=x.run
   if(!run){
-   put(v,'p',aulasPT.length+' itens autorais, um por tópico. Cada acerto vale 1, erro desconta 1 e branco vale 0. Três séries em rodízio, com itens do treino.')
+   put(v,'p',aulas.length+' itens autorais, um por tópico. Cada acerto vale 1, erro desconta 1 e branco vale 0. ' + aulas[0].questoes.length + ' séries em rodízio, com itens do treino.')
    put(v,'p','Cada escolha é definitiva e fica salva. A última entrega a prova e libera o gabarito comentado.')
    button(v,'Iniciar simulado',()=>{
     if(write(p=>{p.run={ids:examIds(p.runs),answers:[]}}))exam()
@@ -213,31 +218,33 @@ const cursoPT=(()=>{
  }
  function open(kind='home',id){
   if(key!=='anpd-1')return
-  if(!valid(d.pt96)){
-   put(screen('Língua Portuguesa'),'p','Progresso de Português inválido. Preserve uma cópia e restaure um backup válido.').setAttribute('role','alert')
+  if(!valid(d[fieldName])){
+   put(screen(heading),'p','Progresso de '+name+' inválido. Preserve uma cópia e restaure um backup válido.').setAttribute('role','alert')
    return
   }
   const x=agenda(d)
   if(kind==='exam'||kind==='practice'&&!id&&x.running)return exam()
-  if(kind==='lesson')return lesson(topics.has(id)?id:x.next||aulasPT[0].id)
+  if(kind==='lesson')return lesson(topics.has(id)?id:x.next||aulas[0].id)
   if(kind==='review')return review(id)
   if(kind==='errors')return practice(pending(),0,true)
   if(kind==='stats')return stats()
   if(kind==='practice')return practice([...questions.keys()].filter(q=>!topics.has(id)||questions.get(q).topic===id))
-  const v=screen('Língua Portuguesa')
-  put(v,'p',x.studied+' de '+aulasPT.length+' aulas marcadas · '+x.due.length+' revisões pendentes')
+  const v=screen(heading)
+  put(v,'p',x.studied+' de '+aulas.length+' aulas marcadas · '+x.due.length+' revisões pendentes')
   const a=actions(v)
   if(x.running)button(a,'Retomar simulado',exam,true)
   button(a,'Revisar de memória',()=>review(),!!x.due.length)
   if(x.next)button(a,'Continuar aulas',()=>lesson(x.next),!x.due.length)
   button(a,'Questões autorais',()=>practice([...questions.keys()]))
-  button(a,'Provas oficiais',()=>window.provasPT())
+  if(subject===4)button(a,'Provas oficiais',()=>window.provasPT())
   button(a,'Caderno de erros ('+pending().length+')',()=>open('errors'))
   if(!x.running)button(a,'Simulado',exam)
   button(a,'Desempenho',stats)
   put(v,'h3','Aulas por tópico do edital')
   const list=put(v,'div','','ptTopics')
-  for(const t of aulasPT)button(list,t.id.slice(2)+' · '+t.titulo+(studied(d,t.id)?' · Estudada':''),()=>lesson(t.id))
+  for(const t of aulas)button(list,t.id.slice(2)+' · '+t.titulo+(studied(d,t.id)?' · Estudada':''),()=>lesson(t.id))
  }
  return {open,agenda,valid}
-})()
+}
+const cursoPT=criarCurso(aulasPT,'pt96',4,'Português','Língua Portuguesa')
+const cursoET=criarCurso(aulasET,'et97',5,'Ética Pública','Ética Pública e Responsabilidade Profissional')

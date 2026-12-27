@@ -1,11 +1,11 @@
 {
   "perfil": "ux-anpd",
-  "revisao": "ce98f6fbb49164f98e7d21a1cab1fe96573077a92a42ff71b1beec70d3ef2e2c",
-  "obstaculo": "Português estava fragmentado, sem entrada própria nem treino contínuo.",
-  "proposta": "Quinta aba acessível nas três páginas, com 21 aulas, prática, simulado retomável e agenda do Mentor.",
-  "jornada": "Revisão prévia definiu acesso direto, alvos de toque e preservação dos dados. Revisão final identificou e confirmou a correção da retomada indevida de prova ao abrir exercícios de aula.",
-  "evidencias": "Instância independente ux-anpd aprovou base96..43e9d68 após revisão de código e do cenário offline, testes de backup, cache, salvamento, simulados, sintaxe e diff.",
-  "limitacoes": "Chrome na CI pendente na revisão local. Safari, iPad físico e Pencil não ensaiados. PDFs oficiais exigem internet.",
+  "revisao": "e456a6677ec8d5be5a85fbbf97814deb215f7bc61ae96106abe0966af9fdf4a3",
+  "obstaculo": "Ética estava fragmentada e faltava uma jornada própria.",
+  "proposta": "Sexta aba com quatro aulas, fontes oficiais e agenda própria no Mentor.",
+  "jornada": "A avaliação prévia exigiu separar o progresso das duas disciplinas. A revisão final conferiu navegação, prática, agenda e o cenário de retomada offline.",
+  "evidencias": "Instância independente ux-anpd aprovou base97..16bd10f após revisão do código e testes locais de backup, cache, salvamento, simulados, sintaxe e diff.",
+  "limitacoes": "Chrome previsto na CI. Safari em iPad físico e Pencil não testados. Normas integrais no Planalto exigem internet.",
   "bloqueios": [],
   "parecer": "aprovado"
 }
