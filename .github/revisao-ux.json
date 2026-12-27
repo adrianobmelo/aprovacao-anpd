@@ -1,11 +1,11 @@
 {
   "perfil": "ux-anpd",
-  "revisao": "4551b86501e2a4f78dc4b4aa62a447dd184174bbe56f19408bfbc2331e1d4ab3",
-  "obstaculo": "Falhas de armazenamento poderiam indicar progresso, registrar duas vezes, avançar ou recarregar antes de persistir; cópias inconsistentes ofereciam risco de perda.",
-  "proposta": "Persistência transacional dos treinos e simulados, validação de cópias e recuperação, bloqueio de atualização e sincronização com escrita pendente, cache versionado e validado, avisos textuais acessíveis.",
-  "jornada": "Conferidos retomada e conclusão, confiança e feedback após persistência, retry sem duplicação, Direito Administrativo com aulas e questões próprias, anotações preservadas em memória e exportação, cópia completa/parcial e troca entre dispositivos, atualização offline. Correções dos dois simulados incorporadas.",
-  "evidencias": "Revisão independente do diff completo bb34cd1..a8d04d3; git diff --check sem problemas; execução independente de teste-salvamento.cjs (inclui simulados adaptativo e integral), teste-backup.cjs, teste-cache-offline.cjs e teste-revisao-ux.cjs: aprovados. Teste Playwright adicional revisado, ainda sem execução local.",
-  "limitacoes": "Playwright indisponível no ambiente local; CI de navegação e testes de iPad em emulação ainda precisam passar. Safari/PWA em iPad físico, teclado e Apple Pencil não ensaiados. Cache não autentica byte a byte assets em implantação não atômica; restauração depende da capacidade de armazenamento, exige fechar outras abas; cópia de recuperação inválida preserva dados mas não é restaurável diretamente.",
+  "revisao": "d4f7c7ca78a98acefab6d792acd80858576278f636eafd0a4e15cab4e865e3d8",
+  "obstaculo": "O Mentor omitia as revisões vencidas de Direito Administrativo.",
+  "proposta": "Incluir a agenda administrativa e abrir o tópico ou treino indicado, com prioridade por risco e tempo disponível.",
+  "jornada": "A avaliação prévia pediu retomada sem perda de progresso. A revisão final conferiu acesso entre áreas, separação entre estudo marcado e retenção estimada, orçamento e retomada.",
+  "evidencias": "Instância independente ux-anpd aprovou base955..8364803 após revisar o diff e o cenário ECA → Administrativo. Executou com sucesso git diff --check e testes de cache, salvamento, simulados e backup.",
+  "limitacoes": "Chrome na CI pendente na revisão local. Safari, iPad físico e Pencil não ensaiados. Risco por bloco, recorrência e confiança dependem do histórico disponível.",
   "bloqueios": [],
   "parecer": "aprovado"
 }

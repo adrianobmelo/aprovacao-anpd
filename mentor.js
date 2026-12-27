@@ -8,6 +8,7 @@ const subjects=[
 const current=subjects.findIndex(s=>s[1]===key)
 subjects[current][3]=course.length
 const budgets=[15,30,45,60,90,120,150,180,240]
+const area=s=>s===3?'Direito Administrativo':subjects[s][0]
 const storage='anpd-mentor-v1'
 const dateKey=()=>new Date().toLocaleDateString('pt-BR')
 const kindLabel={review:'Revisão',errors:'Caderno de erros',lesson:'Aula',practice:'Questões',write:'Discursiva'}
@@ -128,7 +129,7 @@ function read(k){
 }
 function sync(){
  const saved=read(storage)
- const done=saved.day===dateKey()&&Array.isArray(saved.done)?saved.done.filter(t=>t&&Number.isInteger(t.s)&&subjects[t.s]&&Object.hasOwn(kindLabel,t.kind)&&Number.isInteger(t.minutes)&&t.minutes>0&&t.minutes<=240&&typeof t.id==='string'&&typeof t.title==='string'):[]
+ const done=saved.day===dateKey()&&Array.isArray(saved.done)?saved.done.filter(t=>t&&Number.isInteger(t.s)&&(subjects[t.s]||t.s===3)&&Object.hasOwn(kindLabel,t.kind)&&Number.isInteger(t.minutes)&&t.minutes>0&&t.minutes<=240&&typeof t.id==='string'&&typeof t.title==='string'):[]
  state={day:dateKey(),minutes:budgets.includes(saved.minutes)?saved.minutes:60,done}
 }
 function saveMentor(){
@@ -144,13 +145,20 @@ function context(){
   const resume=remaining.includes(data.last)
   const stats=analistaANPD.analyze(data)
   const {recent}=stats,net=recent.net
-  const due=memoriaANPD.entries(s,data)
+  const now=Date.now(),cards=memoriaANPD.queue(s,data,now)
+  const due=cards.filter(c=>c.due<=now).sort(memoriaANPD.sort)
+  const misses=new Map()
+  if(Array.isArray(data.attempts6))for(const a of data.attempts6.slice(-50)){
+   if(Array.isArray(a)&&a[1]===-1&&Number.isInteger(a[0]))misses.set(a[0],(misses.get(a[0])||0)+1)
+  }
+  const repeats=coordenadorANPD.pending(data).filter(id=>misses.get(id)>=2).length
   const errors=data.run?0:coordenadorANPD.pending(data).length
   const rank=remaining.length/count+(resume ? .35 : 0)+stats.weight
-  return {sim:!!data.run?.sheet81,ready:!data.run&&recent.n>=10&&coordenadorANPD.seen(data).size===0, running:!!data.run,writing:corretorANPD.priority(data,k),name,s,due,errors,remaining,resume,next:resume?data.last:remaining[0],rank,net,stats,n:recent.n,order:(s+3-rotation)%3}
+  return {cards,repeats,studied:count-remaining.length,sim:!!data.run?.sheet81,ready:!data.run&&recent.n>=10&&coordenadorANPD.seen(data).size===0, running:!!data.run,writing:corretorANPD.priority(data,k),name,s,due,errors,remaining,resume,next:resume?data.last:remaining[0],rank,net,stats,n:recent.n,order:(s+3-rotation)%3}
  }).sort((a,b)=>b.rank-a.rank||a.order-b.order)
 }
-function plan(data=context()){
+const adminAgenda=()=>cursoAdm.agenda(current===0?d:read(subjects[0][1]),Date.now())
+function plan(data=context(),adm=adminAgenda()){
  const items=[]
  let left=state.minutes-spent()
  function add(x,kind,title,reason,limit){
@@ -160,14 +168,18 @@ function plan(data=context()){
   items.push({id,s:x.s,kind,title,reason,minutes,next:x.next,proposal:kind==='write'?x.writing?.id:undefined})
   left-=minutes
  }
- const due=data.filter(x=>x.due.length).sort((a,b)=>memoriaANPD.sort(a.due[0],b.due[0]))
- const errors=data.filter(x=>x.errors).sort((a,b)=>b.errors-a.errors)
+ const due=data.concat(adm.running?[]:[adm]).filter(x=>x.due.length).sort((a,b)=>memoriaANPD.sort(a.due[0],b.due[0]))
+ const errors=data.filter(x=>x.errors).sort((a,b)=>b.repeats-a.repeats||b.stats.highErrors-a.stats.highErrors||b.errors-a.errors)
  const learning=data.filter(x=>x.next)
  const first=learning[0]||data[0]
  const why=x=>x.n>=5?'Saldo de '+x.net+' nos últimos '+x.n+' itens.':'Prioridade por avanço no curso e rodízio diário.'
  const study=x=>add(x,'lesson',(x.resume?'Retomar':'Estudar')+' aula '+String(x.next-2).padStart(2,'0'),(x.resume?'Continue do ponto em que parou. ':'Comece pela lei seca. ')+why(x),state.minutes<45?15:35)
- for(const x of due)add(x,'review','Revisar de memória',x.due.length+' pendente(s). Comece pelo cartão de maior risco, agendado para '+new Date(x.due[0].due).toLocaleDateString('pt-BR')+'.',Math.min(15,Math.ceil(x.due.length/5)*5))
- for(const x of errors)add(x,'errors','Refazer itens pendentes',x.errors+' disponíveis no caderno (até 5 por bloco). Volte ao artigo e explique a causa de cada erro.',Math.min(15,x.errors*5))
+ if(adm.running)add(adm,'practice','Retomar treino aberto','Continue a sequência administrativa salva.',10)
+ for(const x of due)add(x,'review','Revisar de memória',(x.due[0].strong?'Erro com confiança alta. ':x.due[0].grade===0?'Falha na última revisão. ':'')+x.due.length+' pendente(s). Comece pelo cartão de maior risco, agendado para '+new Date(x.due[0].due).toLocaleDateString('pt-BR')+'.',Math.min(15,Math.ceil(x.due.length/5)*5))
+ for(const x of errors)add(x,'errors','Refazer itens pendentes',(x.repeats?x.repeats+' item(ns) com erros repetidos nas últimas 50 tentativas. ':'')+(x.stats.highErrors?x.stats.highErrors+' erro(s) entre as últimas '+x.stats.highN+' respostas de confiança alta. ':'')+x.errors+' disponíveis no caderno (até 5 por bloco). Volte ao artigo e explique a causa de cada erro.',Math.min(15,x.errors*5))
+ const adminLesson=()=>add(adm,'lesson','Estudar próximo tópico','Continue a partir do primeiro tópico sem marcação de estudo.',15)
+ const adminFirst=adm.studied&&Math.floor(Date.now()/86400000)%4===0
+ if(adm.next&&!adm.running&&!adm.due.length&&adminFirst)adminLesson()
  const target=data.filter(x=>x.writing).sort((a,b)=>a.writing.n-b.writing.n)[0]
  if(target&&left>=15)add(target,'write','Reescrever · '+target.writing.title,'Última estimativa '+target.writing.n.toFixed(2).replace('.',',')+'/20. '+target.writing.reason,25)
  const finalWeeks=week82()>=9&&week82()<16
@@ -177,6 +189,7 @@ function plan(data=context()){
   const suggest=x.ready&&left>=15
   add(x,'practice',x.sim?'Retomar simulado':x.running?'Retomar treino aberto':suggest?'Simulado rápido · 10 itens':'Cebraspe · treino autoral',why(x)+' '+x.stats.advice,suggest?15:25)
  }
+ if(adm.next&&!adm.running&&!adm.due.length&&!adminFirst)adminLesson()
  practice(first)
  if(finalWeeks&&learning.length)study(first)
  if(!target&&state.minutes>=90)add(first,'write','Escrever uma resposta','Defenda uma tese e justifique com o dispositivo estudado.',25)
@@ -189,10 +202,16 @@ const main=document.querySelector('main')
 function finishBlock(t){
  if(state.day!==dateKey()){sync();active=null;page(0);return}
  if(!state.done.some(x=>x.id===t.id)&&spent()+t.minutes<=state.minutes)state.done.push(t)
- saveMentor();active=null;if(main.querySelector('#mentor'))render();else page(0)
+ saveMentor();active=null;if(t.s===3&&main.querySelector('.curso952'))return cursoAdm.exit();if(main.querySelector('#mentor'))render();else page(0)
 }
 function openBlock(t){
  if(state.day!==dateKey()){sync();render();return}
+ if(t.s===3){
+  if(current!==0){location.assign('./#mentor-'+t.id);return}
+  active=t
+  cursoAdm.guide(t)
+  return
+ }
  if(t.s!==current){location.assign(subjects[t.s][2]+'#mentor-'+t.id);return}
  active=t
  if(t.kind==='lesson')lesson(t.next)
@@ -204,14 +223,15 @@ function openBlock(t){
  else page({review:5,errors:3,practice:3,write:4}[t.kind])
 }
 function render(){
- if(main.querySelector('.curso952'))return
+ if(main.querySelector('.curso952')&&active?.s!==3)return
  const home=main.querySelector('.hero')
  if(!home){
+  if(active?.s===3&&!main.querySelector('.curso952'))active=null
   if(active&&!main.querySelector('.mentorReturn')){
    const bar=document.createElement('div')
    bar.className='mentorReturn'
    bar.innerHTML='<b>'+kindLabel[active.kind]+' · '+active.minutes+' min</b><button>Voltar ao plano</button><button class="primary">Concluir bloco</button>'
-   bar.children[1].onclick=()=>page(0)
+   bar.children[1].onclick=()=>active?.s===3?cursoAdm.exit():page(0)
    bar.children[2].onclick=()=>finishBlock(active)
    main.prepend(bar)
   }
@@ -220,10 +240,10 @@ function render(){
  active=null
  let box=main.querySelector('#mentor')
  if(!box){box=document.createElement('section');box.id='mentor';box.setAttribute('aria-label','Mentor Estratégico');home.before(box)}
- const rows=context(),tasks=plan(rows),all=state.done.concat(tasks)
+ const rows=context(),adm=adminAgenda(),tasks=plan(rows,adm),all=state.done.concat(tasks)
  const first=tasks[0]
  const planned=all.reduce((sum,t)=>sum+t.minutes,0)
- const row=(t,i)=>'<li><button class="mentorCheck" aria-pressed="'+(i<state.done.length)+'" aria-label="'+(i<state.done.length?'Desmarcar':'Concluir')+' bloco '+(i+1)+'">'+(i<state.done.length?'✓':i+1)+'</button><div><small>'+subjects[t.s][0]+' · '+t.minutes+' min</small><b>'+safe(t.title)+'</b>'+(i<state.done.length?'':('<small>'+t.reason+'</small>'))+'</div>'+(i<state.done.length?'':'<button class="goMentor">Abrir</button>')+'</li>'
+ const row=(t,i)=>'<li><button class="mentorCheck" aria-pressed="'+(i<state.done.length)+'" aria-label="'+(i<state.done.length?'Desmarcar':'Concluir')+' bloco '+(i+1)+'">'+(i<state.done.length?'✓':i+1)+'</button><div><small>'+area(t.s)+' · '+t.minutes+' min</small><b>'+safe(t.title)+'</b>'+(i<state.done.length?'':('<small>'+t.reason+'</small>'))+'</div>'+(i<state.done.length?'':'<button class="goMentor">Abrir</button>')+'</li>'
  const previous=document.createElement('div')
  for(const el of box.querySelectorAll(':scope > details[id]')){const copy=document.createElement('details');copy.id=el.id;copy.open=el.open;previous.append(copy)}
  const previous83=box.querySelector('#edital83')
@@ -231,9 +251,10 @@ function render(){
  const performanceOpen=box.querySelector('#performanceANPD')?.open
  const expanded=box.querySelector('details')?.open
  box.innerHTML='<div class="mentorTop"><div><h2>Mentor Estratégico</h2><small>'+state.day+' · '+spent()+' de '+planned+' min planejados concluídos</small></div><select aria-label="Tempo disponível hoje">'+budgets.map(m=>'<option '+(m===state.minutes?'selected ':'')+(m<spent()?'disabled ':'')+'value="'+m+'">'+m+' min</option>').join('')+'</select></div>'+
- (first?'<div class="nextMentor"><div><small>Próximo bloco · '+first.minutes+' min</small><h3>'+subjects[first.s][0]+' · '+first.title+'</h3><p>'+first.reason+'</p></div><button class="primary">Iniciar bloco</button></div>':'<p role="status">Plano de hoje concluído. Revise suas anotações ou encerre por hoje.</p>')+
+ (first?'<div class="nextMentor"><div><small>Próximo bloco · '+first.minutes+' min</small><h3>'+area(first.s)+' · '+first.title+'</h3><p>'+first.reason+'</p></div><button class="primary">Iniciar bloco</button></div>':'<p role="status">Plano de hoje concluído. Revise suas anotações ou encerre por hoje.</p>')+
  '<details '+(expanded?'open':'')+'><summary>Plano diário · '+state.done.length+' de '+all.length+' blocos</summary><ol>'+all.map(row).join('')+'</ol><small>Marque cada bloco após estudar. Os minutos são estimativas. O plano prioriza revisões vencidas, erros, aulas e prática. Ele se ajusta ao voltar ao início e recomeça a cada dia. O tempo escolhido é um limite e fica salvo neste dispositivo. Se houver um treino aberto, termine-o antes de iniciar outro.</small></details>'+
  (warning?'<p role="alert">Não foi possível acessar todos os dados locais. Confira o armazenamento do navegador.</p>':'')
+ box.insertAdjacentHTML('beforeend','<details id="retencao955"><summary>Estudo e retenção nas quatro disciplinas</summary><p>Estudo conta aulas ou tópicos marcados. Retenção estável estima cartões com estabilidade de pelo menos 21 dias, lembrança prevista de 90% ou mais e última avaliação boa ou fácil.</p>'+rows.concat(adm).sort((a,b)=>a.s-b.s).map(x=>'<p><b>'+area(x.s)+'</b><br>'+x.studied+' '+(x.s===3?'tópicos':'aulas')+' marcados · '+x.due.length+' revisões pendentes · '+x.cards.filter(c=>c.stable).length+' de '+x.cards.length+' cartões estáveis</p>').join('')+'</details>')
  box.insertAdjacentHTML('beforeend',analistaANPD.panel(rows,performanceOpen))
  box.insertAdjacentHTML('beforeend','<button class="auditLink">Consultar Auditor Jurídico</button>')
  integrated82(box,wasOpen)
@@ -251,11 +272,12 @@ function render(){
   if(go)go.onclick=()=>openBlock(all[i])
  })
 }
+cursoAdm.init(syllabus83)
 sync()
 new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.id!=='mentor'&&n.className!=='mentorReturn')))render()}).observe(main,{childList:true})
 render()
 if(location.hash.startsWith('#mentor-')){
- const task=plan().find(t=>t.s===current&&'#mentor-'+t.id===location.hash)
+ const task=plan().find(t=>(t.s===current||t.s===3&&current===0)&&'#mentor-'+t.id===location.hash)
  window.history.replaceState(null,'',location.pathname+location.search)
  if(task)openBlock(task)
 }
@@ -264,7 +286,6 @@ function refresh(){
  if(state.day!==dateKey()||!warning)sync()
  if(main.querySelector('.hero'))render()
 }
-cursoAdm.init(syllabus83)
 window.addEventListener('pageshow',refresh)
 window.addEventListener('storage',refresh)
 document.addEventListener('visibilitychange',refresh)

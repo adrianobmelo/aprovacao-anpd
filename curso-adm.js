@@ -290,5 +290,25 @@ const cursoAdm=(()=>{
   window.addEventListener('hashchange',routeChange)
   routeChange()
  }
- return {init,enter}
+ function agenda(data,now){
+  const cards=[],remaining=[]
+  for(const unit of units){
+   if(data[field(unit)]?.[unit.id]!==true)remaining.push(unit)
+   const c=administrativo95.card(data,unit.id)
+   if(c)cards.push(memoriaANPD.assess(3,unit.id,c,now))
+  }
+  return {s:3,cards,due:cards.filter(c=>c.due<=now).sort(memoriaANPD.sort),
+   running:validSession(data.runAdm952),next:remaining[0]?.id,studied:units.length-remaining.length}
+ }
+ function guide(task){
+  enter()
+  const x=agenda(d,Date.now())
+  if(task.kind==='lesson'){
+   const unit=units.find(r=>r.id===task.next)
+   if(unit)lesson(unit)
+  }else if(x.running)quiz()
+  else if(task.kind==='review')start(x.due.slice(0,task.minutes).map(c=>units.find(r=>r.id===c.id)))
+  else open(3)
+ }
+ return {init,enter,exit,agenda,guide}
 })()
