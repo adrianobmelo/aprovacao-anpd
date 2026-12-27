@@ -48,3 +48,33 @@ Consulte este catálogo e os perfis em .github/agents. Registre no PR o fluxo j�
 | ux.css e páginas | Apresentação e interação acessível no iPad |
 
 Nenhum novo treino deve gravar em paralelo no histórico ou reagendar por conta própria. Mantenha a revisão programada e a repetição manual. Teste duplo toque, retomada, mudança de dia, isolamento entre disciplinas e cópia antiga. O código do app é local. Os perfis de desenvolvimento não são agentes executados em segundo plano.
+
+
+## Coordenação multiagente durante o desenvolvimento
+
+Esta seção vale para mudanças no repositório, não para a execução offline do aplicativo. O agente principal da sessão coordena, implementa e integra; os perfis em `.github/agents/` são a fonte única de especialidades. Não instale agentes duplicados, serviços de IA, chaves, APIs externas pagas ou automações em segundo plano.
+
+### Seleção de especialistas (sob demanda)
+
+| Escopo da mudança | Perfil existente para consultar |
+| --- | --- |
+| Estratégia de estudo, priorização e integração dos especialistas | mentor-estrategico |
+| Interface, navegação, acessibilidade, iPad e offline | ux-anpd |
+| Lei, fontes, vigência e fundamentação | auditor-juridico |
+| Acervo, gabaritos e critérios de prova | especialista-cebraspe |
+| Pistas didáticas em itens autorais | armadilhas-cebraspe |
+| Revisões, intervalos e retenção | especialista-memorizacao |
+| Histórico, saldo, confiança e métricas | analista-desempenho |
+| Discursivas e rubricas | corretor-discursivas |
+
+### Protocolo de sessão
+
+1. Confirme a origem e o SHA da main, escopo, fluxo existente, lacuna, módulo responsável, riscos e critérios de aceitação. Abra branch da tarefa; nunca edite a main diretamente.
+2. Confira se a sessão oferece execução real de agentes separados. Use o mecanismo nativo de delegação disponível: quando não carregar um perfil por nome, instrua a instância separada a ler o arquivo do perfil antes de atuar. Um personagem interpretado pelo agente principal não é um agente independente. Se não houver mecanismo de delegação, registre a indisponibilidade; a implementação e os testes locais podem prosseguir, mas a revisão independente fica pendente e o PR não deve ser integrado.
+3. Antes de implementar, consulte somente os especialistas exigidos pelo escopo. Para UX, são obrigatórias as duas etapas já descritas. Passe objetivo, caminho, SHA da base, restrições, critérios e formato de retorno. Prefira uma consulta focada por risco; agrupe assuntos compatíveis e reutilize instâncias existentes. Não permita delegação circular nem alterações concorrentes nos mesmos arquivos.
+4. O agente principal consolida recomendações, implementa a mudança mínima e executa os testes existentes. Dados pessoais, backups e históricos do iPad não podem ser enviados a agentes ou publicados. Não mude cache, versão ou código executável em uma entrega apenas de documentação ou ferramentas internas.
+5. Após a implementação, solicite uma revisão técnica/QA a uma instância separada que não tenha implementado a diferença. Essa função transversal não cria um novo perfil de estudo. O revisor deve ler a diferença e os testes, confrontar os critérios, informar achados verificáveis, bloqueios, limitações e decisão (aprovado, alterações necessárias ou não executado). O perfil especializado pode acumular essa revisão quando competente para todo o escopo e não tiver editado a mudança. Não atribua a outro agente um parecer que ele não retornou.
+6. Corrija bloqueios, teste novamente e peça ao revisor que confira a nova diferença. Vincule a decisão à base e ao head efetivamente revisados; mudança de base ou de conteúdo após o parecer invalida a aprovação. Um parecer inicial ou um check verde isolado não substitui a revisão final. Registre no PR o perfil/função, quem executou (instância separada ou agente principal), escopo, SHAs, achados, decisão e limitações; nunca inclua conteúdo privado.
+7. Integre somente após revisão independente final aprovada, testes locais aplicáveis e sucesso de `integridade` e `navegador` para o mesmo candidato do PR, com a base ainda atual. Se o GitHub testar o commit de merge do PR, confirme sua relação com a base e o head revisados. Preserve o ruleset; não contorne, desative ou enfraqueça proteções. Falha, timeout, ausência de revisor ou dúvida sobre o candidato bloqueiam a integração. Informe o que falta ao usuário e mantenha o PR aberto.
+
+O parecer humano ou de uma instância de IA separada não é uma aprovação de conta independente no GitHub. Os checks automatizados verificam código e registros, não autenticam autoria nem garantem que um agente tenha sido executado. Não invente resultados, não autoaprove em nome de terceiros e não confunda emulação de iPad com teste físico.
