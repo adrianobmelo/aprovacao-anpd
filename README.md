@@ -12,6 +12,12 @@ O commit preserva o programa. O progresso pessoal fica no navegador. Exporte uma
 
 Para recuperar uma entrega, crie uma branch a partir da main atual, compare os arquivos com o commit conhecido, recupere só o necessário e publique uma versão superior com cache novo após a revisão. Não reescreva o histórico.
 
+## Revisão de experiência de uso
+
+O fluxo de revisão está no [AGENTS.md](AGENTS.md). O job integridade confere o parecer de UX associado aos arquivos alterados e executa casos de teste em um repositório temporário. O job navegador testa as quatro disciplinas no Chrome com dados fictícios, incluindo seis tamanhos de tela, temas, texto ampliado, toque, teclado e uso offline. A emulação não substitui a verificação em iPad físico.
+
+Para reproduzir a verificação do parecer, use node scripts/teste-revisao-ux.cjs. Para conferir quais arquivos exigem parecer, use node scripts/revisao-ux.cjs origin/main HEAD depois do commit. Os jobs executam testes e conferem evidências declaradas. Eles não invocam um modelo de IA nem autenticam a autoria do parecer.
+
 ## Verificação
 
 Com Git e Node 20 ou superior, em uma branch atualizada e com as alterações commitadas:
@@ -21,6 +27,6 @@ Com Git e Node 20 ou superior, em uma branch atualizada e com as alterações co
 
 O teste compara a entrega candidata com a base e com o piso 5.0. Valida a origem, ancestralidade, marcadores de versão, mudança de cache, arquivos offline, sintaxe e conjuntos de identificadores. Carrega o início do programa com dados fictícios para detectar perda de notas, histórico e anotações de mapas. Execute apenas em código confiável.
 
-A ação Integridade ANPD roda em pull requests para main e após push em main. Para impedir integração mesmo com falha, configure um ruleset ativo em main exigindo pull request e o status integridade, bloqueando exclusão e force push. Um teste após push apenas detecta o problema. A ação não controla outros repositórios.
+A ação Integridade ANPD roda em pull requests para main e após push em main. Para impedir integração mesmo com falha, configure um ruleset ativo em main exigindo pull request e os status integridade e navegador, bloqueando exclusão e force push. Um teste após push apenas detecta o problema. A ação não controla outros repositórios.
 
 A cada entrega, teste também a restauração de uma cópia fictícia, leitura, grifos, áudio, navegação em mapas, resolução de questões e atualização offline no Safari. O teste estrutural não cobre esses fluxos completos nem confere a legislação.
