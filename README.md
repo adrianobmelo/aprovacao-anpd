@@ -34,6 +34,6 @@ A cada entrega, teste também a restauração de uma cópia fictícia, leitura, 
 
 ## Desenvolvimento multiagente
 
-O [protocolo de sessão em AGENTS.md](AGENTS.md#coordenação-multiagente-durante-o-desenvolvimento) reutiliza os oito perfis existentes. O agente principal coordena a entrega e uma instância separada revisa a diferença antes da integração. Os especialistas são acionados somente quando o escopo exige. O [modelo de pull request](.github/pull_request_template.md) registra os SHAs, os pareceres efetivamente recebidos, os testes e as limitações. Sem delegação real ou revisão aprovada, deixe a integração pendente.
+O [protocolo de sessão em AGENTS.md](AGENTS.md#coordenação-multiagente-durante-o-desenvolvimento) reutiliza os perfis existentes. O agente principal coordena a entrega e uma instância separada revisa a diferença antes da integração. Os especialistas são acionados somente quando o escopo exige. O [modelo de pull request](.github/pull_request_template.md) registra os SHAs, os pareceres efetivamente recebidos, os testes e as limitações. Sem delegação real ou revisão aprovada, deixe a integração pendente.
 
 Esse fluxo utiliza os recursos nativos disponíveis na sessão de desenvolvimento, sem APIs externas adicionais. Nenhum agente é instalado no iPad; o aplicativo continua executando suas regras locais e offline, sem enviar dados pessoais. Os checks existentes continuam obrigatórios e não comprovam por si sós autoria independente.

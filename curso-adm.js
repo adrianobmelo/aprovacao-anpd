@@ -1,3 +1,62 @@
+// Estrutura única para os cursos internos. A navegação segue os nomes do aplicativo.
+const interfaceCurso=(()=>{
+ function node(root,tag,text='',cls=''){
+  const el=document.createElement(tag)
+  el.className=cls;el.textContent=text;root.append(el);return el
+ }
+ function action(root,label,fn,primary=false){
+  const b=node(root,'button',label,primary?'primary':'')
+  b.type='button';b.onclick=fn;return b
+ }
+ function screen(cls,area,p,title,go){
+  silence()
+  const main=document.querySelector('main'),nav=document.querySelector('nav')
+  nav.replaceChildren()
+  names.forEach((name,i)=>{
+   const b=action(nav,name,()=>go(i))
+   if(i===p){b.className='on';b.setAttribute('aria-current','page')}
+  })
+  main.replaceChildren()
+  const view=node(main,'div','','courseShell '+cls)
+  if(title){
+   node(view,'div',area,'tag')
+   focusHeading(node(view,'h1',title))
+  }
+  window.scrollTo(0,0)
+  return view
+ }
+ function focusHeading(h){
+  h.tabIndex=-1;h.focus({preventScroll:true})
+ }
+ function dashboard(v,{area,next,description,count,total,study,train,training,metrics}){
+  const hero=node(v,'section','','hero')
+  node(hero,'div',area,'tag')
+  focusHeading(node(hero,'h1',next||'Ciclo de aulas concluído'))
+  node(hero,'p',description)
+  const progress=node(hero,'div',count+' de '+total+' aulas concluídas','progress')
+  node(node(progress,'div','','line'),'i').style.width=count/total*100+'%'
+  const actions=node(hero,'div','','actions')
+  action(actions,next?'Continuar aula':'Ver aulas',study,true)
+  action(actions,training||'Questões',train)
+  const a=node(v,'article')
+  node(a,'h2','Seu desempenho')
+  node(a,'p',metrics)
+  return a
+ }
+ function strategy(v,remaining,due,run,go){
+  const card=node(v,'article')
+  node(card,'h2','Próximo passo')
+  node(card,'p',remaining+' aulas pendentes · '+due+' revisões para hoje')
+  const steps=run?['Conclua o treino salvo antes de iniciar outro.','Retomar treino',3]:
+   due?['Recupere a resposta de memória antes de conferir a explicação.','Revisar agora',5]:
+   remaining?['Estude a próxima aula e resolva os itens do tópico.','Ver aulas',2]:
+   ['Teste sua retenção com um novo bloco de questões.','Treinar',3]
+  action(card,steps[1],()=>go(steps[2]),true)
+  node(card,'p',steps[0])
+  action(card,'Consultar plano',()=>go(1))
+ }
+ return {screen,dashboard,strategy}
+})()
 // O curso usa as mesmas marcações e a mesma agenda do edital.
 const cursoAdm=(()=>{
  const route='#direito-administrativo'
@@ -18,21 +77,7 @@ const cursoAdm=(()=>{
   b.type='button';b.onclick=fn;return b
  }
  function screen(p,title){
-  silence()
-  const main=document.querySelector('main'),nav=document.querySelector('nav')
-  nav.replaceChildren()
-  names.forEach((name,i)=>{
-   const b=button(nav,name,()=>open(i),p===i?'on':'')
-   if(i===p)b.setAttribute('aria-current','page')
-  })
-  main.replaceChildren()
-  const view=put(main,'div','','curso952')
-  if(title){
-   put(view,'div','Direito Administrativo','tag')
-   put(view,'h1',title)
-  }
-  window.scrollTo(0,0)
-  return view
+  return interfaceCurso.screen('curso952','Direito Administrativo',p,title,open)
  }
  function panel(r,run=null){
   return administrativo95.build(r,d,0,()=>{},run)
@@ -141,24 +186,18 @@ const cursoAdm=(()=>{
   const rawRun=d.runAdm952,run=validSession(rawRun)?rawRun:null
   if(p===3&&run)return quiz()
   const v=screen(p,p?names[p]:'')
+  if(p===8)return interfaceCurso.strategy(v,pending.length,review.length,run,open)
   if(rawRun&&!run){
    const warning=put(v,'p','Treino salvo inválido. As revisões e anotações permanecem disponíveis. Escolha um novo treino para substituir apenas a sequência inválida.')
    warning.setAttribute('role','status')
   }
   if(p===0){
-   const hero=put(v,'section','','hero')
-   put(hero,'div','Direito Administrativo','tag')
-   put(hero,'h1',pending.length?next.name:'Ciclo de aulas concluído')
-   put(hero,'p','23 aulas básicas e 41 específicas')
-   const count=units.length-pending.length
-   const progress=put(hero,'div',count+' de 64 aulas concluídas','progress')
-   put(put(progress,'div','','line'),'i').style.width=count/64*100+'%'
-   const actions=put(hero,'div','','actions')
-   button(actions,pending.length?'Continuar aula':'Ver aulas',()=>pending.length?lesson(next):open(2),'primary')
-   button(actions,run?'Retomar treino':'Questões',()=>open(3))
-   const a=put(v,'article')
-   put(a,'h2','Seu desempenho')
-   put(a,'p',seen.length+' unidades praticadas · '+review.length+' revisões pendentes')
+   const a=interfaceCurso.dashboard(v,{
+    area:'Direito Administrativo',next:pending.length?next.name:null,description:'23 aulas básicas e 41 específicas',
+    count:units.length-pending.length,total:units.length,study:()=>pending.length?lesson(next):open(2),
+    train:()=>open(3),training:run?'Retomar treino':'Questões',
+    metrics:seen.length+' unidades praticadas · '+review.length+' revisões pendentes'
+   })
    button(a,'Revisão',()=>open(5))
    button(a,'Biblioteca',()=>open(6))
    button(a,'Edital detalhado',()=>exit(true))

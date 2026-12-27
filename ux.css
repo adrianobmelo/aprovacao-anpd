@@ -231,16 +231,16 @@ html.focusUX #focusUX{background:var(--accent);color:white}
 .agenda95{scroll-margin-top:100px}
 @media(max-width:850px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.subjects button{overflow-wrap:anywhere;white-space:normal}}
 
-.curso952 .admin95{padding:1rem;margin:.75rem 0;border:1px solid var(--edge);border-radius:16px;background:var(--surface)}
-.curso952 summary,.curso952 a{display:block;cursor:pointer;min-height:44px;padding:.75rem 0}
-.curso952 summary{display:list-item;font-weight:650}
-.curso952 [hidden]{display:none!important}
-.curso952 button{margin:4px;min-height:44px}
-.curso952 textarea,.curso952 input{width:100%;margin:.8rem 0}
-.curso952 .progress{display:block}
-.curso952 .hero .line{margin:12px 0}
-.curso952 .hero .line i{background:currentColor}
-.curso952 a{color:var(--link)}
+.courseShell .admin95{padding:1rem;margin:.75rem 0;border:1px solid var(--edge);border-radius:16px;background:var(--surface)}
+.courseShell summary,.courseShell a{display:block;cursor:pointer;min-height:44px;padding:.75rem 0}
+.courseShell summary{display:list-item;font-weight:650}
+.courseShell [hidden]{display:none!important}
+.courseShell button{margin:4px;min-height:44px}
+.courseShell textarea,.courseShell input{width:100%;margin:.8rem 0}
+.courseShell .progress{display:block}
+.courseShell .hero .line{margin:12px 0}
+.courseShell .hero .line i{background:currentColor}
+.courseShell a{color:var(--link)}
 
 #sobreApp{background:var(--surface);color:var(--ink);padding:0;border:1px solid var(--edge);border-radius:20px;width:min(94vw,590px);max-width:94vw;max-height:89vh;max-height:89dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 90px #091f3940}
 #sobreApp::backdrop{background:#061827b3}
@@ -264,10 +264,10 @@ body:has(#sobreApp[open]){overflow:hidden}
 .subjects{grid-template-columns:1fr 1fr 1.1fr 1.5fr 1fr 1fr}
 .subjects button{min-width:0;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:1150px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cursoPT{max-width:850px;margin:auto;overflow-wrap:anywhere;line-height:1.6}
-.cursoPT :is(button,select,summary,a){min-height:44px;max-width:100%;white-space:normal}
-.cursoPT a,.cursoPT summary{display:flex;align-items:center}
-.cursoPT .actions,.cursoPT .ptTopics{display:flex;flex-wrap:wrap;gap:8px}
-.cursoPT .ptTopics button{flex:1 1 240px;text-align:left}
-.cursoPT aside,.cursoPT .ptMap li{border-inline-start:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);padding:12px;margin-block:10px;border-radius:6px}
-.cursoPT .ptMap{list-style:none;padding:0 0 0 16px;border-inline-start:1px solid var(--accent)}
+.courseShell{overflow-wrap:anywhere}.courseShell .hero h1{max-width:100%}
+.courseShell :is(button,select,summary,a){min-height:44px;max-width:100%;white-space:normal}
+
+
+
+.cursoPT aside{border-inline-start:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);padding:12px;margin-block:10px;border-radius:6px}
+.courseShell input[type=search]{box-sizing:border-box;min-height:44px;padding:10px 14px;border:1px solid var(--edge);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}

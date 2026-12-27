@@ -1,4 +1,4 @@
-const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'9.7.0-integridade-v1';
+const prefix='anpd-'+self.registration.scope+'-',cacheName=prefix+'9.7.1-integridade-v1';
 const files=['etica-dados.js','portugues-dados.js','portugues.js','portugues-rota.js','sobre.js','curso-adm.js','administrativo95.js','aprofundar94.js','aulas93.js','etapa92.js','etapa91.js','etapa90.js','etapa810.js','etapa89.js','etapa88.js','etapa87.js','etapa86.js','etapa85.js','etapa84.js','index.html','eca.html','digital.html','ux.css','simulados.js','mentor.js','corretor.js','auditor-juridico.js','memoria.js','coordenador.js','cebraspe.js','analista.js','manifest.webmanifest','icon.png','icon192.png','icon512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const items=await Promise.all(files.map(async url=>{
@@ -6,7 +6,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  if(!response.ok||response.redirected)throw Error('Arquivo indisponível: '+url);
   if(url.endsWith('.html')){
    const html=await response.clone().text();
-   if(!html.includes('Preparando Versão 9.7.0')||!html.includes('Versão 9.7.0 · Instalação no iPad'))throw Error('Versão incompatível: '+url);
+   if(!html.includes('Preparando Versão 9.7.1')||!html.includes('Versão 9.7.1 · Instalação no iPad'))throw Error('Versão incompatível: '+url);
   }
  return response;
  }));
