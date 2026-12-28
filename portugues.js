@@ -152,7 +152,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
    const link=put(v,'a','Consultar lei seca no Planalto ↗')
    link.href=t.fonte;link.target='_blank';link.rel='noopener'
   }
-  if(t.dispositivo){put(v,'h2','Lei seca · '+t.dispositivo);put(v,'p',t.lei||'Tema doutrinário. Consulte os dispositivos relacionados.');const source=put(v,'a','Texto constitucional no Planalto ↗');source.href=t.fonte;source.target='_blank';source.rel='noopener';if(t.id==='cf4.4'){const adpf=put(v,'a','Lei da ADPF ↗');adpf.href='https://www.planalto.gov.br/ccivil_03/leis/l9882.htm';adpf.target='_blank';adpf.rel='noopener'}}
+  if(t.dispositivo){put(v,'h2','Lei seca · '+t.dispositivo);if(t.leituras){put(v,'p','Leia os dispositivos integrais no Planalto antes da explicação.');for(const l of t.leituras){const link=put(v,'a',l.titulo+' ↗');link.href=l.url;link.target='_blank';link.rel='noopener';put(v,'span',' · ')}}put(v,'p',t.lei?'Excerto · '+t.lei:'Tema doutrinário ou introdutório. Consulte os dispositivos relacionados.');const source=put(v,'a','Texto constitucional completo ↗');source.href=t.fonte;source.target='_blank';source.rel='noopener';if(t.id==='cf4.4'){const adpf=put(v,'a','Lei da ADPF ↗');adpf.href='https://www.planalto.gov.br/ccivil_03/leis/l9882.htm';adpf.target='_blank';adpf.rel='noopener'}}
   mindMap(v,t,true)
   const a=actions(v),done=studied(d,id)
   button(a,'Resolver questões',()=>open('practice',id),true)
