@@ -11,7 +11,7 @@ const coberturaUI=(()=>{
  function rows(data,filter='all',query=''){
   const q=query.trim().toLocaleLowerCase('pt-BR');
   return data.filter(d=>filter==='all'||d.name===filter).map(d=>{
-   const groups=d.groups.filter(g=>!q||[d.name,g.title,g.id,...g.subs].join(' ').toLocaleLowerCase('pt-BR').includes(q));
+   const groups=d.groups.filter(g=>!q||[d.name,g.title,g.id,...g.subs,...(typeof mapa84!=='undefined'?(mapa84.parts[(codes[d.name]||'')+g.id]||[]):[])].join(' ').toLocaleLowerCase('pt-BR').includes(q));
    if(!groups.length)return '';
    return '<section class="coverageSection"><h2>'+esc(d.name)+'</h2><p>'+esc(d.section)+' · '+esc(d.observed)+'</p><p>Referência no código: <code>'+esc(d.evidence)+'</code></p><p>Verificação sugerida · '+esc(d.gap)+'</p>'+
     groups.map(g=>'<details><summary>Item '+g.id+' · '+esc(g.title)+' <span class="coverageStatus">A conferir</span></summary><p>Subitens do edital: '+(g.subs.length?g.subs.map(esc).join(' · '):'Sem subitem numerado')+'</p>'+studyTopics(d,g)+'<p>O módulo indicado é uma referência para conferência. Conteúdo, vigência e questões ainda precisam ser validados por subitem.</p><a href="'+source+'" target="_blank" rel="noopener">Consultar edital oficial</a></details>').join('')+'</section>';
@@ -26,7 +26,7 @@ const coberturaUI=(()=>{
    root.querySelector('#coverageCount').textContent=root.querySelectorAll('.coverageSection').length+' disciplinas exibidas';
   }
   filter.addEventListener('change',render);query.addEventListener('input',render);
-  root.querySelector('#coverageBack').addEventListener('click',()=>page(0));
+  root.querySelector('#coverageBack').addEventListener('click',()=>{page(0);document.querySelector('.coverageEntry button')?.focus()});
   render();root.querySelector('h1').focus();
  }
  return {open,rows,esc};
