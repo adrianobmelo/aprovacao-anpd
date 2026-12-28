@@ -1,11 +1,13 @@
 {
   "perfil": "ux-anpd",
-  "revisao": "89da432491c0b01b28e11e484b97c792761aface1661b01300a1b336a9421153",
-  "obstaculo": "O aluno precisa distinguir roteiro existente de cobertura jurídica confirmada.",
-  "proposta": "Matriz de consulta com filtros, texto de estado e referências aos roteiros existentes.",
-  "jornada": "Abrir pela tela inicial, filtrar disciplina, consultar item e retornar com foco ao botão.",
-  "evidencias": "UX independente aprovou após inspeção das capturas Chrome em seis dimensões, temas claro e escuro. QA visual revisou a matriz e o painel Administrativo estabilizado. CI 52198649957 passou teclado, foco, texto ampliado, responsividade e offline. Capturas no artefato ux98-capturas desse run. Seleção única verificada no navegador.",
-  "limitacoes": "Revisão por código e Chrome emulado. Safari e iPad físico permanecem sem teste. Contraste avaliado visualmente, sem certificação WCAG integral. O agente UX revisou o candidato 67336ee; mudanças posteriores se limitaram a scripts de testes e capturas.",
-  "bloqueios": [],
-  "parecer": "aprovado"
+  "revisao": "fa607a420be002b9b434f4590abcc5bcdcdb14134ea8b76c6f692b4c80e6a4de",
+  "obstaculo": "O edital possui tópicos constitucionais sem curso dedicado e o aluno precisa acompanhar a evolução.",
+  "proposta": "Reutilizar o curso compartilhado com lei seca, aulas, questões e revisão de memória.",
+  "jornada": "Selecionar Constitucional, continuar aula, consultar norma, responder, revisar e retornar ao Mentor.",
+  "evidencias": "Revisão inicial de código por UX concluída. Capturas e testes finais em andamento.",
+  "limitacoes": "Inspeção visual final e testes em navegador pendentes. iPad físico e Safari ainda não testados.",
+  "bloqueios": [
+    "Revisão final de capturas e testes do candidato."
+  ],
+  "parecer": "pendente"
 }
