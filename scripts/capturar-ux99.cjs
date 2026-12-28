@@ -11,8 +11,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
     await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400)
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Rolagem horizontal '+name)
     const label=name+'-'+colorScheme+'-'+width+'x'+height
-    const bytes=await p.screenshot({path:'artifacts/ux99/'+label+'.jpg',type:'jpeg',quality:55})
-    if(width===1180&&name==='cf-painel')console.log('UX99_IMAGE '+label+' '+bytes.toString('base64'))
+    await p.screenshot({path:'artifacts/ux99/'+label+'.jpg',type:'jpeg',quality:55})
    }
    await p.locator('.subjects button').filter({hasText:'Direito Administrativo'}).click()
    await shot('admin-painel')
