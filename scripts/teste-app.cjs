@@ -161,7 +161,7 @@ const assert=require('node:assert/strict')
    async function auditUX(){
     await tab.emulateMedia({reducedMotion:'reduce'})
     const labels=['LGPD','ECA Digital','Direito Digital','Direito Administrativo','Português','Ética Pública']
-    assert.deepEqual(await tab.locator('.subjects button').allTextContents(),labels)
+    assert.deepEqual(await tab.locator('.subjects button').allTextContents(),tab.url().includes('eca.html')||tab.url().includes('digital.html')?labels:labels.concat('Direito Constitucional'))
     assert.equal(await tab.locator('.subjects [aria-current]').count(),1)
     for(const night of [false,true]){
      await tab.evaluate(n=>{document.documentElement.classList.toggle('night',n);document.documentElement.classList.toggle('largeText',n)},night)
