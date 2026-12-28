@@ -10,6 +10,62 @@ const assert=require('node:assert/strict')
  await p.goto('http://127.0.0.1:8765/')
  await p.waitForSelector('nav button',{timeout:8000})
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+ // Teclado, ampliação e retorno de foco na matriz.
+ {
+  await p.setViewportSize({width:320,height:900})
+  for(const colorScheme of ['light','dark']){
+   await p.emulateMedia({colorScheme})
+   const entry=p.getByRole('button',{name:'Matriz do edital'})
+   await entry.focus();await p.keyboard.press('Enter')
+   assert.equal(await p.evaluate(()=>document.activeElement?.textContent),'Matriz do edital')
+   await p.locator('#coverageQuery').focus()
+   await p.keyboard.type('LINDB')
+   const summary=p.locator('.coverageSection summary').first()
+   await summary.focus();await p.keyboard.press('Enter')
+   assert.ok(await p.locator('.coverageSection details').first().evaluate(el=>el.open))
+   await p.getByRole('button',{name:'Voltar ao início'}).focus();await p.keyboard.press('Enter')
+   assert.equal(await p.evaluate(()=>document.activeElement?.textContent),'Matriz do edital')
+   await p.locator('#sizeUX').click()
+   await entry.click()
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1))
+   await p.getByRole('button',{name:'Voltar ao início'}).click()
+   await p.locator('#sizeUX').click()
+  }
+  await p.emulateMedia({colorScheme:'light'})
+  await p.setViewportSize({width:820,height:1180})
+ }
+
+ // Matriz 9.8: navegação, filtros e consulta preservam o histórico.
+ {
+  const before=await p.evaluate(()=>JSON.stringify([localStorage.getItem('anpd-1'),localStorage.getItem('coverage83')]))
+  await p.getByRole('button',{name:'Matriz do edital'}).click()
+  await p.getByRole('heading',{name:'Matriz do edital'}).waitFor()
+  await p.locator('#coverageFilter').selectOption('Regulação')
+  await p.locator('#coverageQuery').fill('LINDB')
+  assert.equal(await p.locator('.coverageSection details').count(),1)
+  await p.locator('.coverageSection summary').click()
+  assert.match(await p.locator('.coverageSection').innerText(),/LINDB/)
+  await p.getByRole('button',{name:'Voltar ao início'}).click()
+  assert.equal(await p.evaluate(()=>document.activeElement?.textContent),'Matriz do edital')
+  for(const width of [320,507,768,820]){
+   await p.setViewportSize({width,height:1024})
+   await p.getByRole('button',{name:'Matriz do edital'}).click()
+   assert.equal(await p.locator('.coverageSection').count(),10)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1))
+   await p.getByRole('button',{name:'Voltar ao início'}).click()
+  }
+  await p.setViewportSize({width:820,height:1180})
+  await p.evaluate(()=>navigator.serviceWorker.ready)
+  await ctx.setOffline(true)
+  await p.reload()
+  await p.getByRole('button',{name:'Matriz do edital'}).click()
+  assert.equal(await p.locator('.coverageSection').count(),10)
+  await p.getByRole('button',{name:'Voltar ao início'}).click()
+  await ctx.setOffline(false)
+  const after=await p.evaluate(()=>JSON.stringify([localStorage.getItem('anpd-1'),localStorage.getItem('coverage83')]))
+  assert.equal(after,before)
+ }
+
  // Falha real de escrita simulada em uma sessão de navegador isolada.
  {
   const tab=await browser.newPage({viewport:{width:820,height:1180}})

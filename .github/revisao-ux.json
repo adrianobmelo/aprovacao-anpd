@@ -1,11 +1,11 @@
 {
   "perfil": "ux-anpd",
-  "revisao": "8dd7500488872cb5748ccdd2e201cab89ed262b9f9e768c9a88060fb1856716b",
-  "obstaculo": "Português e Ética apagavam o menu e trocavam o painel de estudo por uma lista de botões.",
-  "proposta": "Compartilhar com Administrativo os componentes de navegação, cabeçalho, progresso e desempenho. Verificar as telas nas duas orientações e temas.",
-  "jornada": "Antes da alteração, UX pediu um caminho previsível de estudo e retorno. Depois, UX e UI conferiram o painel, foco, catálogo, prática, retomada e isolamento do Mentor no código. A primeira inspeção visual levou a melhorias na busca, nos ícones e nos mapas. Estratégia agora oferece uma ação de estudo.",
-  "evidencias": "Instâncias independentes ux-anpd e ui-anpd aprovaram base971..42c59c4 localmente. Testes de backup, salvamento, simulados, cache, sintaxe e diff passaram.",
-  "limitacoes": "Execução no Chrome e comparação das capturas por QA visual pendentes nesta etapa. Safari em iPad físico e Apple Pencil não testados.",
+  "revisao": "89da432491c0b01b28e11e484b97c792761aface1661b01300a1b336a9421153",
+  "obstaculo": "O aluno precisa distinguir roteiro existente de cobertura jurídica confirmada.",
+  "proposta": "Matriz de consulta com filtros, texto de estado e referências aos roteiros existentes.",
+  "jornada": "Abrir pela tela inicial, filtrar disciplina, consultar item e retornar com foco ao botão.",
+  "evidencias": "UX independente aprovou após inspeção das capturas Chrome em seis dimensões, temas claro e escuro. QA visual revisou a matriz e o painel Administrativo estabilizado. CI 52198649957 passou teclado, foco, texto ampliado, responsividade e offline. Capturas no artefato ux98-capturas desse run. Seleção única verificada no navegador.",
+  "limitacoes": "Revisão por código e Chrome emulado. Safari e iPad físico permanecem sem teste. Contraste avaliado visualmente, sem certificação WCAG integral. O agente UX revisou o candidato 67336ee; mudanças posteriores se limitaram a scripts de testes e capturas.",
   "bloqueios": [],
   "parecer": "aprovado"
 }
