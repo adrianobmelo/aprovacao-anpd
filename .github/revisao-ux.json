@@ -4,10 +4,8 @@
   "obstaculo": "O edital possui tópicos constitucionais sem curso dedicado e o aluno precisa acompanhar a evolução.",
   "proposta": "Reutilizar o curso compartilhado com lei seca, aulas, questões e revisão de memória.",
   "jornada": "Selecionar Constitucional, continuar aula, consultar norma, responder, revisar e retornar ao Mentor.",
-  "evidencias": "Revisão inicial de código por UX concluída. Capturas e testes finais em andamento.",
-  "limitacoes": "Inspeção visual final e testes em navegador pendentes. iPad físico e Safari ainda não testados.",
-  "bloqueios": [
-    "Revisão final de capturas e testes do candidato."
-  ],
-  "parecer": "pendente"
+  "evidencias": "UX e QA independentes aprovaram 60 capturas Chrome em seis dimensões e dois temas. Capturas finais 1180 confirmam o seletor sem quebra de palavra. CI 52203510605 passou navegação, curso, revisão, teclado, offline e verificação de quebra. Revisão jurídica estática aprovada após correções.",
+  "limitacoes": "Chrome emulado. Safari e iPad físico não testados. Contraste avaliado visualmente, sem certificação WCAG integral. Lei integral disponível pelos links oficiais; excertos selecionados e aulas disponíveis offline.",
+  "bloqueios": [],
+  "parecer": "aprovado"
 }
