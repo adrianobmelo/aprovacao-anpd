@@ -11,12 +11,21 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
     await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400)
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Rolagem horizontal '+name)
     const label=name+'-'+colorScheme+'-'+width+'x'+height
-    await p.screenshot({path:'artifacts/ux99/'+label+'.jpg',type:'jpeg',quality:55})
+    const bytes=await p.screenshot({path:'artifacts/ux99/'+label+'.jpg',type:'jpeg',quality:55})
+    if(width===1180&&name==='cf-painel')console.log('UX99_IMAGE '+label+' '+bytes.toString('base64'))
    }
    await p.locator('.subjects button').filter({hasText:'Direito Administrativo'}).click()
    await shot('admin-painel')
    await p.locator('.subjects button').filter({hasText:'Direito Constitucional'}).click()
    assert.equal(await p.locator('.subjects [aria-current=page]').count(),1)
+   const broken=await p.locator('.subjects button').filter({hasText:'Direito Constitucional'}).evaluate(b=>{
+    const n=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('Constitucional'))
+    if(!n)return true
+    const i=n.textContent.indexOf('Constitucional'),r=document.createRange()
+    r.setStart(n,i);r.setEnd(n,i+13)
+    return r.getClientRects().length>1
+   })
+   assert.equal(broken,false,'Palavra Constitucional quebrada')
    await shot('cf-painel')
    await p.locator('main').getByRole('button',{name:'Continuar aula'}).click()
    await shot('cf-aula')
