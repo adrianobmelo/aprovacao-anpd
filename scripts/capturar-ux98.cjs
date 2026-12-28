@@ -10,7 +10,12 @@ const fs=require('node:fs')
    const p=await ctx.newPage()
    await p.goto('http://127.0.0.1:8765/')
    await p.getByRole('button',{name:'Matriz do edital'}).waitFor()
-   const shot=async name=>{await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'artifacts/ux98/'+name+'-'+colorScheme+'-'+width+'x'+height+'.png'})}
+   const shot=async name=>{
+    await p.evaluate(()=>document.fonts.ready)
+    const label=name+'-'+colorScheme+'-'+width+'x'+height
+    const bytes=await p.screenshot({path:'artifacts/ux98/'+label+'.jpg',type:'jpeg',quality:55})
+    console.log('UX98_IMAGE '+label+' '+bytes.toString('base64'))
+   }
    await shot('inicio')
    await p.getByRole('button',{name:'Matriz do edital'}).click()
    await shot('matriz')
