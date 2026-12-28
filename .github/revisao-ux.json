@@ -1,11 +1,11 @@
 {
   "perfil": "ux-anpd",
-  "revisao": "89da432491c0b01b28e11e484b97c792761aface1661b01300a1b336a9421153",
-  "obstaculo": "O aluno precisa distinguir roteiro existente de cobertura jurídica confirmada.",
-  "proposta": "Matriz de consulta com filtros, texto de estado e referências aos roteiros existentes.",
-  "jornada": "Abrir pela tela inicial, filtrar disciplina, consultar item e retornar com foco ao botão.",
-  "evidencias": "UX independente aprovou após inspeção das capturas Chrome em seis dimensões, temas claro e escuro. QA visual revisou a matriz e o painel Administrativo estabilizado. CI 52198649957 passou teclado, foco, texto ampliado, responsividade e offline. Capturas no artefato ux98-capturas desse run. Seleção única verificada no navegador.",
-  "limitacoes": "Revisão por código e Chrome emulado. Safari e iPad físico permanecem sem teste. Contraste avaliado visualmente, sem certificação WCAG integral. O agente UX revisou o candidato 67336ee; mudanças posteriores se limitaram a scripts de testes e capturas.",
+  "revisao": "f732e2f2122c7a1bdc612bb9d327ef5713081a5620544b30bd41f0cc15875d4c",
+  "obstaculo": "O edital possui tópicos constitucionais sem curso dedicado e o aluno precisa acompanhar a evolução.",
+  "proposta": "Reutilizar o curso compartilhado com lei seca, aulas, questões e revisão de memória.",
+  "jornada": "Selecionar Constitucional, continuar aula, consultar norma, responder, revisar e retornar ao Mentor.",
+  "evidencias": "UX e QA independentes aprovaram 60 capturas Chrome em seis dimensões e dois temas. Capturas finais 1180 confirmam o seletor sem quebra de palavra. CI 52203510605 passou navegação, curso, revisão, teclado, offline e verificação de quebra. Revisão jurídica estática aprovada após correções.",
+  "limitacoes": "Chrome emulado. Safari e iPad físico não testados. Contraste avaliado visualmente, sem certificação WCAG integral. Lei integral disponível pelos links oficiais; excertos selecionados e aulas disponíveis offline.",
   "bloqueios": [],
   "parecer": "aprovado"
 }

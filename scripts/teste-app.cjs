@@ -10,6 +10,36 @@ const assert=require('node:assert/strict')
  await p.goto('http://127.0.0.1:8765/')
  await p.waitForSelector('nav button',{timeout:8000})
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+ // Constitucional: curso, lei seca, questões, revisão e cópia.
+ {
+  const c=await browser.newContext({viewport:{width:820,height:1180}})
+  const cf=await c.newPage(),errs=[]
+  cf.on('pageerror',e=>errs.push(e.message))
+  await cf.goto('http://127.0.0.1:8765/')
+  await cf.locator('.subjects button').filter({hasText:'Direito Constitucional'}).click()
+  await cf.getByRole('heading',{name:'Teoria constitucional'}).waitFor()
+  await cf.getByRole('button',{name:'Continuar aula'}).click()
+  await cf.getByRole('heading',{name:/Lei seca|Leitura inicial/}).waitFor()
+  await cf.getByRole('button',{name:'Concluir aula'}).click()
+  await cf.getByRole('button',{name:'Resolver questões'}).click()
+  await cf.getByRole('button',{name:'Certo',exact:true}).click()
+  assert.match(await cf.locator('[role=status]').last().innerText(),/Acerto/)
+  const valid=await cf.evaluate(()=>cursoCF.valid(d.cf99)&&d.coverage83.cf1===true)
+  assert.ok(valid)
+  await cf.evaluate(()=>sairPT())
+  await cf.locator('.subjects button').filter({hasText:'Direito Constitucional'}).click()
+  await cf.locator('main').getByRole('button',{name:'Revisão'}).click()
+  await cf.getByRole('heading',{name:'Revisão de memória'}).waitFor()
+  await cf.evaluate(()=>sairPT())
+  await cf.locator('.subjects button').filter({hasText:'Direito Constitucional'}).click()
+  await cf.locator('main').getByRole('button',{name:'Simulado'}).click()
+  await cf.getByRole('button',{name:'Iniciar simulado'}).click()
+  await cf.getByRole('button',{name:'Certo',exact:true}).click()
+  assert.ok(await cf.evaluate(()=>cursoCF.valid(d.cf99)))
+  assert.deepEqual(errs,[])
+  await c.close()
+ }
+
  // Teclado, ampliação e retorno de foco na matriz.
  {
   await p.setViewportSize({width:320,height:900})
@@ -131,7 +161,7 @@ const assert=require('node:assert/strict')
    async function auditUX(){
     await tab.emulateMedia({reducedMotion:'reduce'})
     const labels=['LGPD','ECA Digital','Direito Digital','Direito Administrativo','Português','Ética Pública']
-    assert.deepEqual(await tab.locator('.subjects button').allTextContents(),labels)
+    assert.deepEqual(await tab.locator('.subjects button').allTextContents(),tab.url().includes('eca.html')||tab.url().includes('digital.html')?labels:labels.concat('Direito Constitucional'))
     assert.equal(await tab.locator('.subjects [aria-current]').count(),1)
     for(const night of [false,true]){
      await tab.evaluate(n=>{document.documentElement.classList.toggle('night',n);document.documentElement.classList.toggle('largeText',n)},night)
@@ -603,7 +633,7 @@ const assert=require('node:assert/strict')
   await tab.click('.mentorReturn button:first-of-type')
   await tab.waitForSelector('.nextMentor')
   assert.match(await tab.locator('.nextMentor').innerText(),/Retomar treino aberto/)
-  assert.equal(await tab.locator('#retencao955 b').count(),6)
+  assert.equal(await tab.locator('#retencao955 b').count(),7)
   await tab.close()
  }
  // Mentor em contexto isolado. Usa apenas histórico sintético.

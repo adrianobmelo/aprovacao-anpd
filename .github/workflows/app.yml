@@ -8,7 +8,7 @@ permissions:
 jobs:
   navegador:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,10 +19,11 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 &
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8765/ -o /dev/null
           timeout 90 node scripts/teste-app.cjs
-          timeout 120 node scripts/capturar-ux98.cjs
+          node scripts/teste-constitucional.cjs
+          timeout 180 node scripts/capturar-ux99.cjs
       - name: Capturas sintéticas de UX
         uses: actions/upload-artifact@v4
         with:
-          name: ux98-capturas
-          path: artifacts/ux98
+          name: ux99-capturas
+          path: artifacts/ux99
           retention-days: 7
