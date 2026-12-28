@@ -5,11 +5,11 @@ const aulasCF = [
     "titulo": "Teoria constitucional",
     "teoria": "A Constituição organiza o Estado e limita o poder. A história constitucional brasileira inclui as Cartas de 1824 e 1937 e as Constituições de 1891, 1934, 1946, 1967 e 1988. A classificação de períodos envolve contexto político.",
     "exemplo": "Compare a origem das Cartas de 1937 e 1988.",
-    "dica": "Julgue o alcance da regra. A Carta de 1937 foi promulgada por assembleia constituinte.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Leitura doutrinária. Compare o preâmbulo e os arts. 1º a 4º.",
       "Aplicação · Compare a origem das Cartas de 1937 e 1988.",
-      "Atenção · Julgue o alcance da regra. A Carta de 1937 foi promulgada por assembleia constituinte."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Leitura doutrinária. Compare o preâmbulo e os arts. 1º a 4º.",
@@ -25,6 +25,28 @@ const aulasCF = [
         "E",
         "A Constituição organiza o Estado e limita o poder. A história constitucional brasileira inclui as Cartas de 1824 e 1937 e as Constituições de 1891, 1934, 1946, 1967 e 1988. A classificação de períodos envolve contexto político."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Preâmbulo",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#prea"
+      },
+      {
+        "titulo": "Art. 1º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art1"
+      },
+      {
+        "titulo": "Art. 2º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art2"
+      },
+      {
+        "titulo": "Art. 3º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art3"
+      },
+      {
+        "titulo": "Art. 4º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art4"
+      }
     ]
   },
   {
@@ -32,11 +54,11 @@ const aulasCF = [
     "titulo": "Ciclos constitucionais",
     "teoria": "A história constitucional brasileira alterna experiências democráticas e autoritárias. A Carta de 1824 foi outorgada e a Constituição de 1988 foi promulgada.",
     "exemplo": "Compare a elaboração da Carta de 1937 com a de 1988.",
-    "dica": "A origem do texto ajuda a distinguir outorga e promulgação.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
-      "1824 · Império",
-      "1937 · Estado Novo",
-      "1988 · Assembleia Constituinte"
+      "Preâmbulo e arts. 1º a 4º",
+      "Aplicação · Compare a elaboração da Carta de 1937 com a de 1988.",
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Preâmbulo e arts. 1º a 4º",
@@ -52,6 +74,24 @@ const aulasCF = [
         "E",
         "A Carta de 1937 foi outorgada."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 1º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art1"
+      },
+      {
+        "titulo": "Art. 2º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art2"
+      },
+      {
+        "titulo": "Art. 3º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art3"
+      },
+      {
+        "titulo": "Art. 4º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art4"
+      }
     ]
   },
   {
@@ -59,11 +99,11 @@ const aulasCF = [
     "titulo": "Classificações constitucionais",
     "teoria": "As classificações usam critérios distintos. A Constituição de 1988 é escrita, promulgada, rígida e analítica. A rigidez decorre do procedimento especial de emenda.",
     "exemplo": "Uma Constituição escrita pode ser flexível.",
-    "dica": "Julgue o alcance da regra. Uma Constituição escrita é necessariamente outorgada.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 60",
       "Aplicação · Uma Constituição escrita pode ser flexível.",
-      "Atenção · Julgue o alcance da regra. Uma Constituição escrita é necessariamente outorgada."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 60",
@@ -79,6 +119,12 @@ const aulasCF = [
         "E",
         "As classificações usam critérios distintos. A Constituição de 1988 é escrita, promulgada, rígida e analítica. A rigidez decorre do procedimento especial de emenda."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 60º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
+      }
     ]
   },
   {
@@ -86,11 +132,11 @@ const aulasCF = [
     "titulo": "Poder constituinte",
     "teoria": "O poder originário instaura uma ordem constitucional. O derivado atua nos limites da Constituição vigente. O reformador altera o texto federal pelo procedimento do art. 60.",
     "exemplo": "Uma PEC não pode abolir a separação dos Poderes.",
-    "dica": "Julgue o alcance da regra. O poder reformador pode abolir a separação dos Poderes.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 60",
       "Aplicação · Uma PEC não pode abolir a separação dos Poderes.",
-      "Atenção · Julgue o alcance da regra. O poder reformador pode abolir a separação dos Poderes."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 60",
@@ -106,6 +152,12 @@ const aulasCF = [
         "E",
         "O poder originário instaura uma ordem constitucional. O derivado atua nos limites da Constituição vigente. O reformador altera o texto federal pelo procedimento do art. 60."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 60º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
+      }
     ]
   },
   {
@@ -113,11 +165,11 @@ const aulasCF = [
     "titulo": "Fundamentos do poder constituinte",
     "teoria": "A legitimidade democrática vincula o poder constituinte à soberania popular. A titularidade e o exercício são conceitos distintos.",
     "exemplo": "O povo é titular do poder no modelo democrático.",
-    "dica": "Julgue o alcance da regra. O titular do poder constituinte democrático é necessariamente o chefe do Executivo.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 1º, parágrafo único",
       "Aplicação · O povo é titular do poder no modelo democrático.",
-      "Atenção · Julgue o alcance da regra. O titular do poder constituinte democrático é necessariamente o chefe do Executivo."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 1º, parágrafo único",
@@ -133,6 +185,12 @@ const aulasCF = [
         "E",
         "A legitimidade democrática vincula o poder constituinte à soberania popular. A titularidade e o exercício são conceitos distintos."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 1º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art1"
+      }
     ]
   },
   {
@@ -140,11 +198,11 @@ const aulasCF = [
     "titulo": "Originário e derivado",
     "teoria": "O originário inaugura a ordem jurídica. O derivado recebe competência da Constituição e respeita os limites estabelecidos.",
     "exemplo": "Uma emenda é produzida pelo poder derivado.",
-    "dica": "Julgue o alcance da regra. O poder derivado é juridicamente ilimitado.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 60",
       "Aplicação · Uma emenda é produzida pelo poder derivado.",
-      "Atenção · Julgue o alcance da regra. O poder derivado é juridicamente ilimitado."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 60",
@@ -160,6 +218,12 @@ const aulasCF = [
         "E",
         "O originário inaugura a ordem jurídica. O derivado recebe competência da Constituição e respeita os limites estabelecidos."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 60º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
+      }
     ]
   },
   {
@@ -167,11 +231,11 @@ const aulasCF = [
     "titulo": "Reforma e revisão",
     "teoria": "A reforma ordinária ocorre por emenda. A revisão prevista no ADCT teve procedimento próprio e caráter excepcional.",
     "exemplo": "A revisão de 1993 teve regra própria no ADCT.",
-    "dica": "Julgue o alcance da regra. A revisão do ADCT pode ser convocada livremente a cada cinco anos.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 60",
       "Aplicação · A revisão de 1993 teve regra própria no ADCT.",
-      "Atenção · Julgue o alcance da regra. A revisão do ADCT pode ser convocada livremente a cada cinco anos."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 60",
@@ -187,6 +251,16 @@ const aulasCF = [
         "E",
         "A reforma ordinária ocorre por emenda. A revisão prevista no ADCT teve procedimento próprio e caráter excepcional."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 60º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
+      },
+      {
+        "titulo": "ADCT",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#adct"
+      }
     ]
   },
   {
@@ -194,11 +268,11 @@ const aulasCF = [
     "titulo": "Limites da revisão",
     "teoria": "Os limites materiais protegem o núcleo das cláusulas pétreas. A revisão constitucional também se submete à proteção desses núcleos.",
     "exemplo": "Uma proposta que elimine eleições periódicas enfrenta limite material.",
-    "dica": "Julgue o alcance da regra. A revisão elimina os limites materiais do poder reformador.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 60, § 4º",
       "Aplicação · Uma proposta que elimine eleições periódicas enfrenta limite material.",
-      "Atenção · Julgue o alcance da regra. A revisão elimina os limites materiais do poder reformador."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 60, § 4º",
@@ -214,6 +288,12 @@ const aulasCF = [
         "E",
         "Os limites materiais protegem o núcleo das cláusulas pétreas. A revisão constitucional também se submete à proteção desses núcleos."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 60º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
+      }
     ]
   },
   {
@@ -221,11 +301,11 @@ const aulasCF = [
     "titulo": "Emendas constitucionais",
     "teoria": "A proposta precisa de aprovação em dois turnos em cada Casa, por três quintos dos membros. A promulgação cabe às Mesas da Câmara e do Senado.",
     "exemplo": "Uma proposta aprovada em turno único não cumpre o rito.",
-    "dica": "Julgue o alcance da regra. A emenda depende de sanção presidencial.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 60, § 2º",
       "Aplicação · Uma proposta aprovada em turno único não cumpre o rito.",
-      "Atenção · Julgue o alcance da regra. A emenda depende de sanção presidencial."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 60, § 2º",
@@ -241,6 +321,12 @@ const aulasCF = [
         "E",
         "A proposta precisa de aprovação em dois turnos em cada Casa, por três quintos dos membros. A promulgação cabe às Mesas da Câmara e do Senado."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 60º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
+      }
     ]
   },
   {
@@ -248,11 +334,11 @@ const aulasCF = [
     "titulo": "Constituinte e revolução",
     "teoria": "Na doutrina, a ruptura revolucionária pode inaugurar nova ordem constitucional. A reforma atua dentro da ordem vigente.",
     "exemplo": "Uma ruptura pode inaugurar nova ordem.",
-    "dica": "Julgue o alcance da regra. Toda emenda representa exercício do poder originário.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 60",
       "Aplicação · Uma ruptura pode inaugurar nova ordem.",
-      "Atenção · Julgue o alcance da regra. Toda emenda representa exercício do poder originário."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 60",
@@ -268,6 +354,12 @@ const aulasCF = [
         "E",
         "Na doutrina, a ruptura revolucionária pode inaugurar nova ordem constitucional. A reforma atua dentro da ordem vigente."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 60º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
+      }
     ]
   },
   {
@@ -275,11 +367,11 @@ const aulasCF = [
     "titulo": "Controle de constitucionalidade",
     "teoria": "O controle examina compatibilidade com a Constituição. Pode ocorrer de forma difusa ou concentrada, conforme competência e procedimento.",
     "exemplo": "Um juiz pode analisar a questão constitucional em um processo.",
-    "dica": "Julgue o alcance da regra. Todo controle brasileiro é exclusivamente concentrado.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 97",
       "Aplicação · Um juiz pode analisar a questão constitucional em um processo.",
-      "Atenção · Julgue o alcance da regra. Todo controle brasileiro é exclusivamente concentrado."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 97",
@@ -295,6 +387,20 @@ const aulasCF = [
         "E",
         "O controle examina compatibilidade com a Constituição. Pode ocorrer de forma difusa ou concentrada, conforme competência e procedimento."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 97º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art97"
+      },
+      {
+        "titulo": "Art. 102º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art102"
+      },
+      {
+        "titulo": "Art. 103º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art103"
+      }
     ]
   },
   {
@@ -302,11 +408,11 @@ const aulasCF = [
     "titulo": "Sistemas de controle",
     "teoria": "No controle difuso, a questão surge em caso concreto. No concentrado, a fiscalização abstrata cabe aos órgãos constitucionalmente competentes.",
     "exemplo": "Em um caso concreto, o juiz examina a validade da norma.",
-    "dica": "Julgue o alcance da regra. Somente o STF pode exercer controle incidental.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 97",
       "Aplicação · Em um caso concreto, o juiz examina a validade da norma.",
-      "Atenção · Julgue o alcance da regra. Somente o STF pode exercer controle incidental."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 97",
@@ -322,6 +428,16 @@ const aulasCF = [
         "E",
         "No controle difuso, a questão surge em caso concreto. No concentrado, a fiscalização abstrata cabe aos órgãos constitucionalmente competentes."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 97º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art97"
+      },
+      {
+        "titulo": "Art. 102º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art102"
+      }
     ]
   },
   {
@@ -329,11 +445,11 @@ const aulasCF = [
     "titulo": "Ação e omissão",
     "teoria": "A inconstitucionalidade por ação decorre de ato incompatível. A omissão resulta da falta de medida necessária à efetividade constitucional.",
     "exemplo": "A ausência de regulamentação pode inviabilizar um direito.",
-    "dica": "Julgue o alcance da regra. A falta de norma regulamentadora nunca admite controle.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 103, § 2º",
       "Aplicação · A ausência de regulamentação pode inviabilizar um direito.",
-      "Atenção · Julgue o alcance da regra. A falta de norma regulamentadora nunca admite controle."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 103, § 2º",
@@ -349,6 +465,12 @@ const aulasCF = [
         "E",
         "A inconstitucionalidade por ação decorre de ato incompatível. A omissão resulta da falta de medida necessária à efetividade constitucional."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 103º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art103"
+      }
     ]
   },
   {
@@ -356,11 +478,11 @@ const aulasCF = [
     "titulo": "Modelo brasileiro",
     "teoria": "O Brasil combina controle difuso e concentrado. A reserva de plenário exige maioria absoluta do tribunal ou órgão especial para declaração de inconstitucionalidade.",
     "exemplo": "O órgão especial observa a reserva de plenário.",
-    "dica": "Julgue o alcance da regra. Basta maioria simples para a declaração prevista no art. 97.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 97",
       "Aplicação · O órgão especial observa a reserva de plenário.",
-      "Atenção · Julgue o alcance da regra. Basta maioria simples para a declaração prevista no art. 97."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 97",
@@ -376,6 +498,16 @@ const aulasCF = [
         "E",
         "O Brasil combina controle difuso e concentrado. A reserva de plenário exige maioria absoluta do tribunal ou órgão especial para declaração de inconstitucionalidade."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 97º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art97"
+      },
+      {
+        "titulo": "Art. 102º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art102"
+      }
     ]
   },
   {
@@ -383,11 +515,11 @@ const aulasCF = [
     "titulo": "ADPF",
     "teoria": "A ADPF protege preceitos fundamentais e observa a subsidiariedade legal. Seu cabimento deve ser examinado à luz da Lei 9.882/1999.",
     "exemplo": "Verifique se existe outro meio eficaz para sanar a lesão.",
-    "dica": "Julgue o alcance da regra. A ADPF prescinde de qualquer requisito de subsidiariedade.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 102, § 1º",
       "Aplicação · Verifique se existe outro meio eficaz para sanar a lesão.",
-      "Atenção · Julgue o alcance da regra. A ADPF prescinde de qualquer requisito de subsidiariedade."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 102, § 1º",
@@ -403,6 +535,12 @@ const aulasCF = [
         "E",
         "A ADPF protege preceitos fundamentais e observa a subsidiariedade legal. Seu cabimento deve ser examinado à luz da Lei 9.882/1999."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 102º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art102"
+      }
     ]
   },
   {
@@ -410,11 +548,11 @@ const aulasCF = [
     "titulo": "Desconstitucionalização",
     "teoria": "A recepção de normas infraconstitucionais compatíveis é distinta da desconstitucionalização de normas constitucionais anteriores. A doutrina exige atenção à previsão expressa.",
     "exemplo": "Uma lei anterior compatível pode ser recepcionada.",
-    "dica": "Julgue o alcance da regra. Toda norma da Constituição anterior é automaticamente recebida como lei ordinária.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Tema doutrinário. Consulte o texto constitucional como referência.",
       "Aplicação · Uma lei anterior compatível pode ser recepcionada.",
-      "Atenção · Julgue o alcance da regra. Toda norma da Constituição anterior é automaticamente recebida como lei ordinária."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Tema doutrinário. Consulte o texto constitucional como referência.",
@@ -430,6 +568,12 @@ const aulasCF = [
         "E",
         "A recepção de normas infraconstitucionais compatíveis é distinta da desconstitucionalização de normas constitucionais anteriores. A doutrina exige atenção à previsão expressa."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 2º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art2"
+      }
     ]
   },
   {
@@ -437,11 +581,11 @@ const aulasCF = [
     "titulo": "Interpretação constitucional",
     "teoria": "A interpretação considera unidade, eficácia e concordância prática. A leitura deve preservar a coerência da Constituição e justificar a solução do caso.",
     "exemplo": "Leia a garantia junto às competências constitucionais.",
-    "dica": "Julgue o alcance da regra. A interpretação constitucional ignora as relações entre normas.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Tema doutrinário. Consulte o texto constitucional como referência.",
       "Aplicação · Leia a garantia junto às competências constitucionais.",
-      "Atenção · Julgue o alcance da regra. A interpretação constitucional ignora as relações entre normas."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Tema doutrinário. Consulte o texto constitucional como referência.",
@@ -457,6 +601,12 @@ const aulasCF = [
         "E",
         "A interpretação considera unidade, eficácia e concordância prática. A leitura deve preservar a coerência da Constituição e justificar a solução do caso."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art5"
+      }
     ]
   },
   {
@@ -464,11 +614,11 @@ const aulasCF = [
     "titulo": "Direitos fundamentais",
     "teoria": "Os direitos fundamentais vinculam os poderes públicos e podem incidir nas relações privadas. Sua aplicação exige atenção ao contexto e às garantias constitucionais.",
     "exemplo": "Compare uma restrição legal com alternativas menos gravosas.",
-    "dica": "Julgue o alcance da regra. A aplicação imediata depende sempre de lei complementar.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 5º, § 1º",
       "Aplicação · Compare uma restrição legal com alternativas menos gravosas.",
-      "Atenção · Julgue o alcance da regra. A aplicação imediata depende sempre de lei complementar."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 5º, § 1º",
@@ -484,6 +634,12 @@ const aulasCF = [
         "E",
         "Os direitos fundamentais vinculam os poderes públicos e podem incidir nas relações privadas. Sua aplicação exige atenção ao contexto e às garantias constitucionais."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art5"
+      }
     ]
   },
   {
@@ -491,11 +647,11 @@ const aulasCF = [
     "titulo": "Direitos individuais e coletivos",
     "teoria": "O art. 5º reúne garantias como igualdade, liberdade, intimidade e acesso à Justiça. Os remédios constitucionais protegem situações específicas.",
     "exemplo": "O acesso a dados próprios pode envolver habeas data.",
-    "dica": "Julgue o alcance da regra. O habeas corpus é o remédio geral para acesso a dados pessoais.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 5º, LXIX",
       "Aplicação · O acesso a dados próprios pode envolver habeas data.",
-      "Atenção · Julgue o alcance da regra. O habeas corpus é o remédio geral para acesso a dados pessoais."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 5º, LXIX",
@@ -511,18 +667,24 @@ const aulasCF = [
         "E",
         "O art. 5º reúne garantias como igualdade, liberdade, intimidade e acesso à Justiça. Os remédios constitucionais protegem situações específicas."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art5"
+      }
     ]
   },
   {
     "id": "cf6.2",
-    "titulo": "Liberdade, privacidade e dados",
-    "teoria": "A proteção de dados pessoais é direito fundamental, inclusive nos meios digitais. A privacidade e a liberdade de expressão demandam harmonização conforme o caso.",
+    "titulo": "Vida, igualdade, segurança, propriedade, liberdade e dados",
+    "teoria": "O art. 5º protege vida, liberdade, igualdade, segurança e propriedade. A igualdade exige tratamento compatível com diferenças relevantes. A propriedade atende à função social. A liberdade de expressão e a intimidade convivem com a proteção de dados pessoais, inclusive digitais.",
     "exemplo": "Uma base física com dados pessoais também merece proteção.",
-    "dica": "Julgue o alcance da regra. O direito fundamental à proteção de dados se limita a dados digitais.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 5º, LXXIX",
       "Aplicação · Uma base física com dados pessoais também merece proteção.",
-      "Atenção · Julgue o alcance da regra. O direito fundamental à proteção de dados se limita a dados digitais."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 5º, LXXIX",
@@ -537,7 +699,33 @@ const aulasCF = [
         "O direito fundamental à proteção de dados se limita a dados digitais.",
         "E",
         "A proteção de dados pessoais é direito fundamental, inclusive nos meios digitais. A privacidade e a liberdade de expressão demandam harmonização conforme o caso."
+      ],
+      [
+        "O direito de propriedade deve atender à função social.",
+        "C",
+        "Art. 5º, XXIII."
+      ],
+      [
+        "A igualdade constitucional impede toda diferenciação justificada.",
+        "E",
+        "A igualdade admite diferenciações constitucionalmente justificadas."
+      ],
+      [
+        "A segurança está entre os direitos do caput do art. 5º.",
+        "C",
+        "Consta do caput."
+      ],
+      [
+        "O direito à vida está ausente do art. 5º.",
+        "E",
+        "O caput protege a vida."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art5"
+      }
     ]
   },
   {
@@ -545,11 +733,11 @@ const aulasCF = [
     "titulo": "Colisão e proporcionalidade",
     "teoria": "A ponderação exige justificar a solução diante de direitos em tensão. A proporcionalidade considera adequação, necessidade e proporcionalidade em sentido estrito.",
     "exemplo": "Compare duas medidas que protegem o mesmo direito.",
-    "dica": "Julgue o alcance da regra. A ponderação permite afastar direitos sem fundamentação.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Tema doutrinário. Consulte o texto constitucional como referência.",
       "Aplicação · Compare duas medidas que protegem o mesmo direito.",
-      "Atenção · Julgue o alcance da regra. A ponderação permite afastar direitos sem fundamentação."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Tema doutrinário. Consulte o texto constitucional como referência.",
@@ -565,6 +753,12 @@ const aulasCF = [
         "E",
         "A ponderação exige justificar a solução diante de direitos em tensão. A proporcionalidade considera adequação, necessidade e proporcionalidade em sentido estrito."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art5"
+      }
     ]
   },
   {
@@ -572,11 +766,11 @@ const aulasCF = [
     "titulo": "Administração pública",
     "teoria": "O art. 37 estabelece princípios para a administração direta e indireta de todos os Poderes e entes federativos.",
     "exemplo": "Uma autarquia se submete aos princípios do art. 37.",
-    "dica": "Julgue o alcance da regra. A publicidade é princípio aplicável apenas ao Executivo federal.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 37, caput",
       "Aplicação · Uma autarquia se submete aos princípios do art. 37.",
-      "Atenção · Julgue o alcance da regra. A publicidade é princípio aplicável apenas ao Executivo federal."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 37, caput",
@@ -592,6 +786,12 @@ const aulasCF = [
         "E",
         "O art. 37 estabelece princípios para a administração direta e indireta de todos os Poderes e entes federativos."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 37º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art37"
+      }
     ]
   },
   {
@@ -599,11 +799,11 @@ const aulasCF = [
     "titulo": "Disposições gerais",
     "teoria": "A investidura em cargo ou emprego público depende de concurso, ressalvadas as nomeações para cargos em comissão nas condições legais.",
     "exemplo": "Uma nomeação efetiva exige concurso como regra.",
-    "dica": "Julgue o alcance da regra. Cargos efetivos dispensam concurso como regra.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 37, II",
       "Aplicação · Uma nomeação efetiva exige concurso como regra.",
-      "Atenção · Julgue o alcance da regra. Cargos efetivos dispensam concurso como regra."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 37, II",
@@ -619,6 +819,12 @@ const aulasCF = [
         "E",
         "A investidura em cargo ou emprego público depende de concurso, ressalvadas as nomeações para cargos em comissão nas condições legais."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 37º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art37"
+      }
     ]
   },
   {
@@ -626,11 +832,11 @@ const aulasCF = [
     "titulo": "Servidores públicos",
     "teoria": "O regime constitucional distingue cargos efetivos, estabilidade e regimes previdenciários. A estabilidade exige três anos de efetivo exercício e avaliação especial.",
     "exemplo": "O servidor em estágio probatório ainda não é estável.",
-    "dica": "Julgue o alcance da regra. A estabilidade é adquirida na posse.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 41, caput",
       "Aplicação · O servidor em estágio probatório ainda não é estável.",
-      "Atenção · Julgue o alcance da regra. A estabilidade é adquirida na posse."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 41, caput",
@@ -646,6 +852,20 @@ const aulasCF = [
         "E",
         "O regime constitucional distingue cargos efetivos, estabilidade e regimes previdenciários. A estabilidade exige três anos de efetivo exercício e avaliação especial."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 39º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art39"
+      },
+      {
+        "titulo": "Art. 40º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art40"
+      },
+      {
+        "titulo": "Art. 41º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art41"
+      }
     ]
   },
   {
@@ -653,11 +873,11 @@ const aulasCF = [
     "titulo": "Finanças e ordem econômica",
     "teoria": "A Constituição disciplina orçamento, finanças públicas e princípios da ordem econômica. A livre iniciativa convive com a valorização do trabalho humano.",
     "exemplo": "Compare o orçamento anual com o planejamento plurianual.",
-    "dica": "Julgue o alcance da regra. A ordem econômica exclui a valorização do trabalho humano.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Tema doutrinário. Consulte o texto constitucional como referência.",
       "Aplicação · Compare o orçamento anual com o planejamento plurianual.",
-      "Atenção · Julgue o alcance da regra. A ordem econômica exclui a valorização do trabalho humano."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Tema doutrinário. Consulte o texto constitucional como referência.",
@@ -673,6 +893,20 @@ const aulasCF = [
         "E",
         "A Constituição disciplina orçamento, finanças públicas e princípios da ordem econômica. A livre iniciativa convive com a valorização do trabalho humano."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 163º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art163"
+      },
+      {
+        "titulo": "Art. 165º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art165"
+      },
+      {
+        "titulo": "Art. 170º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art170"
+      }
     ]
   },
   {
@@ -680,11 +914,11 @@ const aulasCF = [
     "titulo": "Normas gerais de finanças",
     "teoria": "A lei complementar dispõe sobre matérias de finanças públicas previstas no art. 163. PPA, LDO e LOA estruturam o planejamento e o orçamento.",
     "exemplo": "O Estado explora atividade econômica nas hipóteses constitucionais.",
-    "dica": "Julgue o alcance da regra. A LDO substitui o plano plurianual.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 165, caput e incisos I a III",
       "Aplicação · O Estado explora atividade econômica nas hipóteses constitucionais.",
-      "Atenção · Julgue o alcance da regra. A LDO substitui o plano plurianual."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 165, caput e incisos I a III",
@@ -700,6 +934,16 @@ const aulasCF = [
         "E",
         "A lei complementar dispõe sobre matérias de finanças públicas previstas no art. 163. PPA, LDO e LOA estruturam o planejamento e o orçamento."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 163º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art163"
+      },
+      {
+        "titulo": "Art. 165º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art165"
+      }
     ]
   },
   {
@@ -707,11 +951,11 @@ const aulasCF = [
     "titulo": "Ordem econômica e financeira",
     "teoria": "A ordem econômica busca assegurar existência digna conforme a justiça social. A exploração direta de atividade econômica pelo Estado observa o art. 173.",
     "exemplo": "Uma regra de mercado deve respeitar a defesa do consumidor.",
-    "dica": "Julgue o alcance da regra. A Constituição autoriza exploração estatal direta sem condições.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 170, caput",
       "Aplicação · Uma regra de mercado deve respeitar a defesa do consumidor.",
-      "Atenção · Julgue o alcance da regra. A Constituição autoriza exploração estatal direta sem condições."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "dispositivo": "Art. 170, caput",
@@ -727,21 +971,31 @@ const aulasCF = [
         "E",
         "A ordem econômica busca assegurar existência digna conforme a justiça social. A exploração direta de atividade econômica pelo Estado observa o art. 173."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 170º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art170"
+      },
+      {
+        "titulo": "Art. 173º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art173"
+      }
     ]
   },
   {
     "id": "cf8.3",
     "titulo": "Princípios da atividade econômica",
-    "teoria": "A ordem econômica observa, entre outros, soberania nacional, propriedade privada, função social, livre concorrência e defesa do consumidor.",
-    "dica": "Julgue o alcance da regra. A defesa do consumidor está ausente do art. 170.",
+    "teoria": "A ordem econômica observa, entre outros, soberania nacional, propriedade privada, função social, livre concorrência e defesa do consumidor. Os incisos incluem também a defesa do meio ambiente, a redução das desigualdades regionais e sociais, a busca do pleno emprego e o tratamento favorecido às empresas de pequeno porte nas condições constitucionais.",
+    "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
       "Art. 170, IV",
       "Aplicação · undefined",
-      "Atenção · Julgue o alcance da regra. A defesa do consumidor está ausente do art. 170."
+      "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-    "dispositivo": "Art. 170, IV",
-    "lei": "livre concorrência;",
+    "dispositivo": "Art. 170, caput e incisos I a IX",
+    "lei": "A ordem econômica, fundada na valorização do trabalho humano e na livre iniciativa, tem por fim assegurar a todos existência digna, conforme os ditames da justiça social, observados os seguintes princípios:",
     "questoes": [
       [
         "A livre concorrência é princípio do art. 170.",
@@ -753,6 +1007,12 @@ const aulasCF = [
         "E",
         "A ordem econômica observa, entre outros, soberania nacional, propriedade privada, função social, livre concorrência e defesa do consumidor."
       ]
+    ],
+    "leituras": [
+      {
+        "titulo": "Art. 170º",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art170"
+      }
     ]
   }
 ];
