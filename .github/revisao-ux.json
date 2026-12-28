@@ -4,10 +4,8 @@
   "obstaculo": "O aluno precisa distinguir roteiro existente de cobertura jurídica confirmada.",
   "proposta": "Matriz de consulta com filtros, texto de estado e referências aos roteiros existentes.",
   "jornada": "Abrir pela tela inicial, filtrar disciplina, consultar item e retornar com foco ao botão.",
-  "evidencias": "Revisão de código por instância UX separada. Foco de retorno e busca pelos roteiros corrigidos. Teste estrutural da matriz passou.",
-  "limitacoes": "Revisão visual em navegador e teste offline ainda pendentes. Chrome local falhou por indisponibilidade de GPU. Safari físico pendente.",
-  "bloqueios": [
-    "Validar navegação, contraste e cache em navegador no candidato."
-  ],
-  "parecer": "pendente"
+  "evidencias": "UX independente aprovou após inspeção das capturas Chrome em seis dimensões, temas claro e escuro. QA visual revisou a matriz e o painel Administrativo estabilizado. CI 52198649957 passou teclado, foco, texto ampliado, responsividade e offline. Capturas no artefato ux98-capturas desse run. Seleção única verificada no navegador.",
+  "limitacoes": "Revisão por código e Chrome emulado. Safari e iPad físico permanecem sem teste. Contraste avaliado visualmente, sem certificação WCAG integral. O agente UX revisou o candidato 67336ee; mudanças posteriores se limitaram a scripts de testes e capturas.",
+  "bloqueios": [],
+  "parecer": "aprovado"
 }
