@@ -22,7 +22,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
     const n=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('Constitucional'))
     if(!n)return true
     const i=n.textContent.indexOf('Constitucional'),r=document.createRange()
-    r.setStart(n,i);r.setEnd(n,i+13)
+    r.setStart(n,i);r.setEnd(n,i+'Constitucional'.length)
     return r.getClientRects().length>1
    })
    assert.equal(broken,false,'Palavra Constitucional quebrada')
