@@ -32,7 +32,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
  function agenda(data,now=Date.now()){
   const x=data?.[fieldName],ok=valid(x),remaining=aulas.filter(t=>!studied(data,t.id))
   const cards=ok&&x?Object.entries(x.cards).map(([id,c])=>
-   memoriaANPD.assess(3,id,c.leitura?{due:c.due}:c,now)):[]
+   memoriaANPD.assess(subject===6?6:3,id,c.leitura?{due:c.due}:c,now)):[]
   return {s:subject,cards,due:cards.filter(c=>c.due<=now).sort(memoriaANPD.sort),running:ok&&!!x?.run,
    next:ok?remaining[0]?.id:undefined,studied:aulas.length-remaining.length}
  }
@@ -80,15 +80,15 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   }
   if(p===4){
    const a=put(v,'article')
-   put(a,'h2',subject===4?'Reescrita oficial':'Decisão fundamentada')
-   put(a,'p',subject===4?'Reescreva como pedido oficial à chefia, com prazo e finalidade. “Manda logo os números porque a gente precisa fechar o relatório na sexta.” Justifique duas escolhas de linguagem.':'Uma servidora recebe um processo no qual atuou como perita. Indique o que deve fazer, fundamente sua resposta e diferencie impedimento de suspeição.')
+   put(a,'h2',subject===6?'Controle de constitucionalidade e proteção de dados':subject===4?'Reescrita oficial':'Decisão fundamentada')
+   put(a,'p',subject===6?'Uma lei restringe o acesso a dados pessoais sem fundamentação. Analise a proteção constitucional de dados, a proporcionalidade e a via de controle cabível.':subject===4?'Reescreva como pedido oficial à chefia, com prazo e finalidade. “Manda logo os números porque a gente precisa fechar o relatório na sexta.” Justifique duas escolhas de linguagem.':'Uma servidora recebe um processo no qual atuou como perita. Indique o que deve fazer, fundamente sua resposta e diferencie impedimento de suspeição.')
    const input=put(a,'textarea')
    input.rows=12;input.value=state().draft||'';input.setAttribute('aria-label','Resposta discursiva')
    const status=put(a,'small');status.setAttribute('role','status')
    input.oninput=()=>{status.textContent=write(x=>{x.draft=input.value})?'Rascunho salvo':'Falha ao salvar. Copie o texto antes de sair.'}
    const check=put(a,'details')
    put(check,'summary','Roteiro de autocorreção')
-   put(check,'p',subject===4?'Confira se indicou destinatário, ação, prazo e finalidade. Explique como eliminou a ambiguidade e ajustou o registro.':'Compare sua resposta com os arts. 18 a 21 da Lei 9.784. Verifique a participação anterior, a comunicação e o dever de abstenção.')
+   put(check,'p',subject===6?'Confira o art. 5º, LXXIX, os limites da restrição e a distinção entre controle incidental e abstrato.':subject===4?'Confira se indicou destinatário, ação, prazo e finalidade. Explique como eliminou a ambiguidade e ajustou o registro.':'Compare sua resposta com os arts. 18 a 21 da Lei 9.784. Verifique a participação anterior, a comunicação e o dever de abstenção.')
    return
   }
   if(p===3){
@@ -152,6 +152,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
    const link=put(v,'a','Consultar lei seca no Planalto ↗')
    link.href=t.fonte;link.target='_blank';link.rel='noopener'
   }
+  if(t.dispositivo){put(v,'h2','Lei seca · '+t.dispositivo);put(v,'p',t.lei||'Tema doutrinário. Consulte os dispositivos relacionados.');const source=put(v,'a','Texto constitucional no Planalto ↗');source.href=t.fonte;source.target='_blank';source.rel='noopener';if(t.id==='cf4.4'){const adpf=put(v,'a','Lei da ADPF ↗');adpf.href='https://www.planalto.gov.br/ccivil_03/leis/l9882.htm';adpf.target='_blank';adpf.rel='noopener'}}
   mindMap(v,t,true)
   const a=actions(v),done=studied(d,id)
   button(a,'Resolver questões',()=>open('practice',id),true)
