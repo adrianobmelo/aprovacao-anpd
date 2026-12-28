@@ -14,8 +14,7 @@ const fs=require('node:fs')
     await p.evaluate(()=>document.fonts.ready)
     await p.waitForTimeout(400)
     const label=name+'-'+colorScheme+'-'+width+'x'+height
-    const bytes=await p.screenshot({path:'artifacts/ux98/'+label+'.jpg',type:'jpeg',quality:55})
-    if(name==='administrativo-painel')console.log('UX98_IMAGE '+label+' '+bytes.toString('base64'))
+    await p.screenshot({path:'artifacts/ux98/'+label+'.jpg',type:'jpeg',quality:55})
    }
    await shot('inicio')
    await p.getByRole('button',{name:'Matriz do edital'}).click()
