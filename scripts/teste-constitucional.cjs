@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
+const rows=vm.runInNewContext(fs.readFileSync('constitucional-dados.js','utf8')+';aulasCF')
+assert.equal(rows.length,28)
+assert.equal(new Set(rows.map(r=>r.id)).size,rows.length)
+for(const r of rows){
+ assert.match(r.id,/^cf[1-8](?:\.[1-9])?$/)
+ assert.ok(r.titulo&&r.teoria&&r.dispositivo&&r.fonte.startsWith('https://www.planalto.gov.br/'))
+ assert.equal(r.questoes.length,2)
+ for(const [q,a,why] of r.questoes)assert.ok(q&&['C','E'].includes(a)&&why)
+}
+for(const [n,count] of [[1,1],[3,6],[4,5],[6,3],[7,2],[8,3]])for(let i=1;i<=count;i++)assert.ok(rows.some(r=>r.id==='cf'+n+'.'+i))
+console.log('Constitucional validado · '+rows.length+' aulas e '+rows.length*2+' itens autorais.')
