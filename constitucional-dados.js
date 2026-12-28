@@ -122,7 +122,7 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 60º",
+        "titulo": "Art. 60",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
       }
     ]
@@ -155,7 +155,7 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 60º",
+        "titulo": "Art. 60",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
       }
     ]
@@ -221,7 +221,7 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 60º",
+        "titulo": "Art. 60",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
       }
     ]
@@ -254,7 +254,7 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 60º",
+        "titulo": "Art. 60",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
       },
       {
@@ -291,7 +291,7 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 60º",
+        "titulo": "Art. 60",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
       }
     ]
@@ -324,7 +324,7 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 60º",
+        "titulo": "Art. 60",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
       }
     ]
@@ -357,7 +357,7 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 60º",
+        "titulo": "Art. 60",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
       }
     ]
@@ -390,15 +390,15 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 97º",
+        "titulo": "Art. 97",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art97"
       },
       {
-        "titulo": "Art. 102º",
+        "titulo": "Art. 102",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art102"
       },
       {
-        "titulo": "Art. 103º",
+        "titulo": "Art. 103",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art103"
       }
     ]
@@ -431,11 +431,11 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 97º",
+        "titulo": "Art. 97",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art97"
       },
       {
-        "titulo": "Art. 102º",
+        "titulo": "Art. 102",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art102"
       }
     ]
@@ -468,7 +468,7 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 103º",
+        "titulo": "Art. 103",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art103"
       }
     ]
@@ -501,11 +501,11 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 97º",
+        "titulo": "Art. 97",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art97"
       },
       {
-        "titulo": "Art. 102º",
+        "titulo": "Art. 102",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art102"
       }
     ]
@@ -538,7 +538,7 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 102º",
+        "titulo": "Art. 102",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art102"
       }
     ]
@@ -789,7 +789,7 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 37º",
+        "titulo": "Art. 37",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art37"
       }
     ]
@@ -822,7 +822,7 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 37º",
+        "titulo": "Art. 37",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art37"
       }
     ]
@@ -855,15 +855,15 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 39º",
+        "titulo": "Art. 39",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art39"
       },
       {
-        "titulo": "Art. 40º",
+        "titulo": "Art. 40",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art40"
       },
       {
-        "titulo": "Art. 41º",
+        "titulo": "Art. 41",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art41"
       }
     ]
@@ -896,15 +896,15 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 163º",
+        "titulo": "Art. 163",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art163"
       },
       {
-        "titulo": "Art. 165º",
+        "titulo": "Art. 165",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art165"
       },
       {
-        "titulo": "Art. 170º",
+        "titulo": "Art. 170",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art170"
       }
     ]
@@ -937,11 +937,11 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 163º",
+        "titulo": "Art. 163",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art163"
       },
       {
-        "titulo": "Art. 165º",
+        "titulo": "Art. 165",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art165"
       }
     ]
@@ -974,11 +974,11 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 170º",
+        "titulo": "Art. 170",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art170"
       },
       {
-        "titulo": "Art. 173º",
+        "titulo": "Art. 173",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art173"
       }
     ]
@@ -989,8 +989,8 @@ const aulasCF = [
     "teoria": "A ordem econômica observa, entre outros, soberania nacional, propriedade privada, função social, livre concorrência e defesa do consumidor. Os incisos incluem também a defesa do meio ambiente, a redução das desigualdades regionais e sociais, a busca do pleno emprego e o tratamento favorecido às empresas de pequeno porte nas condições constitucionais.",
     "dica": "Confira o fundamento e os limites da regra antes de julgar o item.",
     "mapa": [
-      "Art. 170, IV",
-      "Aplicação · undefined",
+      "Art. 170",
+      "Aplicação · Uma política econômica deve observar a defesa do consumidor e a livre concorrência.",
       "Conferência · Confira o fundamento e os limites da regra antes de julgar o item."
     ],
     "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
@@ -1010,9 +1010,10 @@ const aulasCF = [
     ],
     "leituras": [
       {
-        "titulo": "Art. 170º",
+        "titulo": "Art. 170",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art170"
       }
-    ]
+    ],
+    "exemplo": "Uma política econômica deve observar a defesa do consumidor e a livre concorrência."
   }
 ];
