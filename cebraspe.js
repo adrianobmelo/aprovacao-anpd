@@ -57,7 +57,8 @@ const especialistaCE=(()=>{
   bank.forEach(([k,q],id)=>{if(valid(id))counts[classify(q)]++})
   const stats=analistaANPD.analyze(d)
   const intro=focus<0?'Comece com um bloco misto.':('Prioridade sugerida · '+patterns[focus][0]+' ('+groups[focus].length+' pendentes).')
-  return '<section class="cePanel" aria-label="Especialista Cebraspe"><h2>Especialista Cebraspe</h2><p>'+intro+' '+stats.advice+'</p><p><small>Treino autoral de certo ou errado. A classificação usa palavras do enunciado e pode ser imprecisa. Pendências incluem erros e itens em branco.</small></p>'+
+  const oficial=typeof oficiais106!=='undefined'?oficiais106.entry(key==='anpd-digital-1'?'Direito Digital':key==='anpd-1'?'LGPD':undefined):''
+  return '<section class="cePanel" aria-label="Especialista Cebraspe"><h2>Especialista Cebraspe</h2><p>'+intro+' '+stats.advice+'</p>'+oficial+'<p><small>Treino autoral de certo ou errado. A classificação usa palavras do enunciado e pode ser imprecisa. Pendências incluem erros e itens em branco.</small></p>'+
    '<div class="actions">'+btn('Treino recomendado','especialistaCE.recommend()','primary')+btn('Treino misto · 10 itens','especialistaCE.training(-1,10)')+'</div>'+
    '<details><summary>Treinar por tipo de enunciado</summary><p>Até cinco itens por bloco. Justifique sua marcação antes de conferir a resposta.</p>'+patterns.map(([title],i)=>counts[i]?'<button class="ceArticle" onclick="especialistaCE.training('+i+')">'+title+' · '+counts[i]+' no banco · '+groups[i].length+' pendentes</button>':'').join('')+'</details>'+frequency()+'</section>'
  }
