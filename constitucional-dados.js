@@ -1,3 +1,4 @@
+// 10.3: dois itens novos ao final de cada aula (28 aulas, 60 para 116 itens), gabaritos variados CC/CE/EC/EE; itens existentes intactos.
 // Conteúdo autoral · edital ANPD 2026, 17.2.3, Cargo 2. Consulta à CF em 27/12/2026.
 const aulasCF = [
   {
@@ -24,6 +25,16 @@ const aulasCF = [
         "A Carta de 1937 foi promulgada por assembleia constituinte.",
         "E",
         "A Constituição organiza o Estado e limita o poder. A história constitucional brasileira inclui as Cartas de 1824 e 1937 e as Constituições de 1891, 1934, 1946, 1967 e 1988. A classificação de períodos envolve contexto político."
+      ],
+      [
+        "O preâmbulo da Constituição de 1988 enuncia valores como liberdade, segurança e justiça.",
+        "C",
+        "Preâmbulo da CF/1988. Segundo o STF, o preâmbulo não tem força normativa, mas orienta a interpretação."
+      ],
+      [
+        "A Carta de 1824 foi promulgada por assembleia constituinte sem intervenção do imperador.",
+        "E",
+        "A Carta de 1824 foi outorgada por D. Pedro I após a dissolução da Assembleia Constituinte."
       ]
     ],
     "leituras": [
@@ -73,6 +84,16 @@ const aulasCF = [
         "A Carta de 1937 foi promulgada por assembleia constituinte.",
         "E",
         "A Carta de 1937 foi outorgada."
+      ],
+      [
+        "A Constituição de 1934 foi promulgada e incorporou direitos sociais à ordem constitucional brasileira.",
+        "C",
+        "Promulgada em 1934, previu direitos sociais e a Justiça do Trabalho."
+      ],
+      [
+        "A Constituição de 1891 manteve a monarquia e o Poder Moderador.",
+        "E",
+        "A Constituição de 1891 instituiu a República federativa e extinguiu o Poder Moderador."
       ]
     ],
     "leituras": [
@@ -118,6 +139,16 @@ const aulasCF = [
         "Uma Constituição escrita é necessariamente outorgada.",
         "E",
         "As classificações usam critérios distintos. A Constituição de 1988 é escrita, promulgada, rígida e analítica. A rigidez decorre do procedimento especial de emenda."
+      ],
+      [
+        "A Constituição de 1988 é analítica por disciplinar matérias além da organização do Estado e dos direitos fundamentais.",
+        "C",
+        "A extensão e o detalhamento de temas caracterizam a classificação analítica."
+      ],
+      [
+        "Quanto à origem, a Constituição de 1988 é promulgada; quanto à alterabilidade, é rígida.",
+        "C",
+        "Promulgação democrática e procedimento especial de emenda do art. 60."
       ]
     ],
     "leituras": [
@@ -151,6 +182,16 @@ const aulasCF = [
         "O poder reformador pode abolir a separação dos Poderes.",
         "E",
         "O poder originário instaura uma ordem constitucional. O derivado atua nos limites da Constituição vigente. O reformador altera o texto federal pelo procedimento do art. 60."
+      ],
+      [
+        "O poder constituinte derivado decorrente permite aos estados abolir a forma federativa em suas constituições.",
+        "E",
+        "O poder decorrente observa os princípios da Constituição Federal, art. 25."
+      ],
+      [
+        "Proposta de emenda tendente a abolir o voto secreto pode ser deliberada se aprovada por três quintos de cada Casa.",
+        "E",
+        "O art. 60, § 4º, veda sequer a deliberação de proposta tendente a abolir cláusulas pétreas."
       ]
     ],
     "leituras": [
@@ -184,6 +225,16 @@ const aulasCF = [
         "O titular do poder constituinte democrático é necessariamente o chefe do Executivo.",
         "E",
         "A legitimidade democrática vincula o poder constituinte à soberania popular. A titularidade e o exercício são conceitos distintos."
+      ],
+      [
+        "A titularidade popular do poder constituinte confunde-se com seu exercício cotidiano pelo chefe do Executivo.",
+        "E",
+        "Titularidade e exercício são distintos; o chefe do Executivo exerce poder constituído."
+      ],
+      [
+        "Todo o poder emana do povo, que o exerce por meio de representantes eleitos ou diretamente, nos termos da Constituição.",
+        "C",
+        "Art. 1º, parágrafo único, da CF."
       ]
     ],
     "leituras": [
@@ -217,6 +268,16 @@ const aulasCF = [
         "O poder derivado é juridicamente ilimitado.",
         "E",
         "O originário inaugura a ordem jurídica. O derivado recebe competência da Constituição e respeita os limites estabelecidos."
+      ],
+      [
+        "O poder derivado decorrente é exercido pelos estados na elaboração de suas constituições, observados os princípios da Constituição Federal.",
+        "C",
+        "Art. 25 da CF."
+      ],
+      [
+        "O poder constituinte originário submete-se aos limites materiais da Constituição anterior que ele substitui.",
+        "E",
+        "Na doutrina clássica, o originário inaugura nova ordem, sem limites jurídicos da ordem anterior."
       ]
     ],
     "leituras": [
@@ -250,6 +311,16 @@ const aulasCF = [
         "A revisão do ADCT pode ser convocada livremente a cada cinco anos.",
         "E",
         "A reforma ordinária ocorre por emenda. A revisão prevista no ADCT teve procedimento próprio e caráter excepcional."
+      ],
+      [
+        "A revisão prevista no ADCT ocorreu após cinco anos da promulgação, pelo voto da maioria absoluta dos membros do Congresso Nacional em sessão unicameral.",
+        "C",
+        "Art. 3º do ADCT."
+      ],
+      [
+        "Emenda constitucional e revisão do ADCT têm procedimentos distintos de aprovação.",
+        "C",
+        "Emenda: dois turnos e três quintos em cada Casa, art. 60, § 2º. Revisão: maioria absoluta em sessão unicameral."
       ]
     ],
     "leituras": [
@@ -287,6 +358,16 @@ const aulasCF = [
         "A revisão elimina os limites materiais do poder reformador.",
         "E",
         "Os limites materiais protegem o núcleo das cláusulas pétreas. A revisão constitucional também se submete à proteção desses núcleos."
+      ],
+      [
+        "A revisão constitucional poderia suprimir a separação dos Poderes por maioria absoluta.",
+        "E",
+        "A revisão também respeita o núcleo das cláusulas pétreas do art. 60, § 4º."
+      ],
+      [
+        "Cláusulas pétreas podem ser abolidas por emenda aprovada em dois turnos por três quintos de cada Casa.",
+        "E",
+        "O art. 60, § 4º, veda a deliberação de proposta tendente a aboli-las."
       ]
     ],
     "leituras": [
@@ -320,6 +401,16 @@ const aulasCF = [
         "A emenda depende de sanção presidencial.",
         "E",
         "A proposta precisa de aprovação em dois turnos em cada Casa, por três quintos dos membros. A promulgação cabe às Mesas da Câmara e do Senado."
+      ],
+      [
+        "A proposta de emenda pode ser apresentada por um terço dos membros da Câmara ou do Senado, pelo Presidente da República ou por mais da metade das assembleias legislativas, nas condições do art. 60.",
+        "C",
+        "Art. 60, I a III, da CF."
+      ],
+      [
+        "Emenda constitucional promulgada pode ser objeto de veto presidencial parcial.",
+        "E",
+        "Emenda não se submete a sanção ou veto; é promulgada pelas Mesas das Casas, art. 60, § 3º."
       ]
     ],
     "leituras": [
@@ -353,6 +444,16 @@ const aulasCF = [
         "Toda emenda representa exercício do poder originário.",
         "E",
         "Na doutrina, a ruptura revolucionária pode inaugurar nova ordem constitucional. A reforma atua dentro da ordem vigente."
+      ],
+      [
+        "Na doutrina, a revolução vitoriosa pode dar origem a novo poder constituinte originário.",
+        "C",
+        "A ruptura revolucionária pode inaugurar nova ordem constitucional."
+      ],
+      [
+        "A reforma constitucional ordinária rompe a ordem vigente e inaugura novo fundamento de validade.",
+        "E",
+        "A reforma atua dentro da ordem vigente, nos limites do art. 60."
       ]
     ],
     "leituras": [
@@ -386,6 +487,16 @@ const aulasCF = [
         "Todo controle brasileiro é exclusivamente concentrado.",
         "E",
         "O controle examina compatibilidade com a Constituição. Pode ocorrer de forma difusa ou concentrada, conforme competência e procedimento."
+      ],
+      [
+        "O controle preventivo de constitucionalidade pode ocorrer no processo legislativo, como no veto jurídico do Presidente da República.",
+        "C",
+        "Art. 66, § 1º: veto por inconstitucionalidade."
+      ],
+      [
+        "A declaração de inconstitucionalidade em ADI produz, em regra, efeitos erga omnes e vinculantes.",
+        "C",
+        "Art. 102, § 2º, da CF."
       ]
     ],
     "leituras": [
@@ -427,6 +538,16 @@ const aulasCF = [
         "Somente o STF pode exercer controle incidental.",
         "E",
         "No controle difuso, a questão surge em caso concreto. No concentrado, a fiscalização abstrata cabe aos órgãos constitucionalmente competentes."
+      ],
+      [
+        "No controle difuso, a decisão de inconstitucionalidade produz automaticamente efeitos erga omnes, sem atuação do Senado.",
+        "E",
+        "No difuso, os efeitos são em regra inter partes; o Senado pode suspender a execução da lei, art. 52, X."
+      ],
+      [
+        "O controle concentrado brasileiro é exercido exclusivamente pelo STF em qualquer âmbito federativo.",
+        "E",
+        "Tribunais de Justiça controlam leis estaduais e municipais em face da Constituição estadual, art. 125, § 2º."
       ]
     ],
     "leituras": [
@@ -464,6 +585,16 @@ const aulasCF = [
         "A falta de norma regulamentadora nunca admite controle.",
         "E",
         "A inconstitucionalidade por ação decorre de ato incompatível. A omissão resulta da falta de medida necessária à efetividade constitucional."
+      ],
+      [
+        "Mandado de injunção e ADO têm legitimados e efeitos idênticos.",
+        "E",
+        "São instrumentos distintos: o MI protege direito subjetivo; a ADO é controle abstrato da omissão."
+      ],
+      [
+        "Declarada a omissão de órgão administrativo em ADO, a providência deve ser adotada em trinta dias.",
+        "C",
+        "Art. 103, § 2º, da CF."
       ]
     ],
     "leituras": [
@@ -497,6 +628,16 @@ const aulasCF = [
         "Basta maioria simples para a declaração prevista no art. 97.",
         "E",
         "O Brasil combina controle difuso e concentrado. A reserva de plenário exige maioria absoluta do tribunal ou órgão especial para declaração de inconstitucionalidade."
+      ],
+      [
+        "Tribunal pode declarar inconstitucionalidade por maioria simples de órgão fracionário, sem reserva de plenário.",
+        "E",
+        "Art. 97: maioria absoluta do tribunal ou de seu órgão especial."
+      ],
+      [
+        "O STF pode modular os efeitos da declaração de inconstitucionalidade por maioria de dois terços, por segurança jurídica ou excepcional interesse social.",
+        "C",
+        "Art. 27 da Lei 9.868/1999."
       ]
     ],
     "leituras": [
@@ -534,6 +675,16 @@ const aulasCF = [
         "A ADPF prescinde de qualquer requisito de subsidiariedade.",
         "E",
         "A ADPF protege preceitos fundamentais e observa a subsidiariedade legal. Seu cabimento deve ser examinado à luz da Lei 9.882/1999."
+      ],
+      [
+        "A ADPF pode ser proposta pelos mesmos legitimados da ADI.",
+        "C",
+        "Art. 2º da Lei 9.882/1999, que remete ao art. 103 da CF."
+      ],
+      [
+        "Cabe ADPF contra ato do poder público que viole preceito fundamental, quando não houver outro meio eficaz de sanar a lesividade.",
+        "C",
+        "Art. 102, § 1º, da CF e subsidiariedade da Lei 9.882/1999."
       ]
     ],
     "leituras": [
@@ -567,6 +718,16 @@ const aulasCF = [
         "Toda norma da Constituição anterior é automaticamente recebida como lei ordinária.",
         "E",
         "A recepção de normas infraconstitucionais compatíveis é distinta da desconstitucionalização de normas constitucionais anteriores. A doutrina exige atenção à previsão expressa."
+      ],
+      [
+        "A recepção de lei anterior compatível exige nova promulgação formal pelo Congresso Nacional.",
+        "E",
+        "A recepção opera pela compatibilidade material com a nova Constituição, sem nova promulgação."
+      ],
+      [
+        "Norma da Constituição anterior incompatível com a nova ordem é desconstitucionalizada automaticamente como lei ordinária.",
+        "E",
+        "Sem previsão expressa, norma constitucional anterior incompatível não é recebida."
       ]
     ],
     "leituras": [
@@ -600,6 +761,16 @@ const aulasCF = [
         "A interpretação constitucional ignora as relações entre normas.",
         "E",
         "A interpretação considera unidade, eficácia e concordância prática. A leitura deve preservar a coerência da Constituição e justificar a solução do caso."
+      ],
+      [
+        "A concordância prática busca harmonizar bens constitucionais em conflito sem sacrificar integralmente um deles.",
+        "C",
+        "Princípio da interpretação constitucional: máxima preservação dos bens em tensão."
+      ],
+      [
+        "A interpretação conforme a Constituição impõe declarar a inconstitucionalidade sempre que exista uma leitura incompatível, ainda que haja leitura compatível plausível.",
+        "E",
+        "Havendo interpretação compatível plausível, ela deve ser preferida à declaração de inconstitucionalidade."
       ]
     ],
     "leituras": [
@@ -633,6 +804,16 @@ const aulasCF = [
         "A aplicação imediata depende sempre de lei complementar.",
         "E",
         "Os direitos fundamentais vinculam os poderes públicos e podem incidir nas relações privadas. Sua aplicação exige atenção ao contexto e às garantias constitucionais."
+      ],
+      [
+        "Direitos fundamentais vinculam apenas o Estado, sem qualquer eficácia nas relações privadas.",
+        "E",
+        "O STF reconhece eficácia horizontal dos direitos fundamentais nas relações privadas."
+      ],
+      [
+        "Restrições a direitos fundamentais devem preservar seu núcleo essencial.",
+        "C",
+        "Limite dos limites: a restrição não pode esvaziar o direito."
       ]
     ],
     "leituras": [
@@ -666,6 +847,16 @@ const aulasCF = [
         "O habeas corpus é o remédio geral para acesso a dados pessoais.",
         "E",
         "O art. 5º reúne garantias como igualdade, liberdade, intimidade e acesso à Justiça. Os remédios constitucionais protegem situações específicas."
+      ],
+      [
+        "A ação popular pode ser proposta por qualquer cidadão para anular ato lesivo ao patrimônio público, nas hipóteses constitucionais.",
+        "C",
+        "Art. 5º, LXXIII, da CF."
+      ],
+      [
+        "O habeas corpus protege a liberdade de locomoção contra ilegalidade ou abuso de poder.",
+        "C",
+        "Art. 5º, LXVIII, da CF."
       ]
     ],
     "leituras": [
@@ -719,6 +910,16 @@ const aulasCF = [
         "O direito à vida está ausente do art. 5º.",
         "E",
         "O caput protege a vida."
+      ],
+      [
+        "A liberdade de manifestação do pensamento admite o anonimato como regra constitucional.",
+        "E",
+        "Art. 5º, IV: é livre a manifestação do pensamento, sendo vedado o anonimato."
+      ],
+      [
+        "A casa pode ser penetrada durante a noite, sem consentimento do morador, para cumprimento de ordem judicial comum.",
+        "E",
+        "Art. 5º, XI: ordem judicial só autoriza ingresso durante o dia."
       ]
     ],
     "leituras": [
@@ -752,6 +953,16 @@ const aulasCF = [
         "A ponderação permite afastar direitos sem fundamentação.",
         "E",
         "A ponderação exige justificar a solução diante de direitos em tensão. A proporcionalidade considera adequação, necessidade e proporcionalidade em sentido estrito."
+      ],
+      [
+        "A adequação, na proporcionalidade, exige que o meio escolhido seja apto a promover o fim perseguido.",
+        "C",
+        "Primeiro subcritério da proporcionalidade."
+      ],
+      [
+        "A proporcionalidade em sentido estrito dispensa comparar os custos da restrição com os benefícios da medida.",
+        "E",
+        "É justamente o sopesamento entre restrição e benefício."
       ]
     ],
     "leituras": [
@@ -785,6 +996,16 @@ const aulasCF = [
         "A publicidade é princípio aplicável apenas ao Executivo federal.",
         "E",
         "O art. 37 estabelece princípios para a administração direta e indireta de todos os Poderes e entes federativos."
+      ],
+      [
+        "A publicidade dos atos administrativos admite exceções legais de sigilo imprescindível à segurança da sociedade e do Estado.",
+        "C",
+        "Art. 5º, XXXIII, e art. 37, caput, da CF."
+      ],
+      [
+        "Os princípios do art. 37 aplicam-se somente à administração direta federal.",
+        "E",
+        "Alcançam administração direta e indireta de todos os Poderes e entes federativos."
       ]
     ],
     "leituras": [
@@ -818,6 +1039,16 @@ const aulasCF = [
         "Cargos efetivos dispensam concurso como regra.",
         "E",
         "A investidura em cargo ou emprego público depende de concurso, ressalvadas as nomeações para cargos em comissão nas condições legais."
+      ],
+      [
+        "O prazo de validade do concurso público é de até dois anos, prorrogável uma vez por igual período.",
+        "C",
+        "Art. 37, III, da CF."
+      ],
+      [
+        "Durante o prazo improrrogável do edital, o aprovado em concurso público tem prioridade sobre novos concursados para assumir cargo ou emprego.",
+        "C",
+        "Art. 37, IV, da CF."
       ]
     ],
     "leituras": [
@@ -851,6 +1082,16 @@ const aulasCF = [
         "A estabilidade é adquirida na posse.",
         "E",
         "O regime constitucional distingue cargos efetivos, estabilidade e regimes previdenciários. A estabilidade exige três anos de efetivo exercício e avaliação especial."
+      ],
+      [
+        "Servidor estável pode perder o cargo por decisão administrativa discricionária, sem processo.",
+        "E",
+        "Art. 41, § 1º: hipóteses taxativas, com ampla defesa quando exigida."
+      ],
+      [
+        "A avaliação periódica de desempenho dispensa lei complementar para fundamentar a perda de cargo do servidor estável.",
+        "E",
+        "Art. 41, § 1º, III: mediante procedimento previsto em lei complementar."
       ]
     ],
     "leituras": [
@@ -892,6 +1133,16 @@ const aulasCF = [
         "A ordem econômica exclui a valorização do trabalho humano.",
         "E",
         "A Constituição disciplina orçamento, finanças públicas e princípios da ordem econômica. A livre iniciativa convive com a valorização do trabalho humano."
+      ],
+      [
+        "A lei orçamentária anual pode conter matéria estranha à previsão de receita e à fixação de despesa, sem exceções constitucionais.",
+        "E",
+        "Art. 165, § 8º: vedação com exceções expressas, como créditos suplementares."
+      ],
+      [
+        "Cabe à lei complementar dispor sobre finanças públicas e dívida pública, nos termos do art. 163.",
+        "C",
+        "Art. 163, I e II, da CF."
       ]
     ],
     "leituras": [
@@ -933,6 +1184,16 @@ const aulasCF = [
         "A LDO substitui o plano plurianual.",
         "E",
         "A lei complementar dispõe sobre matérias de finanças públicas previstas no art. 163. PPA, LDO e LOA estruturam o planejamento e o orçamento."
+      ],
+      [
+        "A LDO é aprovada para vigorar por quatro anos, como o PPA.",
+        "E",
+        "A LDO é anual; o PPA vigora por quatro anos."
+      ],
+      [
+        "A LOA compreende o orçamento fiscal, o de investimento das estatais e o da seguridade social.",
+        "C",
+        "Art. 165, § 5º, da CF."
       ]
     ],
     "leituras": [
@@ -970,6 +1231,16 @@ const aulasCF = [
         "A Constituição autoriza exploração estatal direta sem condições.",
         "E",
         "A ordem econômica busca assegurar existência digna conforme a justiça social. A exploração direta de atividade econômica pelo Estado observa o art. 173."
+      ],
+      [
+        "A exploração direta de atividade econômica pelo Estado é permitida por imperativos de segurança nacional ou relevante interesse coletivo, definidos em lei.",
+        "C",
+        "Art. 173, caput, da CF."
+      ],
+      [
+        "Empresa pública e sociedade de economia mista exploradoras de atividade econômica sujeitam-se ao regime jurídico próprio das empresas privadas, inclusive quanto a direitos e obrigações civis e trabalhistas.",
+        "C",
+        "Art. 173, § 1º, II, da CF."
       ]
     ],
     "leituras": [
@@ -1006,6 +1277,16 @@ const aulasCF = [
         "A defesa do consumidor está ausente do art. 170.",
         "E",
         "A ordem econômica observa, entre outros, soberania nacional, propriedade privada, função social, livre concorrência e defesa do consumidor."
+      ],
+      [
+        "O tratamento favorecido a empresas de pequeno porte é vedado pela ordem econômica constitucional.",
+        "E",
+        "Art. 170, IX: tratamento favorecido é princípio da ordem econômica."
+      ],
+      [
+        "A defesa do meio ambiente não integra os princípios do art. 170, sendo apenas dever previsto no art. 225.",
+        "E",
+        "Art. 170, VI, inclui a defesa do meio ambiente entre os princípios."
       ]
     ],
     "leituras": [

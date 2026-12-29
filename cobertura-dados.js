@@ -96,7 +96,7 @@ const coberturaDados = [
     ],
     "evidence": "etica-dados.js",
     "observed": "Curso de Ética ampliado localizado",
-    "gap": "Conferir fontes, acórdãos e ampliar questões oficiais"
+    "gap": "Auditoria 10.3: 7 aulas e 50 itens; conferir fontes, acórdãos e ampliar questões oficiais"
   },
   {
     "name": "Regulação",
@@ -185,7 +185,7 @@ const coberturaDados = [
     ],
     "evidence": "regulacao-dados.js",
     "observed": "Curso de Regulação localizado",
-    "gap": "Conferir subitens e ampliar questões oficiais"
+    "gap": "Auditoria 10.3: 14 aulas e 84 itens, todos os tópicos com aula; ampliar questões oficiais"
   },
   {
     "name": "Administrativo básico",
@@ -281,7 +281,7 @@ const coberturaDados = [
     ],
     "evidence": "administrativo95.js",
     "observed": "Curso de Administrativo localizado",
-    "gap": "Conferir legislação e jurisprudência por subitem"
+    "gap": "Auditoria 10.3: 23 aulas e 23 itens (1 por aula, todos os tópicos com aula); ampliar itens por aula em entrega própria"
   },
   {
     "name": "Proteção de dados básica",
@@ -427,7 +427,7 @@ const coberturaDados = [
     ],
     "evidence": "aulas93.js",
     "observed": "Referências constitucionais dispersas",
-    "gap": "Auditoria 10.2: 28 aulas e 60 itens (2 por aula, salvo cf6); ampliar itens por aula em entrega própria"
+    "gap": "10.3: 28 aulas e 116 itens (4 por aula, cf6.2 com 8); conferir precedentes e ampliar questões oficiais"
   },
   {
     "name": "Administrativo específico",
@@ -521,7 +521,7 @@ const coberturaDados = [
     ],
     "evidence": "administrativo95.js",
     "observed": "Curso de Administrativo localizado",
-    "gap": "Conferir fiscalização e dosimetria da ANPD"
+    "gap": "Auditoria 10.3: 41 aulas e 41 itens (1 por aula, todos os tópicos com aula); ampliar itens por aula, sobretudo fiscalização e dosimetria da ANPD, em entrega própria"
   },
   {
     "name": "LGPD",
@@ -639,7 +639,7 @@ const coberturaDados = [
     ],
     "evidence": "index.html / auditor-juridico.js",
     "observed": "Biblioteca LGPD e auditor localizados",
-    "gap": "Auditoria 10.2: 45 subitens específicos para 13 aulas do curso LGPD, reforçado indiretamente pela Proteção básica completa (32 aulas); ampliar itens por subitem em entrega própria"
+    "gap": "10.3: 13 aulas e 73 artigos, com reforço de 47 itens comentados (45 subitens, dados de menores e Enunciado 1/2023); conferir resoluções e ampliar questões oficiais"
   },
   {
     "name": "ECA Digital",
@@ -737,7 +737,7 @@ const coberturaDados = [
     ],
     "evidence": "eca.html",
     "observed": "Curso de ECA Digital localizado",
-    "gap": "Conferir decreto, idade e deveres de plataformas"
+    "gap": "Auditoria 10.3: 19 aulas e 95 itens (1 por artigo; supervisão parental e IA e menores com aulas próprias); conferir decreto e ampliar itens por tópico"
   },
   {
     "name": "Direito Digital",
@@ -798,7 +798,7 @@ const coberturaDados = [
     ],
     "evidence": "digital.html",
     "observed": "Curso de Direito Digital localizado",
-    "gap": "Conferir decretos, precedentes e IA"
+    "gap": "Auditoria 10.3: 24 aulas, 93 itens e 35 oficiais (Decretos 12.975 e 12.976 com aulas próprias); conferir precedentes e ampliar itens de IA"
   }
 ];
 if(typeof module!=='undefined'&&module.exports) module.exports=coberturaDados;
