@@ -352,7 +352,7 @@ const coberturaDados = [
     ],
     "evidence": "protecao-dados.js",
     "observed": "Curso de Proteção de dados básica localizado",
-    "gap": "Conferir subitens restantes e ampliar questões oficiais"
+    "gap": "32 subitens com aula na 10.2; conferir vigência dos decretos de 2026 e ampliar questões oficiais"
   },
   {
     "name": "Constitucional",
@@ -427,7 +427,7 @@ const coberturaDados = [
     ],
     "evidence": "aulas93.js",
     "observed": "Referências constitucionais dispersas",
-    "gap": "Consolidar curso específico e precedentes"
+    "gap": "Auditoria 10.2: 28 aulas e 60 itens (2 por aula, salvo cf6); ampliar itens por aula em entrega própria"
   },
   {
     "name": "Administrativo específico",
@@ -639,7 +639,7 @@ const coberturaDados = [
     ],
     "evidence": "index.html / auditor-juridico.js",
     "observed": "Biblioteca LGPD e auditor localizados",
-    "gap": "Conferir vigência e dispositivos das resoluções"
+    "gap": "Auditoria 10.2: 45 subitens específicos para 13 aulas do curso LGPD, reforçado indiretamente pela Proteção básica completa (32 aulas); ampliar itens por subitem em entrega própria"
   },
   {
     "name": "ECA Digital",

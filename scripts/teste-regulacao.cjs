@@ -11,4 +11,11 @@ for(const r of rows){
  assert.ok(r.questoes.length>=4)
  for(const [q,a,why] of r.questoes)assert.ok(q&&['C','E'].includes(a)&&why)
 }
-console.log('Regulação validada · '+rows.length+' aulas e '+rows.reduce((n,r)=>n+r.questoes.length,0)+' itens autorais.')
+assert.equal(rows.reduce((n,r)=>n+r.questoes.length,0),84)
+assert.ok(rows.every(r=>r.questoes.length===6))
+// Itens novos (índices 4 e 5) quebram o padrão alternado previsível dos quatro primeiros.
+const novos=rows.map(r=>r.questoes.slice(4).map(q=>q[1]).join(''))
+assert.ok(novos.some(p=>p==='EE')&&novos.some(p=>p==='CC'),'gabaritos novos variados')
+const todos=rows.flatMap(r=>r.questoes.map(q=>q[1]))
+assert.ok(Math.abs(todos.filter(a=>a==='C').length-todos.filter(a=>a==='E').length)<=4,'gabarito balanceado')
+console.log('Regulação validada · '+rows.length+' aulas e '+rows.reduce((n,r)=>n+r.questoes.length,0)+' itens autorais, gabaritos novos variados.')
