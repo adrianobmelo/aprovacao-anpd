@@ -174,7 +174,7 @@ const assert=require('node:assert/strict')
    await tab.check('#sync90 input[type=checkbox]')
    tab.once('dialog',x=>x.accept())
    await tab.click('#sync90 div button')
-   await tab.waitForFunction(()=>d.history.length===5,null,{timeout:6000})
+   await tab.waitForFunction(()=>typeof d!=='undefined'&&d.history.length===5,null,{timeout:6000})
    assert.equal(await tab.evaluate(()=>JSON.parse(localStorage.getItem(copia810.undo)).data[key].history.length),4)
    async function auditUX(){
     await tab.emulateMedia({reducedMotion:'reduce'})
