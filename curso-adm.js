@@ -200,6 +200,7 @@ const cursoAdm=(()=>{
    })
    button(a,'Revisão',()=>open(5))
    button(a,'Biblioteca',()=>open(6))
+   if(typeof oficiais106!=='undefined')button(a,'Itens oficiais Cebraspe comentados',()=>oficiais106.open('Direito Administrativo',()=>open(0)))
    button(a,'Edital detalhado',()=>exit(true))
   }
   if(p===1||p===3){

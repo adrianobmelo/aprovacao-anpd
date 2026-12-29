@@ -277,3 +277,18 @@ body:has(#sobreApp[open]){overflow:hidden}
 
 /* Títulos: altura de linha que comporta a caixa da fonte sem corte. */
 h1,h2,h3{line-height:1.3}
+
+/* 10.6 · Itens oficiais Cebraspe comentados */
+.of106Controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.of106Controls label{display:grid;gap:6px}
+.of106Controls select,.of106Controls input{min-height:44px;width:100%;box-sizing:border-box;padding:9px 11px;font-size:16px}
+.of106Card{border:1px solid var(--edge);background:var(--surface);padding:clamp(14px,3vw,24px);border-radius:16px;margin:12px 0}
+.of106Card h2{overflow-wrap:anywhere}
+.of106Meta{color:var(--ink);opacity:.85}
+.of106Links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.of106Links a{display:inline-flex;align-items:center;min-height:44px}
+.of106Actions{display:flex;flex-wrap:wrap;gap:8px}
+.of106Actions button{min-height:44px;padding:9px 16px}
+.of106Feedback{margin-top:14px;padding:14px 16px;border-left:4px solid var(--link);background:var(--soft);border-radius:10px}
+.of106Feedback p{margin:6px 0}
+@media(max-width:640px){.of106Controls{grid-template-columns:1fr}}
