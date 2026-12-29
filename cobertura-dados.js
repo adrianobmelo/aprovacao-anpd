@@ -183,9 +183,9 @@ const coberturaDados = [
         "subs": []
       }
     ],
-    "evidence": "aulas93.js",
-    "observed": "Referências didáticas dispersas",
-    "gap": "Consolidar curso próprio e verificar os subitens"
+    "evidence": "regulacao-dados.js",
+    "observed": "Curso de Regulação localizado",
+    "gap": "Conferir subitens e ampliar questões oficiais"
   },
   {
     "name": "Administrativo básico",

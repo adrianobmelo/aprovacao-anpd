@@ -40,6 +40,24 @@ const assert=require('node:assert/strict')
   await c.close()
  }
 
+ // Regulação: curso, questões e cópia.
+ {
+  const c=await browser.newContext({viewport:{width:820,height:1180}})
+  const rg=await c.newPage(),errs=[]
+  rg.on('pageerror',e=>errs.push(e.message))
+  await rg.goto('http://127.0.0.1:8765/')
+  await rg.locator('.subjects button').filter({hasText:'Regulação'}).click()
+  await rg.getByRole('heading',{name:'Estado, mercado e falhas de mercado'}).waitFor()
+  await rg.getByRole('button',{name:'Continuar aula'}).click()
+  await rg.getByRole('button',{name:'Concluir aula'}).click()
+  await rg.getByRole('button',{name:'Resolver questões'}).click()
+  await rg.getByRole('button',{name:'Certo',exact:true}).click()
+  assert.match(await rg.locator('[role=status]').last().innerText(),/Acerto/)
+  assert.ok(await rg.evaluate(()=>cursoRG.valid(d.rg100)&&d.coverage83.rg1===true))
+  assert.deepEqual(errs,[])
+  await c.close()
+ }
+
  // Teclado, ampliação e retorno de foco na matriz.
  {
   await p.setViewportSize({width:320,height:900})
@@ -156,12 +174,12 @@ const assert=require('node:assert/strict')
    await tab.check('#sync90 input[type=checkbox]')
    tab.once('dialog',x=>x.accept())
    await tab.click('#sync90 div button')
-   await tab.waitForFunction(()=>d.history.length===5,null,{timeout:6000})
+   await tab.waitForFunction(()=>typeof d!=='undefined'&&d.history.length===5,null,{timeout:6000})
    assert.equal(await tab.evaluate(()=>JSON.parse(localStorage.getItem(copia810.undo)).data[key].history.length),4)
    async function auditUX(){
     await tab.emulateMedia({reducedMotion:'reduce'})
     const labels=['LGPD','ECA Digital','Direito Digital','Direito Administrativo','Português','Ética Pública']
-    assert.deepEqual(await tab.locator('.subjects button').allTextContents(),tab.url().includes('eca.html')||tab.url().includes('digital.html')?labels:labels.concat('Direito Constitucional'))
+    assert.deepEqual(await tab.locator('.subjects button').allTextContents(),tab.url().includes('eca.html')||tab.url().includes('digital.html')?labels:labels.concat('Direito Constitucional','Regulação'))
     assert.equal(await tab.locator('.subjects [aria-current]').count(),1)
     for(const night of [false,true]){
      await tab.evaluate(n=>{document.documentElement.classList.toggle('night',n);document.documentElement.classList.toggle('largeText',n)},night)
@@ -633,7 +651,7 @@ const assert=require('node:assert/strict')
   await tab.click('.mentorReturn button:first-of-type')
   await tab.waitForSelector('.nextMentor')
   assert.match(await tab.locator('.nextMentor').innerText(),/Retomar treino aberto/)
-  assert.equal(await tab.locator('#retencao955 b').count(),7)
+  assert.equal(await tab.locator('#retencao955 b').count(),8)
   await tab.close()
  }
  // Mentor em contexto isolado. Usa apenas histórico sintético.
