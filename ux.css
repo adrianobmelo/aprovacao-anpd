@@ -274,3 +274,6 @@ body:has(#sobreApp[open]){overflow:hidden}
 
 /* O nome da disciplina precisa permanecer legível na grade. */
 @media(min-width:701px){.subjects button[onclick="abrirCF()"]{grid-column:span 2;overflow-wrap:normal}}
+
+/* Títulos: altura de linha que comporta a caixa da fonte sem corte. */
+h1,h2,h3{line-height:1.3}
