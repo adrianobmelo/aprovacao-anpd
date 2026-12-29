@@ -1,11 +1,11 @@
 {
   "perfil": "ux-anpd",
-  "revisao": "1e2e9526cef2676a70acb93e6e5e516212a4c210dee7bba35d2f1be42179daa0",
-  "obstaculo": "Regulação, disciplina básica do edital com 14 tópicos, não tinha curso dedicado: só aulas breves dispersas, sem questões em série, simulado, revisão ou bloco no Mentor.",
-  "proposta": "Reutilizar o curso compartilhado de Constitucional/Ética/Português com lei seca, mapa, questões certo/errado, caderno de erros, simulado, discursiva e revisão de memória, sem novo padrão visual.",
-  "jornada": "Selecionar Regulação no seletor de disciplinas, continuar aula, consultar lei seca, concluir, resolver questões, revisar e voltar ao Mentor, que passa a planejar blocos da disciplina.",
-  "evidencias": "Revisão feita pelo agente principal seguindo o perfil ux-anpd, sem agente independente. Testes locais: teste-regulacao (14 aulas, 56 itens), teste-constitucional, teste-cobertura, sintaxe de todos os arquivos alterados e smoke de cursoRG valid/agenda. Teste de navegador não executado localmente por ausência de Chrome utilizável; bloco equivalente ao de Constitucional foi adicionado a scripts/teste-app.cjs para o CI.",
-  "limitacoes": "Chrome e iPad físico não testados nesta sessão; CI navegador e integridade precisam passar no mesmo commit antes de integrar. Seletor passa a oito disciplinas e pode quebrar linha em telas estreitas, como já ocorre com sete.",
+  "revisao": "ef1b383bd68a518132746bf093fe0299e8e0a6d700f2c6d55d57f85e4e8e5442",
+  "obstaculo": "Proteção de dados básica, disciplina básica do edital Direito, estava dispersa entre LGPD, ECA Digital e Direito Digital, sem curso, questões em série ou bloco no Mentor; Ética Pública tinha só 4 aulas e 24 itens, sem aulas de tópico para Decreto 1.171, Lei 8.112 e conflito de interesses.",
+  "proposta": "Reutilizar o curso compartilhado de Constitucional, Regulação, Ética e Português: Proteção de Dados como nona disciplina no seletor da página principal, com 16 aulas por subitem do edital e 64 itens; Ética ampliada para 7 aulas e 50 itens, preservando identificadores e itens existentes e aceitando simulado salvo com as quatro aulas antigas. Sem novo padrão visual.",
+  "jornada": "Selecionar Proteção de Dados no seletor, continuar aula, consultar lei seca, concluir marcando o subitem na matriz detalhada, resolver questões, revisar, treinar discursiva e voltar ao Mentor, que planeja blocos, revisões e retenção da disciplina; em Ética, retomar progresso e simulado anteriores e estudar as novas aulas de tópico.",
+  "evidencias": "Revisão feita pelo agente implementador seguindo o perfil ux-anpd, sem agente independente. Testes locais: teste-protecao-etica (16 aulas/64 itens, 7 aulas/50 itens e simulado legado de Ética), teste-regulacao, teste-constitucional, teste-cobertura, teste-backup e sintaxe dos arquivos alterados. Bloco de Proteção de Dados e nova disciplina no auditUX adicionados a scripts/teste-app.cjs para o CI; teste de navegador não executado localmente nesta sessão.",
+  "limitacoes": "Revisão independente pendente: nenhum agente separado revisou a diferença, portanto a integração fica pendente até essa revisão. iPad físico pendente e Chrome local não testado; CI navegador e integridade precisam passar no mesmo commit antes de integrar. Seletor passa a nove disciplinas na página principal e pode quebrar linha em telas estreitas, como já ocorre com oito.",
   "bloqueios": [],
   "parecer": "aprovado"
 }
