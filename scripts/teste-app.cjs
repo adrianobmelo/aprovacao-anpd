@@ -669,7 +669,7 @@ const assert=require('node:assert/strict')
   await tab.click('.mentorReturn button:first-of-type')
   await tab.waitForSelector('.nextMentor')
   assert.match(await tab.locator('.nextMentor').innerText(),/Retomar treino aberto/)
-  assert.equal(await tab.locator('#retencao955 b').count(),8)
+  assert.equal(await tab.locator('#retencao955 b').count(),9)
   await tab.close()
  }
  // Mentor em contexto isolado. Usa apenas histórico sintético.
