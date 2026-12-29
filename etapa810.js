@@ -73,6 +73,7 @@ const copia810=(()=>{
    throw Error('Relatórios incompatíveis')
   if(v.cf99!==undefined&&(i!==0||!cursoCF.valid(v.cf99)))throw Error('Progresso de Constitucional inválido')
   if(v.rg100!==undefined&&(i!==0||!cursoRG.valid(v.rg100)))throw Error('Progresso de Regulação inválido')
+  if(v.pb101!==undefined&&(i!==0||!cursoPB.valid(v.pb101)))throw Error('Progresso de Proteção de Dados inválido')
   if(v.et97!==undefined&&(i!==0||!cursoET.valid(v.et97)))throw Error('Progresso de Ética inválido')
   if(v.pt96!==undefined&&(i!==0||!cursoPT.valid(v.pt96)))throw Error('Progresso de Português inválido')
   admin(v)

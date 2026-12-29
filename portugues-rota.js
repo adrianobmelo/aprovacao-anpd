@@ -22,6 +22,7 @@
  window.abrirCF=(kind,id)=>openArea(6,'#direito-constitucional',cursoCF,'Direito Constitucional',kind,id)
  window.abrirET=(kind,id)=>openArea(5,'#etica',cursoET,'Ética Pública',kind,id)
  window.abrirRG=(kind,id)=>openArea(7,'#regulacao',cursoRG,'Regulação',kind,id)
+  window.abrirPB=(kind,id)=>openArea(8,'#protecao-dados',cursoPB,'Proteção de Dados',kind,id)
  function openArea(index,route,course,name,kind='home',id){
   if(key!=='anpd-1')return location.assign('./'+route)
   if(document.querySelector('.curso952'))cursoAdm.exit()
@@ -38,14 +39,15 @@
    cursoAdm.enter()
   }
   function routeChange(){
-   if(location.hash==='#regulacao')abrirRG()
+   if(location.hash==='#protecao-dados')abrirPB()
+   else if(location.hash==='#regulacao')abrirRG()
    else if(location.hash==='#direito-constitucional')abrirCF()
    else if(location.hash==='#etica')abrirET()
    else if(location.hash===route)abrirPT()
    else if(document.querySelector('.cursoPT'))leave()
   }
   window.addEventListener('hashchange',routeChange)
-  if(location.hash===route||location.hash==='#etica'||location.hash==='#direito-constitucional'||location.hash==='#regulacao')window.addEventListener('load',routeChange,{once:true})
+  if(location.hash===route||location.hash==='#etica'||location.hash==='#direito-constitucional'||location.hash==='#regulacao'||location.hash==='#protecao-dados')window.addEventListener('load',routeChange,{once:true})
  }
  const notes=[
   ['E','Critério de pertencimento','O texto atribui a identificação ao próprio grupo. A imposição estatal inverteria essa premissa.'],
