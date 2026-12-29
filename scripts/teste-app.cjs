@@ -58,6 +58,24 @@ const assert=require('node:assert/strict')
   await c.close()
  }
 
+ // Proteção de Dados: curso, questões, matriz detalhada e cópia.
+ {
+  const c=await browser.newContext({viewport:{width:820,height:1180}})
+  const pb=await c.newPage(),errs=[]
+  pb.on('pageerror',e=>errs.push(e.message))
+  await pb.goto('http://127.0.0.1:8765/')
+  await pb.locator('.subjects button').filter({hasText:'Proteção de Dados'}).click()
+  await pb.getByRole('heading',{name:'Privacidade, intimidade e sigilo'}).waitFor()
+  await pb.getByRole('button',{name:'Continuar aula'}).click()
+  await pb.getByRole('button',{name:'Concluir aula'}).click()
+  await pb.getByRole('button',{name:'Resolver questões'}).click()
+  await pb.getByRole('button',{name:'Errado',exact:true}).click()
+  assert.match(await pb.locator('[role=status]').last().innerText(),/Acerto/)
+  assert.ok(await pb.evaluate(()=>cursoPB.valid(d.pb101)&&d.parts84['pb1.1']===true))
+  assert.deepEqual(errs,[])
+  await c.close()
+ }
+
  // Teclado, ampliação e retorno de foco na matriz.
  {
   await p.setViewportSize({width:320,height:900})
@@ -179,7 +197,7 @@ const assert=require('node:assert/strict')
    async function auditUX(){
     await tab.emulateMedia({reducedMotion:'reduce'})
     const labels=['LGPD','ECA Digital','Direito Digital','Direito Administrativo','Português','Ética Pública']
-    assert.deepEqual(await tab.locator('.subjects button').allTextContents(),tab.url().includes('eca.html')||tab.url().includes('digital.html')?labels:labels.concat('Direito Constitucional','Regulação'))
+    assert.deepEqual(await tab.locator('.subjects button').allTextContents(),tab.url().includes('eca.html')||tab.url().includes('digital.html')?labels:labels.concat('Direito Constitucional','Regulação','Proteção de Dados'))
     assert.equal(await tab.locator('.subjects [aria-current]').count(),1)
     for(const night of [false,true]){
      await tab.evaluate(n=>{document.documentElement.classList.toggle('night',n);document.documentElement.classList.toggle('largeText',n)},night)
@@ -447,7 +465,7 @@ const assert=require('node:assert/strict')
   await tab.click('.subjects button:text-is("Ética Pública")')
   await tab.waitForSelector('.cursoPT .hero')
   await tab.click('nav button:text-is("Aulas")')
-  assert.equal(await tab.locator('.ptTopics article').count(),4)
+  assert.equal(await tab.locator('.ptTopics article').count(),7)
   assert.equal(await tab.locator('.subjects [aria-current]').innerText(),'Ética Pública')
   await tab.locator('.ptTopics button').first().click()
   assert.match(await tab.locator('.cursoPT a').first().getAttribute('href'),/^https:/)
@@ -468,7 +486,7 @@ const assert=require('node:assert/strict')
   await tab.reload()
   await click('Retomar simulado')
   assert.deepEqual(await tab.evaluate(()=>d.et97.run.answers),['E'])
-  for(let i=1;i<4;i++)await click('Certo')
+  for(let i=1;i<7;i++)await click('Certo')
   assert.equal(await tab.evaluate(()=>copia810.parse(JSON.stringify(copia810.snapshot())).data[key].et97.runs),1)
   await click('Voltar ao início')
   await tab.waitForSelector('#mentor')
@@ -651,7 +669,7 @@ const assert=require('node:assert/strict')
   await tab.click('.mentorReturn button:first-of-type')
   await tab.waitForSelector('.nextMentor')
   assert.match(await tab.locator('.nextMentor').innerText(),/Retomar treino aberto/)
-  assert.equal(await tab.locator('#retencao955 b').count(),8)
+  assert.equal(await tab.locator('#retencao955 b').count(),9)
   await tab.close()
  }
  // Mentor em contexto isolado. Usa apenas histórico sintético.

@@ -95,8 +95,8 @@ const coberturaDados = [
       }
     ],
     "evidence": "etica-dados.js",
-    "observed": "Aulas autorais de Ética localizadas",
-    "gap": "Conferir fontes e ampliar questões oficiais"
+    "observed": "Curso de Ética ampliado localizado",
+    "gap": "Conferir fontes, acórdãos e ampliar questões oficiais"
   },
   {
     "name": "Regulação",
@@ -350,9 +350,9 @@ const coberturaDados = [
         ]
       }
     ],
-    "evidence": "index.html / eca.html / digital.html",
-    "observed": "Módulos temáticos localizados",
-    "gap": "Conferir normas e subitens específicos"
+    "evidence": "protecao-dados.js",
+    "observed": "Curso de Proteção de dados básica localizado",
+    "gap": "Conferir subitens restantes e ampliar questões oficiais"
   },
   {
     "name": "Constitucional",

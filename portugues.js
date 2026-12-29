@@ -11,9 +11,10 @@ function criarCurso(aulas,fieldName,subject,name,heading){
  const empty=()=>({cards:{},items:{},runs:0})
  const examIds=n=>aulas.map(t=>t.id+'/'+(n%t.questoes.length))
  function validExam(x,n,complete){
-  if(!object(x)||!Array.isArray(x.ids)||!Array.isArray(x.answers))return false
-  const expected=examIds(n)
-  return x.ids.length===expected.length&&expected.every((id,i)=>x.ids[i]===id)&&
+  // Aceita simulado salvo antes da ampliação do curso: IDs conhecidos, um por aula, sem exigir a lista atual.
+  if(!object(x)||!Array.isArray(x.ids)||!Array.isArray(x.answers)||!x.ids.length||x.ids.length>aulas.length)return false
+  const seen=new Set()
+  return x.ids.every(id=>questions.has(id)&&!seen.has(questions.get(id).topic)&&seen.add(questions.get(id).topic))&&
    (complete?x.answers.length===x.ids.length:x.answers.length<x.ids.length)&&x.answers.every(choice)
  }
  function valid(x){
@@ -80,15 +81,15 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   }
   if(p===4){
    const a=put(v,'article')
-   put(a,'h2',subject===7?'Regulação responsiva e proteção de dados':subject===6?'Controle de constitucionalidade e proteção de dados':subject===4?'Reescrita oficial':'Decisão fundamentada')
-   put(a,'p',subject===7?'Uma plataforma reincide em vazamentos e oculta incidentes. Proponha a resposta regulatória da ANPD, fundamentando escalada, dosimetria e participação social.':subject===6?'Uma lei restringe o acesso a dados pessoais sem fundamentação. Analise a proteção constitucional de dados, a proporcionalidade e a via de controle cabível.':subject===4?'Reescreva como pedido oficial à chefia, com prazo e finalidade. “Manda logo os números porque a gente precisa fechar o relatório na sexta.” Justifique duas escolhas de linguagem.':'Uma servidora recebe um processo no qual atuou como perita. Indique o que deve fazer, fundamente sua resposta e diferencie impedimento de suspeição.')
+   put(a,'h2',subject===8?'Proteção de dados e plataformas':subject===7?'Regulação responsiva e proteção de dados':subject===6?'Controle de constitucionalidade e proteção de dados':subject===4?'Reescrita oficial':'Decisão fundamentada')
+   put(a,'p',subject===8?'Uma rede social coleta localização de crianças para publicidade direcionada e sofre vazamento. Analise bases legais, melhor interesse, deveres de segurança e a atuação da ANPD.':subject===7?'Uma plataforma reincide em vazamentos e oculta incidentes. Proponha a resposta regulatória da ANPD, fundamentando escalada, dosimetria e participação social.':subject===6?'Uma lei restringe o acesso a dados pessoais sem fundamentação. Analise a proteção constitucional de dados, a proporcionalidade e a via de controle cabível.':subject===4?'Reescreva como pedido oficial à chefia, com prazo e finalidade. “Manda logo os números porque a gente precisa fechar o relatório na sexta.” Justifique duas escolhas de linguagem.':'Uma servidora recebe um processo no qual atuou como perita. Indique o que deve fazer, fundamente sua resposta e diferencie impedimento de suspeição.')
    const input=put(a,'textarea')
    input.rows=12;input.value=state().draft||'';input.setAttribute('aria-label','Resposta discursiva')
    const status=put(a,'small');status.setAttribute('role','status')
    input.oninput=()=>{status.textContent=write(x=>{x.draft=input.value})?'Rascunho salvo':'Falha ao salvar. Copie o texto antes de sair.'}
    const check=put(a,'details')
    put(check,'summary','Roteiro de autocorreção')
-   put(check,'p',subject===7?'Confira falha de mercado, AIR, Lei 13.848, LINDB arts. 20 a 22 e proporcionalidade da sanção.':subject===6?'Confira o art. 5º, LXXIX, os limites da restrição e a distinção entre controle incidental e abstrato.':subject===4?'Confira se indicou destinatário, ação, prazo e finalidade. Explique como eliminou a ambiguidade e ajustou o registro.':'Compare sua resposta com os arts. 18 a 21 da Lei 9.784. Verifique a participação anterior, a comunicação e o dever de abstenção.')
+   put(check,'p',subject===8?'Confira art. 14 da LGPD, ECA Digital, princípios do art. 6º, incidente do art. 48 e sanções do art. 52.':subject===7?'Confira falha de mercado, AIR, Lei 13.848, LINDB arts. 20 a 22 e proporcionalidade da sanção.':subject===6?'Confira o art. 5º, LXXIX, os limites da restrição e a distinção entre controle incidental e abstrato.':subject===4?'Confira se indicou destinatário, ação, prazo e finalidade. Explique como eliminou a ambiguidade e ajustou o registro.':'Compare sua resposta com os arts. 18 a 21 da Lei 9.784. Verifique a participação anterior, a comunicação e o dever de abstenção.')
    return
   }
   if(p===3){
