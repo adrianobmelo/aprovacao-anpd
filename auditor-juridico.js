@@ -13,6 +13,10 @@ const auditorANPD=(()=>{
   if(ref==='6792')return '<p>Em questões sobre atividade jornalística, confira o contexto específico das ADIs 6792 e 7055 antes de aplicar a regra geral. '+link('https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=539357','STF · liberdade de imprensa')+'</p>'
   return ''
  }
+ // 10.5 · Data da conferência textual, exibida por dispositivo. Não é data de
+ // vigência: redação posterior à conferência exige nova leitura da fonte.
+ const checkedAt='25/12/2026',checkedAtISO='2026-12-25'
+ const stale105=(now=Date.now())=>now-Date.parse(checkedAtISO+'T12:00:00')>45*86400000
  const edital='https://cdn.cebraspe.org.br/concursos/ANPD_26/arquivos/FADDE4A9EB6170A9F36B0D8CB754C2BDA4DAC115D16022CF436ACE3E681DC242.html'
  const labels={ok:'Texto conferido',court:'Jurisprudência',check:'Atenção',past:'Histórico',out:'Inaplicável',pending:'Conferência pendente'}
  const link=(url,msg)=>'<a target="_blank" rel="noopener" href="'+url+'">'+safe(msg)+' ↗</a>'
@@ -34,7 +38,7 @@ const auditorANPD=(()=>{
    if(past)tags.push('past')
   }
   const unit=s===2?x.head.split('Edital ').at(-1):s===0?'2':'3'
-  return {id,source,checked,inactive,tags,unit,flag:inactive?x.row[1]:court?labels.court:amendment?labels.check:null}
+  return {id,source,checked,checkedAt:checked?checkedAt:null,inactive,tags,unit,flag:inactive?x.row[1]:court?labels.court:amendment?labels.check:null}
  }
  function inspect(rows){return rows.map(assess).filter(x=>x.flag)}
  function matches(id){
@@ -44,7 +48,7 @@ const auditorANPD=(()=>{
  function panel(){
   const records=shelf.map(assess)
   const counts=Object.fromEntries(Object.keys(labels).map(k=>[k,records.filter(r=>r.tags.includes(k)).length]))
-  return '<section class="legalAudit"><h2>Auditor Jurídico</h2><p>'+counts.ok+' de '+records.length+' textos conferidos com a fonte oficial · '+counts.pending+' pendentes</p><small>A marca de texto conferido não certifica vigência nem gabarito.</small>'+
+  return '<section class="legalAudit"><h2>Auditor Jurídico</h2><p>'+counts.ok+' de '+records.length+' textos conferidos com a fonte oficial em '+checkedAt+' · '+counts.pending+' pendentes</p>'+(stale105()?'<p role="alert">Conferência com mais de 45 dias. Reconfira os dispositivos na fonte oficial antes de memorizar.</p>':'')+'<small>A marca de texto conferido não certifica vigência nem gabarito.</small>'+
    '<label>Filtrar por situação <select id="state78" onchange="lookupLaw()"><option value="">Todos os registros</option>'+
    Object.keys(labels).filter(k=>counts[k]).map(k=>'<option value="'+k+'">'+labels[k]+' ('+counts[k]+')</option>').join('')+'</select></label>'+
    '<details><summary>Fontes e limites do edital</summary><p>Conferência de conteúdo em 25/12/2026. Notas editoriais e vetos parciais podem aparecer separadamente. Os filtros podem se sobrepor. Os comentários são didáticos. Os links externos exigem internet e podem mostrar redação posterior.</p>'+
@@ -61,7 +65,7 @@ const auditorANPD=(()=>{
    (a.tags.includes('past')?'<p>Questões antigas podem usar nomenclatura anterior. Compare os arts. 5º, XIX, e 55-A com a Lei 15.352/2026.</p>':'')+
    (a.tags.includes('court')&&!precedent(id)?'<p>Separe a literalidade do art. 19 da tese sobre responsabilidade por conteúdo de terceiros. Confira os acórdãos, os embargos e as datas de publicação. '+[987,533].map(n=>link('https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num='+n,'STF · Tema '+n)).join(' · ')+'</p>':'')
   return '<aside class="audit78" role="note">'+a.tags.slice().reverse().map(k=>mark(k)).join(' ')+extra+note+
-   '<small>'+link(src[a.source],'Fonte oficial')+(a.source==='R'?' · '+link(src.alt,'Decreto 12.975/2026'):'')+' · '+(s===2?'Direito Digital':'Conhecimentos gerais')+' · Edital '+safe(a.unit)+'</small>'+
+   '<small>'+(a.checked?'Conferido em '+a.checkedAt+' · ':'Sem conferência registrada · ')+link(src[a.source],'Fonte oficial')+(a.source==='R'?' · '+link(src.alt,'Decreto 12.975/2026'):'')+' · '+(s===2?'Direito Digital':'Conhecimentos gerais')+' · Edital '+safe(a.unit)+'</small>'+
    (!a.checked?'<p>Compare o dispositivo com a fonte antes de memorizar. O trecho local pode ser parcial.</p>':'')+
    (!a.inactive&&practice?btn('Praticar de memória',"memoriaANPD.start('"+a.id+"')"):'')+'</aside>'
  }
@@ -91,5 +95,5 @@ const auditorANPD=(()=>{
   const rows=memoriaANPD.current()===0?exams:memoriaANPD.current()===2?officialItems:[]
   return x.legal78===undefined||x.legal78&&typeof x.legal78==='object'&&!Array.isArray(x.legal78)&&Object.entries(x.legal78).every(([i,v])=>/^\d+$/.test(i)&&rows[i]&&typeof v==='string'&&/^[A-E]?$/.test(v))
  }
- return {caution,inspect,assess,panel,notice,matches,comparison,compare,valid}
+ return {caution,inspect,assess,panel,notice,matches,comparison,compare,valid,checkedAt,stale105}
 })()

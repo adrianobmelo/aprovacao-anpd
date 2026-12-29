@@ -23,6 +23,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   if(!object(x)||!object(x.cards)||!object(x.items)||!count(x.runs))return false
   if(x.run!==undefined&&!validExam(x.run,x.runs,false))return false
   if(x.runs?!validExam(x.last,x.runs-1,true):x.last!==undefined)return false
+  if(x.last?.at105!==undefined&&!date(x.last.at105))return false
   return Object.entries(x.cards).every(([id,c])=>topics.has(id)&&object(c)&&
    Number.isFinite(c.s)&&c.s>0&&c.s<=36500&&Number.isFinite(c.difficulty)&&c.difficulty>=1&&c.difficulty<=10&&
    date(c.last)&&date(c.due)&&c.due>c.last&&[0,1,2,3].includes(c.grade)&&typeof c.strongError==='boolean'&&
@@ -276,7 +277,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
     r.answers.push(answer)
     if(finish){
      r.ids.forEach((qid,k)=>register(p,qid,r.answers[k],0))
-     p.last=r;p.runs++;delete p.run
+     r.at105=Date.now();p.last=r;p.runs++;delete p.run
     }
    }))return
    if(finish)report();else exam()
@@ -314,7 +315,11 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   if(subject===4)button(b,'Provas oficiais',window.provasPT)
   button(v,'Voltar ao início',()=>window.sairPT())
  }
- return {open,agenda,valid,officialScreen:()=>screen('CNMP 2023 · Cebraspe',3)}
+ return {open,agenda,valid,officialScreen:()=>screen('CNMP 2023 · Cebraspe',3),
+  // 10.5 · Último simulado do curso para Mentor/Analista (sem confiança: o
+  // simulado do curso não a coleta; pares levam confiança 0 = não informada).
+  lastResult(data){const x=data?.[fieldName];if(!valid(x)||!x?.last)return null
+   return {at:x.last.at105||null,pairs:x.last.ids.map((id,i)=>[result(id,x.last.answers[i]),0])}}}
 
 }
 const cursoPT=criarCurso(aulasPT,'pt96',4,'Português','Língua Portuguesa')

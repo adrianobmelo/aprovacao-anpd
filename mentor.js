@@ -163,13 +163,53 @@ const cfAgenda=()=>cursoCF.agenda(current===0?d:read(subjects[0][1]),Date.now())
 const rgAgenda=()=>cursoRG.agenda(current===0?d:read(subjects[0][1]),Date.now())
 const pbAgenda=()=>cursoPB.agenda(current===0?d:read(subjects[0][1]),Date.now())
 const etAgenda=()=>cursoET.agenda(current===0?d:read(subjects[0][1]),Date.now())
+// 10.5 · Ritual semanal: um simulado por semana alimenta o Analista com
+// líquido, brancos e confiança por disciplina. Reaproveita reports81 (com
+// result105) e o último simulado de cada curso; nada é lançado em duplicidade
+// no histórico — o coordenador continua sendo quem registra as tentativas.
+const curso105=()=>[[cursoPT,4,'Português'],[cursoET,5,'Ética Pública'],[cursoCF,6,'Direito Constitucional'],[cursoRG,7,'Regulação'],[cursoPB,8,'Proteção de Dados']]
+function weekly105(now=Date.now()){
+ const since=now-7*86400000,entries=[],all=[]
+ subjects.forEach(([name,k],s)=>{
+  const data=s===current?d:read(k)
+  for(const r of Array.isArray(data.reports81)?data.reports81:[]){
+   if(!(r.closed81>=now-28*86400000))continue
+   const pairs=r.result105?.pairs||(s===current&&Array.isArray(r.ids)&&Array.isArray(r.sheet81)?r.ids.map((id,j)=>[r.sheet81[j][0]===2||r.sheet81[j][0]===null?0:'CE'[r.sheet81[j][0]]===bank[id]?.[0]?1:-1,r.sheet81[j][1]]):null)
+   if(pairs){all.push({name,s,at:r.closed81,pairs});if(r.closed81>=since)entries.push({name,s,at:r.closed81,pairs})}
+  }
+ })
+ const base=current===0?d:read(subjects[0][1])
+ for(const [curso,s,name] of curso105()){
+  const last=curso.lastResult?.(base)
+  if(last){all.push({name,s,at:last.at||0,pairs:last.pairs});if(last.at>=since)entries.push({name,s,at:last.at,pairs:last.pairs})}
+ }
+ let exam=null
+ try{
+  const x=typeof prova88!=='undefined'?prova88.read():null
+  if(x&&prova88.valid(x)&&(x.finished||x.end<=now)){
+   const values=x.a.map((a,j)=>a?a===prova88.bank88[j][0]?1:-1:0)
+   exam=analistaANPD.exam(values.slice(0,50),values.slice(50))
+  }
+ }catch{exam=null}
+ const sims=analistaANPD.sims(entries)
+ const weakest=analistaANPD.sims(all).sort((a,b)=>a.net/Math.max(1,a.n)-b.net/Math.max(1,b.n))[0]
+ const rotation=[0,1,2,4,5,6,7,8][Math.abs(week82())%8]
+ const targetS=weakest?all.find(e=>e.name===weakest.name).s:rotation
+ return {entries,sims,exam,due:!entries.length,targetS,targetName:area(targetS)}
+}
+// 10.5 · Teto de revisão: no máximo um terço do orçamento do dia (mínimo
+// 10 min) vai para revisões de memória; o restante da fila volta amanhã,
+// para a revisão não expulsar aula nova, erros e prática do plano.
+const reviewCap105=minutes=>Math.max(10,Math.floor(minutes/3))
 function plan(data=context(),adm=adminAgenda(),pt=ptAgenda(),et=etAgenda(),cf=cfAgenda(),rg=rgAgenda(),pb=pbAgenda()){
  const items=[]
- let left=state.minutes-spent()
- function add(x,kind,title,reason,limit){
-  const id=x.s+'-'+kind
+ let left=state.minutes-spent(),reviewLeft=reviewCap105(state.minutes)-state.done.filter(t=>t.kind==='review').reduce((n,t)=>n+t.minutes,0)
+ function add(x,kind,title,reason,limit,idOverride){
+  const id=idOverride||x.s+'-'+kind
   if(left<=0||state.done.some(t=>t.id===id))return
-  const minutes=Math.min(left,limit)
+  if(kind==='review'&&reviewLeft<=0)return
+  const minutes=Math.min(left,limit,kind==='review'?reviewLeft:Infinity)
+  if(kind==='review')reviewLeft-=minutes
   items.push({id,s:x.s,kind,title,reason,minutes,next:x.next,proposal:kind==='write'?x.writing?.id:undefined})
   left-=minutes
  }
@@ -185,8 +225,11 @@ function plan(data=context(),adm=adminAgenda(),pt=ptAgenda(),et=etAgenda(),cf=cf
  if(et.running)add(et,'practice','Retomar simulado de Ética','Continue a partir da próxima questão.',10)
  if(pt.running)add(pt,'practice','Retomar simulado de Português','Continue a partir da próxima questão sem perder as respostas.',15)
  if(adm.running)add(adm,'practice','Retomar treino aberto','Continue a sequência administrativa salva.',10)
- for(const x of due)add(x,'review','Revisar de memória',(x.due[0].strong?'Erro com confiança alta. ':x.due[0].grade===0?'Falha na última revisão. ':'')+x.due.length+' pendente(s). Comece pelo cartão de maior risco, agendado para '+new Date(x.due[0].due).toLocaleDateString('pt-BR')+'.',Math.min(15,Math.ceil(x.due.length/5)*5))
+ for(const x of due)add(x,'review','Revisar de memória',(x.due[0].strong?'Erro com confiança alta. ':x.due[0].grade===0?'Falha na última revisão. ':'')+x.due.length+' pendente(s). Comece pelo cartão de maior risco, agendado para '+new Date(x.due[0].due).toLocaleDateString('pt-BR')+'. Teto de revisão de hoje: '+reviewCap105(state.minutes)+' min no total; o que passar volta amanhã.',Math.min(15,Math.ceil(x.due.length/5)*5))
  for(const x of errors)add(x,'errors','Refazer itens pendentes',(x.repeats?x.repeats+' item(ns) com erros repetidos nas últimas 50 tentativas. ':'')+(x.stats.highErrors?x.stats.highErrors+' erro(s) entre as últimas '+x.stats.highN+' respostas de confiança alta. ':'')+x.errors+' disponíveis no caderno (até 5 por bloco). Volte ao artigo e explique a causa de cada erro.',Math.min(15,x.errors*5))
+ const weekly=weekly105()
+ if(weekly.due&&state.minutes>=60&&left>=30&&!data.some(x=>x.running)&&![adm,pt,et,cf,rg,pb].some(x=>x.running))
+  add({s:weekly.targetS,next:undefined},'practice','Ritual semanal · simulado de '+weekly.targetName,'Nenhum simulado nos últimos 7 dias. Faça 20 itens com confiança marcada; o relatório de líquido, brancos e confiança alimenta o Analista de Desempenho.',30,'ritual105')
  const adminLesson=()=>add(adm,'lesson','Estudar próximo tópico','Continue a partir do primeiro tópico sem marcação de estudo.',15)
  const adminFirst=adm.studied&&Math.floor(Date.now()/86400000)%4===0
  if(adm.next&&!adm.running&&!adm.due.length&&adminFirst)adminLesson()
@@ -229,6 +272,14 @@ function finishBlock(t){
 }
 function openBlock(t){
  if(state.day!==dateKey()){sync();render();return}
+ if(t.id==='ritual105'){
+  active=t
+  if(t.s>=4){if(current!==0){location.assign('./#mentor-'+t.id);return}
+   const openCourse=t.s===8?abrirPB:t.s===7?abrirRG:t.s===6?abrirCF:t.s===5?abrirET:abrirPT
+   openCourse('exam');return}
+  if(t.s!==current){location.assign(subjects[t.s][2]+'#mentor-'+t.id);return}
+  simuladoANPD.start(20);return
+ }
  if((t.s===4||t.s===5||t.s===6||t.s===7||t.s===8)){
   if(current!==0){location.assign('./#mentor-'+t.id);return}
   active=t
@@ -288,7 +339,9 @@ function render(){
  '<details '+(expanded?'open':'')+'><summary>Plano diário · '+state.done.length+' de '+all.length+' blocos</summary><ol>'+all.map(row).join('')+'</ol><small>Marque cada bloco após estudar. Os minutos são estimativas. O plano prioriza revisões vencidas, erros, aulas e prática. Ele se ajusta ao voltar ao início e recomeça a cada dia. O tempo escolhido é um limite e fica salvo neste dispositivo. Se houver um treino aberto, termine-o antes de iniciar outro.</small></details>'+
  (warning?'<p role="alert">Não foi possível acessar todos os dados locais. Confira o armazenamento do navegador.</p>':'')
  box.insertAdjacentHTML('beforeend','<details id="retencao955"><summary>Estudo e retenção nas nove disciplinas</summary><p>Estudo conta aulas ou tópicos marcados. Retenção estável estima cartões com estabilidade de pelo menos 21 dias, lembrança prevista de 90% ou mais e última avaliação boa ou fácil.</p>'+rows.concat(adm,pt,et,cf,rg,pb).sort((a,b)=>a.s-b.s).map(x=>'<p><b>'+area(x.s)+'</b><br>'+x.studied+' '+(x.s===3?'tópicos':'aulas')+' marcados · '+x.due.length+' revisões pendentes · '+x.cards.filter(c=>c.stable).length+' de '+x.cards.length+' cartões estáveis</p>').join('')+'</details>')
- box.insertAdjacentHTML('beforeend',analistaANPD.panel(rows,performanceOpen))
+ const weekly=weekly105()
+ box.insertAdjacentHTML('beforeend','<details id="ritual105" '+(previous.querySelector('#ritual105')?.open?'open':'')+'><summary>Ritual semanal · simulado · '+(weekly.due?'pendente':'feito nos últimos 7 dias')+'</summary><p>'+(weekly.due?'Nenhum simulado registrado nos últimos 7 dias. Disciplina sugerida: <b>'+weekly.targetName+'</b> (menor líquido recente ou rodízio da semana). Com 60 min ou mais no orçamento, o ritual entra no plano diário como bloco de 30 min.':'Simulado da semana registrado. O relatório por disciplina está no Analista de Desempenho, logo abaixo.')+'</p><p><small>O relatório mostra líquido, brancos, erros com confiança alta e acertos com confiança baixa por disciplina. Simulados de curso não coletam confiança. A prova integral de 120 itens continua no painel próprio e alimenta os mínimos e a meta do Analista ao ser encerrada.</small></p></details>')
+ box.insertAdjacentHTML('beforeend',analistaANPD.panel(rows,performanceOpen,{sims:weekly.entries,exam:weekly.exam}))
  box.insertAdjacentHTML('beforeend','<button class="auditLink">Consultar Auditor Jurídico</button>')
  integrated82(box,wasOpen)
  dashboard83(box,rows,previous83)
@@ -305,6 +358,7 @@ function render(){
   if(go)go.onclick=()=>openBlock(all[i])
  })
 }
+globalThis.mentorANPD={plan,context,weekly105,reviewCap105}
 cursoAdm.init(syllabus83)
 sync()
 new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.id!=='mentor'&&n.className!=='mentorReturn')))render()}).observe(main,{childList:true})

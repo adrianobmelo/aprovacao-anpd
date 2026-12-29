@@ -69,7 +69,8 @@ const copia810=(()=>{
    if(!obj(r)||!validIds(r.ids)||!whole(r.j)||r.j>=r.ids.length||!Number.isSafeInteger(r.total)||Math.abs(r.total)>r.ids.length||
     r.a!==undefined&&!['C','E','B'].includes(r.a)||r.sheet81!==undefined&&(!validSheet(r)||r.a!==undefined||r.trap80))throw Error('Sessão incompatível')
   }
-  if(v.reports81!==undefined&&(!Array.isArray(v.reports81)||v.reports81.length>20||!v.reports81.every(r=>validSheet(r)&&date(r.closed81)&&r.closed81>=r.start81&&r.closed81<=r.end81)))
+  if(v.reports81!==undefined&&(!Array.isArray(v.reports81)||v.reports81.length>20||!v.reports81.every(r=>validSheet(r)&&date(r.closed81)&&r.closed81>=r.start81&&r.closed81<=r.end81&&
+   (r.result105===undefined||obj(r.result105)&&Array.isArray(r.result105.pairs)&&r.result105.pairs.length===r.ids.length&&r.result105.pairs.every(t=>Array.isArray(t)&&[1,0,-1].includes(t[0])&&[0,1,2,3].includes(t[1]))))))
    throw Error('Relatórios incompatíveis')
   if(v.cf99!==undefined&&(i!==0||!cursoCF.valid(v.cf99)))throw Error('Progresso de Constitucional inválido')
   if(v.rg100!==undefined&&(i!==0||!cursoRG.valid(v.rg100)))throw Error('Progresso de Regulação inválido')

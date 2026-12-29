@@ -12,7 +12,8 @@ const simuladoANPD=(()=>{
    Number.isSafeInteger(r.start81)&&r.start81>0&&r.start81<8640000000000000&&r.end81===r.start81+r.ids.length*90000&&
    Array.isArray(r.sheet81)&&r.sheet81.length===r.ids.length&&r.sheet81.every(t=>Array.isArray(t)&&t.length===4&&[null,0,1,2].includes(t[0])&&[0,1,2,3].includes(t[1])&&typeof t[2]==='boolean'&&[0,1,2,3,4].includes(t[3]))
   return (!x.run||x.run.sheet81===undefined||check(x.run)&&Number.isInteger(x.run.j)&&x.run.j>=0&&x.run.j<x.run.ids.length&&!x.run.trap80&&!x.run.a)&&
-   (x.reports81===undefined||Array.isArray(x.reports81)&&x.reports81.length<=20&&x.reports81.every(r=>check(r)&&Number.isSafeInteger(r.closed81)&&r.closed81>=r.start81&&r.closed81<=r.end81))
+   (x.reports81===undefined||Array.isArray(x.reports81)&&x.reports81.length<=20&&x.reports81.every(r=>check(r)&&Number.isSafeInteger(r.closed81)&&r.closed81>=r.start81&&r.closed81<=r.end81&&
+    (r.result105===undefined||r.result105&&Array.isArray(r.result105.pairs)&&r.result105.pairs.length===r.ids.length&&r.result105.pairs.every(t=>Array.isArray(t)&&[1,0,-1].includes(t[0])&&[0,1,2,3].includes(t[1])))))
  }
  function select(n){
   const available=pool(),ids=coordenadorANPD.select(available,bank.length,d.history.length%available.length)
@@ -98,6 +99,9 @@ const simuladoANPD=(()=>{
   if(Date.now()<r.end81&&!confirm('Finalizar? '+pending+' sem resposta contarão como branco. '+marked+' marcadas para revisão.'))return
   const backup=JSON.stringify(d)
   r.closed81=Math.max(r.start81,Math.min(r.end81,Date.now()))
+  // 10.5 · Resumo portátil para Mentor/Analista lerem de outra disciplina,
+  // sem precisar do gabarito desta página. Relatórios antigos não têm o campo.
+  r.result105={pairs:r.ids.map((id,j)=>[score(id,r.sheet81[j][0]),r.sheet81[j][1]])}
   delete d.run
   r.ids.forEach((id,j)=>coordenadorANPD.commit(id,score(id,r.sheet81[j][0]),r.sheet81[j][1]))
   d.reports81=[...(d.reports81||[]),r].slice(-20)
@@ -126,5 +130,5 @@ const simuladoANPD=(()=>{
    '<h2>Composição</h2><p>'+groups.map((t,i)=>t+' · '+counts[i]).join(' / ')+'</p><h2>Correção por item</h2>'+answers+btn('Voltar às questões','page(3)')+'</section>')
  }
  setInterval(clock,1000)
- return {panel,start,render,edit,finish,report,valid,select}
+ return {panel,start,render,edit,finish,report,valid,select,summary}
 })()
