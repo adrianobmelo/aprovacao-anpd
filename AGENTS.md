@@ -59,21 +59,20 @@ Esta seção vale para mudanças no repositório, não para a execução offline
 | Escopo da mudança | Perfil existente para consultar |
 | --- | --- |
 | Estratégia de estudo, priorização e integração dos especialistas | mentor-estrategico |
-| Interface, navegação, acessibilidade, iPad e offline | ux-anpd |
-| Padrão visual e componentes compartilhados | ui-anpd |
-| Comparação independente das telas | qa-visual |
+| Interface, navegação, acessibilidade, iPad, offline, padrão visual, componentes compartilhados e comparação independente das telas | ux-anpd |
 | Lei, fontes, vigência e fundamentação | auditor-juridico |
-| Acervo, gabaritos e critérios de prova | especialista-cebraspe |
-| Pistas didáticas em itens autorais | armadilhas-cebraspe |
+| Acervo, gabaritos, critérios de prova e pistas didáticas em itens autorais | especialista-cebraspe |
 | Revisões, intervalos e retenção | especialista-memorizacao |
 | Histórico, saldo, confiança e métricas | analista-desempenho |
 | Discursivas e rubricas | corretor-discursivas |
 
 ### Revisão visual entre disciplinas
 
-1. Antes de alterar a interface, ux-anpd avalia a jornada e ui-anpd especifica os componentes compartilhados com Direito Administrativo. Registre diferenças justificadas por conteúdo ou acessibilidade.
-2. Para a revisão final, peça a qa-visual, em instância distinta de quem implementou, que compare capturas do Chrome da referência e das áreas alteradas. Use dados fictícios nos temas claro e escuro, em janela dividida (320 e 507 px) e nas dimensões de iPad (768 × 1024 e 820 × 1180, também em paisagem). Confira texto ampliado, foco e alvos de 44 × 44 px.
-3. Registre no PR, separadamente, os pareceres de jornada, interface e comparação visual, com evidências, SHAs e limitações. Sem capturas, declare a comparação pendente. Corrija regressões e repita a revisão afetada antes da integração. Identifique o navegador e diferencie emulação de teste físico.
+O ux-anpd é a única instância de revisão visual: concentra jornada, padrão visual e componentes compartilhados e a comparação independente das telas, e o parecer de CI mantém o perfil ux-anpd.
+
+1. Antes de alterar a interface, ux-anpd avalia a jornada e especifica os componentes compartilhados com Direito Administrativo. Registre diferenças justificadas por conteúdo ou acessibilidade.
+2. Para a revisão final, peça ao ux-anpd, em instância distinta de quem implementou e sem editar o candidato, que compare capturas do Chrome da referência e das áreas alteradas. Use dados fictícios nos temas claro e escuro, em janela dividida (320 e 507 px) e nas dimensões de iPad (768 × 1024 e 820 × 1180, também em paisagem). Confira texto ampliado, foco e alvos de 44 × 44 px.
+3. Registre no PR, separadamente por etapa, os pareceres de jornada e componentes e o de comparação visual final, com evidências, SHAs e limitações. Sem capturas, declare a comparação pendente. Corrija regressões e repita a revisão afetada antes da integração. Identifique o navegador e diferencie emulação de teste físico.
 
 ### Protocolo de sessão
 
