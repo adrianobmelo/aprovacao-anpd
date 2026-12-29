@@ -63,9 +63,9 @@ const coberturaDados = [
         ]
       }
     ],
-    "evidence": "portugues.js",
-    "observed": "Módulo de Português localizado",
-    "gap": "Conferir exercícios e lei seca quando aplicável"
+    "evidence": "portugues-dados.js",
+    "observed": "Curso de Português localizado",
+    "gap": "Auditoria 10.4: 21 aulas e 63 itens (3 por aula, todos os tópicos e subitens com aula, gabaritos 32C/31E); sem gap de item único, ampliar questões oficiais"
   },
   {
     "name": "Ética pública",
@@ -281,7 +281,7 @@ const coberturaDados = [
     ],
     "evidence": "administrativo95.js",
     "observed": "Curso de Administrativo localizado",
-    "gap": "Auditoria 10.3: 23 aulas e 23 itens (1 por aula, todos os tópicos com aula); ampliar itens por aula em entrega própria"
+    "gap": "10.4: 23 aulas e 69 itens (3 por aula, todos os tópicos com aula); ampliar questões oficiais"
   },
   {
     "name": "Proteção de dados básica",
@@ -521,7 +521,7 @@ const coberturaDados = [
     ],
     "evidence": "administrativo95.js",
     "observed": "Curso de Administrativo localizado",
-    "gap": "Auditoria 10.3: 41 aulas e 41 itens (1 por aula, todos os tópicos com aula); ampliar itens por aula, sobretudo fiscalização e dosimetria da ANPD, em entrega própria"
+    "gap": "10.4: 41 aulas e 127 itens (3 por aula; 5 em fiscalização e 5 em dosimetria da ANPD, todos os tópicos com aula); ampliar questões oficiais"
   },
   {
     "name": "LGPD",
@@ -737,7 +737,7 @@ const coberturaDados = [
     ],
     "evidence": "eca.html",
     "observed": "Curso de ECA Digital localizado",
-    "gap": "Auditoria 10.3: 19 aulas e 95 itens (1 por artigo; supervisão parental e IA e menores com aulas próprias); conferir decreto e ampliar itens por tópico"
+    "gap": "10.4: 19 aulas, 95 artigos e 134 itens (1 por artigo mais segundo item nos 39 artigos densos); artigos curtos seguem com 1 item por não comportarem segundo item sem repetição; conferir decreto e ampliar questões oficiais"
   },
   {
     "name": "Direito Digital",
@@ -798,7 +798,7 @@ const coberturaDados = [
     ],
     "evidence": "digital.html",
     "observed": "Curso de Direito Digital localizado",
-    "gap": "Auditoria 10.3: 24 aulas, 93 itens e 35 oficiais (Decretos 12.975 e 12.976 com aulas próprias); conferir precedentes e ampliar itens de IA"
+    "gap": "10.4: 24 aulas, 93 artigos, 123 itens autorais (1 por artigo mais segundo item nos 30 artigos densos) e 35 oficiais; artigos curtos seguem com 1 item sem repetição; conferir precedentes e ampliar questões oficiais"
   }
 ];
 if(typeof module!=='undefined'&&module.exports) module.exports=coberturaDados;
