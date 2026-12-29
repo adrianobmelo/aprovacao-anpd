@@ -179,7 +179,7 @@ ae5|C|Autonomia da agência reguladora convive com controle judicial de legalida
 ae6|C|Decisão coordenada exige relevância da matéria e risco de prejuízo à celeridade pela discordância.|São pressupostos do art. 49-A da Lei 9.784, com três ou mais setores, órgãos ou entidades.
 ae6|E|Decisão coordenada pode ser usada em licitação, desde que participem três ou mais órgãos.|O § 6º do art. 49-A exclui licitação e processos ligados ao poder sancionador.
 ae7.1|C|Decreto executivo não pode criar obrigação nova sem fundamento em lei.|Regulamentar é detalhar a fiel execução da lei, no art. 84, IV.
-ae7.1|C|Decreto autônomo só pode extinguir funções ou cargos vagos, na hipótese do art. 84, VI.|Cargo ocupado não pode ser extinto por decreto autônomo.
+ae7.1|C|Na hipótese do art. 84, VI, b, o decreto autônomo só pode extinguir funções ou cargos vagos.|Cargo ocupado não pode ser extinto por decreto autônomo.
 ae7.2|E|Discricionariedade sobre a solução autoriza a Administração a não responder ao pedido.|Dever de decidir permanece; a escolha é sobre o conteúdo da resposta.
 ae7.2|C|Solicitações e reclamações em matéria de competência administrativa devem receber decisão explícita.|É o dever previsto no art. 48 da Lei 9.784.
 ae7.3|C|Eficiência administrativa considera qualidade e custo total, não apenas rapidez.|Retrabalho e erro podem anular ganho aparente de tempo.
@@ -269,7 +269,8 @@ ae9|C|Obstrução à fiscalização pode caracterizar infração grave ainda sem
    add('summary',label,branch)
    add('p',body,branch)
   }
-  add('b','Item autoral • Certo ou errado')
+  const extraItems=full&&!run?catalog.get(r.id).extra||[]:[]
+  add('b','Item autoral'+(extraItems.length?' 1 de '+(extraItems.length+1):'')+' • Certo ou errado')
   add('p',item)
   const controls=add('div','')
   const out=add('p','')
@@ -287,7 +288,7 @@ ae9|C|Obstrução à fiscalização pode caracterizar infração grave ainda sem
    }
   }
   if(full&&!run){
-   const extra=catalog.get(r.id).extra||[],total=extra.length+1
+   const extra=extraItems,total=extra.length+1
    extra.forEach((row,i)=>{
     add('b','Item autoral '+(i+2)+' de '+total+' • Certo ou errado')
     add('p',row.item)

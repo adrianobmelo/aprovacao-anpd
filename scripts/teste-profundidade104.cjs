@@ -26,6 +26,9 @@ assert.ok(Math.abs(admGab.C-admGab.E)<=8,'gabaritos Administrativo '+JSON.string
 const curso=fs.readFileSync('curso-adm.js','utf8')
 assert.ok(curso.includes('panel(r,null,true)')&&curso.includes('196 itens autorais'))
 assert.ok(fs.readFileSync('administrativo95.js','utf8').includes('if(full&&!run)'))
+// Correções da revisão: ae7.1 restrito ao art. 84, VI, b; primeiro item rotulado 1 de N na aula.
+assert.ok(catalog.get('ae7.1').extra[1].item.includes('art. 84, VI, b'),'ae7.1 deve citar a alínea b')
+assert.ok(fs.readFileSync('administrativo95.js','utf8').includes("' 1 de '+(extraItems.length+1)"),'rótulo 1 de N')
 
 // ECA Digital e Direito Digital: reforço ao final do banco, segundo item só nos artigos densos.
 function material(html){
@@ -66,6 +69,9 @@ function auditar(file,name,total,esperados,base){
 }
 const ecaGab=auditar('eca.html','reforcoECA',95,39,95)
 const digGab=auditar('digital.html','reforcoDigital',93,30,93)
+const digitalHtml=fs.readFileSync('digital.html','utf8')
+assert.ok(digitalHtml.includes('123 questões autorais (93 por artigo e 30 de reforço'),'catálogo Digital com 123 autorais')
+assert.ok(!digitalHtml.includes('93 questões autorais'),'catálogo Digital sem contagem antiga')
 
 // Português auditado: 21 aulas, 63 itens, 3 por aula, gabaritos equilibrados.
 const pt=vm.runInNewContext(fs.readFileSync('portugues-dados.js','utf8')+';aulasPT')
