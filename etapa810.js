@@ -46,7 +46,7 @@ const copia810=(()=>{
   const i=keys.indexOf(k)
   if(i<0||i>2||!obj(v))throw Error('Disciplina inválida')
   safeTree(v)
-  const validIndex=id=>whole(id)&&id<[123,95,93][i]
+  const validIndex=id=>whole(id)&&id<[170,134,123][i] // bancos com reforços 10.3/10.4 ao final, IDs anteriores preservados
   const validLesson=id=>whole(id)&&id<[16,22,27][i]
   if((v.subject||'lgpd')!==['lgpd','eca','digital'][i]||!obj(v.done)||!Number.isFinite(v.hours)||
    !Array.isArray(v.history)||!v.history.every(x=>[-1,0,1].includes(x))||!Array.isArray(v.errors)||!v.errors.every(validIndex)||

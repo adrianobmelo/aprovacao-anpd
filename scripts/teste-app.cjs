@@ -425,7 +425,7 @@ const assert=require('node:assert/strict')
  const digital=await p.evaluate(async()=>{
    const check=(ok,m)=>{if(!ok)throw Error(m)}
    const original=localStorage.getItem('anpd-1')
-   check(key==='anpd-digital-1'&&course.length===24&&bank.length===93,'disciplina')
+   check(key==='anpd-digital-1'&&course.length===24&&bank.length===123,'disciplina')
    check(new Set(shelf.map(x=>x.id)).size===93,'artigos distintos')
    for(let i=0;i<7;i++)page(i)
    for(const [i,c] of course.entries())for(const [j,row] of c[3].entries()){

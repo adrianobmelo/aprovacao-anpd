@@ -79,8 +79,8 @@ const cursoAdm=(()=>{
  function screen(p,title){
   return interfaceCurso.screen('curso952','Direito Administrativo',p,title,open)
  }
- function panel(r,run=null){
-  return administrativo95.build(r,d,0,()=>{},run)
+ function panel(r,run=null,full=false){
+  return administrativo95.build(r,d,0,()=>{},run,full)
  }
  function list(view,rows,fn){
   const input=put(view,'input')
@@ -104,7 +104,7 @@ const cursoAdm=(()=>{
  function lesson(r){
   const v=screen(2,r.name)
   put(v,'p',label(r)+' · '+titles[r.parent])
-  const a=panel(r)
+  const a=panel(r,null,true)
   a.open=true
   for(const branch of a.querySelectorAll('.tree94 details'))branch.open=true
   v.append(a)
@@ -204,7 +204,7 @@ const cursoAdm=(()=>{
   }
   if(p===1||p===3){
    if(p===3){
-    put(v,'p','64 itens autorais de certo ou errado. O resultado conta todas as respostas do treino. Na agenda, repetições antes do prazo são prática livre.')
+    put(v,'p','196 itens autorais de certo ou errado: três por aula, cinco em fiscalização e dosimetria da ANPD. O treino usa um item por unidade; os demais ficam na aula, comentados. Na agenda, repetições antes do prazo são prática livre.')
     const papers=put(v,'details')
     put(papers,'summary','Itens oficiais do CNMP · caderno e gabarito')
     for(const row of banco86.list(0).filter(row=>row[0].startsWith('CNMP')&&[104,106,107,119,120].includes(Number(row[1])))){
