@@ -72,6 +72,7 @@ const copia810=(()=>{
   if(v.reports81!==undefined&&(!Array.isArray(v.reports81)||v.reports81.length>20||!v.reports81.every(r=>validSheet(r)&&date(r.closed81)&&r.closed81>=r.start81&&r.closed81<=r.end81)))
    throw Error('Relatórios incompatíveis')
   if(v.cf99!==undefined&&(i!==0||!cursoCF.valid(v.cf99)))throw Error('Progresso de Constitucional inválido')
+  if(v.rg100!==undefined&&(i!==0||!cursoRG.valid(v.rg100)))throw Error('Progresso de Regulação inválido')
   if(v.et97!==undefined&&(i!==0||!cursoET.valid(v.et97)))throw Error('Progresso de Ética inválido')
   if(v.pt96!==undefined&&(i!==0||!cursoPT.valid(v.pt96)))throw Error('Progresso de Português inválido')
   admin(v)

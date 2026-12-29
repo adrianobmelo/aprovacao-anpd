@@ -40,6 +40,24 @@ const assert=require('node:assert/strict')
   await c.close()
  }
 
+ // Regulação: curso, questões e cópia.
+ {
+  const c=await browser.newContext({viewport:{width:820,height:1180}})
+  const rg=await c.newPage(),errs=[]
+  rg.on('pageerror',e=>errs.push(e.message))
+  await rg.goto('http://127.0.0.1:8765/')
+  await rg.locator('.subjects button').filter({hasText:'Regulação'}).click()
+  await rg.getByRole('heading',{name:'Estado, mercado e falhas de mercado'}).waitFor()
+  await rg.getByRole('button',{name:'Continuar aula'}).click()
+  await rg.getByRole('button',{name:'Concluir aula'}).click()
+  await rg.getByRole('button',{name:'Resolver questões'}).click()
+  await rg.getByRole('button',{name:'Certo',exact:true}).click()
+  assert.match(await rg.locator('[role=status]').last().innerText(),/Acerto/)
+  assert.ok(await rg.evaluate(()=>cursoRG.valid(d.rg100)&&d.coverage83.rg1===true))
+  assert.deepEqual(errs,[])
+  await c.close()
+ }
+
  // Teclado, ampliação e retorno de foco na matriz.
  {
   await p.setViewportSize({width:320,height:900})
