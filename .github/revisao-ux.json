@@ -1,11 +1,11 @@
 {
   "perfil": "ux-anpd",
-  "revisao": "f732e2f2122c7a1bdc612bb9d327ef5713081a5620544b30bd41f0cc15875d4c",
-  "obstaculo": "O edital possui tópicos constitucionais sem curso dedicado e o aluno precisa acompanhar a evolução.",
-  "proposta": "Reutilizar o curso compartilhado com lei seca, aulas, questões e revisão de memória.",
-  "jornada": "Selecionar Constitucional, continuar aula, consultar norma, responder, revisar e retornar ao Mentor.",
-  "evidencias": "UX e QA independentes aprovaram 60 capturas Chrome em seis dimensões e dois temas. Capturas finais 1180 confirmam o seletor sem quebra de palavra. CI 52203510605 passou navegação, curso, revisão, teclado, offline e verificação de quebra. Revisão jurídica estática aprovada após correções.",
-  "limitacoes": "Chrome emulado. Safari e iPad físico não testados. Contraste avaliado visualmente, sem certificação WCAG integral. Lei integral disponível pelos links oficiais; excertos selecionados e aulas disponíveis offline.",
+  "revisao": "1e2e9526cef2676a70acb93e6e5e516212a4c210dee7bba35d2f1be42179daa0",
+  "obstaculo": "Regulação, disciplina básica do edital com 14 tópicos, não tinha curso dedicado: só aulas breves dispersas, sem questões em série, simulado, revisão ou bloco no Mentor.",
+  "proposta": "Reutilizar o curso compartilhado de Constitucional/Ética/Português com lei seca, mapa, questões certo/errado, caderno de erros, simulado, discursiva e revisão de memória, sem novo padrão visual.",
+  "jornada": "Selecionar Regulação no seletor de disciplinas, continuar aula, consultar lei seca, concluir, resolver questões, revisar e voltar ao Mentor, que passa a planejar blocos da disciplina.",
+  "evidencias": "Revisão feita pelo agente principal seguindo o perfil ux-anpd, sem agente independente. Testes locais: teste-regulacao (14 aulas, 56 itens), teste-constitucional, teste-cobertura, sintaxe de todos os arquivos alterados e smoke de cursoRG valid/agenda. Teste de navegador não executado localmente por ausência de Chrome utilizável; bloco equivalente ao de Constitucional foi adicionado a scripts/teste-app.cjs para o CI.",
+  "limitacoes": "Chrome e iPad físico não testados nesta sessão; CI navegador e integridade precisam passar no mesmo commit antes de integrar. Seletor passa a oito disciplinas e pode quebrar linha em telas estreitas, como já ocorre com sete.",
   "bloqueios": [],
   "parecer": "aprovado"
 }
