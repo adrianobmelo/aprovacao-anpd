@@ -19,4 +19,7 @@ jobs:
       - name: Conferir origem, versão, dados e cache
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
-        run: node scripts/validar.cjs
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          node scripts/validar.cjs
+          node scripts/validar-revisoes.cjs "$BASE_SHA" "$CANDIDATE_SHA"

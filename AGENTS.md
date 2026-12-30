@@ -75,6 +75,10 @@ O ux-anpd é a única instância de revisão visual: concentra jornada, padrão 
 2. Para a revisão final, peça ao ux-anpd, em instância distinta de quem implementou e sem editar o candidato, que compare capturas do Chrome da referência e das áreas alteradas. Use dados fictícios nos temas claro e escuro, em janela dividida (320 e 507 px) e nas dimensões de iPad (768 × 1024 e 820 × 1180, também em paisagem). Confira texto ampliado, foco e alvos de 44 × 44 px.
 3. Registre no PR, separadamente por etapa, os pareceres de jornada e componentes e o de comparação visual final, com evidências, SHAs e limitações. Sem capturas, declare a comparação pendente. Corrija regressões e repita a revisão afetada antes da integração. Identifique o navegador e diferencie emulação de teste físico.
 
+### Bloqueio automatizado de revisões UX, UI e QA Visual
+
+Em PRs que alteram interface, `Integridade ANPD` executa `scripts/validar-revisoes.cjs`. Exige `.github/revisoes-interface.json` vinculado aos SHAs base e candidato e ao fingerprint calculado da interface. O registro inclui pareceres separados de `ux-anpd`, `ui-anpd` e `qa-visual`, evidências, limitações, bloqueios vazios e revisores declarados distintos. Mudanças sem interface dispensam o registro. O gate valida consistência e presença, mas não autentica a identidade ou independência dos revisores. O coordenador confere no PR que cada instância realmente executou a função e revisou o candidato indicado. O status obrigatório já protegido continua sendo `integridade`.
+
 ### Protocolo de sessão
 
 1. Confirme a origem e o SHA da main, escopo, fluxo existente, lacuna, módulo responsável, riscos e critérios de aceitação. Abra branch da tarefa; nunca edite a main diretamente.
