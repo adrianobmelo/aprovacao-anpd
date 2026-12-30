@@ -101,8 +101,8 @@ assert.equal(weekly.due,false)
 assert.equal(weekly.sims[0].name,'LGPD')
 assert.deepEqual([weekly.sims[0].net,weekly.sims[0].blank,weekly.sims[0].highErrors],[7,1,1])
 
-// Versão e cache vigentes (10.8) nas três páginas.
+// Versão e cache vigentes (10.9) nas três páginas.
 for(const f of ['index.html','eca.html','digital.html'])
- assert.equal((fs.readFileSync(f,'utf8').match(/Versão 10\.8/g)||[]).length,2,f)
-assert.match(fs.readFileSync('sw.js','utf8'),/10\.8-lacunas-v1/)
+ assert.equal((fs.readFileSync(f,'utf8').match(/Versão 10\.9/g)||[]).length,2,f)
+assert.match(fs.readFileSync('sw.js','utf8'),/10\.9-oficiais219-v1/)
 console.log('Agentes 10.5 validados · ritual semanal, meta/mínimos, nota externa/espelho/reescrita, teto de revisão e data do auditor.')
