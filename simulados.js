@@ -91,7 +91,7 @@ const simuladoANPD=(()=>{
    (r.j?button('Anterior','edit(3,'+(r.j-1)+')'):'')+(r.j+1<r.ids.length?button('Avançar','edit(3,'+(r.j+1)+')',true):'')+
    '<p>✓ Respondido · B Branco · ★ Revisar</p><div>'+r.sheet81.map(([v,,f],j)=>button((j+1)+(v===null?'':v===2?' B':' ✓')+(f?' ★':''),'edit(3,'+j+')',j===r.j)).join('')+'</div>'+
    button('Finalizar simulado','finish()')+btn('Sair e manter o relógio','page(0)')+'</section>')
-  (typeof document!=='undefined'?document.querySelectorAll('.sim81 button.primary'):[]).forEach(b=>b.setAttribute('aria-pressed','true'))
+  ;(typeof document!=='undefined'?document.querySelectorAll('.sim81 button.primary'):[]).forEach(b=>b.setAttribute('aria-pressed','true'))
   clock()
  }
  function finish(){
