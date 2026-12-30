@@ -167,8 +167,8 @@ const oficiais106=(()=>{
  const norm=d=>alias[d]||d
  const counts=()=>Object.fromEntries(ordem.map(d=>[d,dados.filter(x=>x.disciplina===d).length]))
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
- const respostas=new Map(JSON.parse(localStorage.getItem('anpd-oficiais-sessao')||'[]'))
- const salvarSessao=()=>{try{localStorage.setItem('anpd-oficiais-sessao',JSON.stringify([...respostas]))}catch{}}
+ const respostas=new Map(JSON.parse((typeof localStorage!=='undefined'&&localStorage.getItem('anpd-oficiais-sessao'))||'[]'))
+ const salvarSessao=()=>{try{if(typeof localStorage!=='undefined')localStorage.setItem('anpd-oficiais-sessao',JSON.stringify([...respostas]))}catch{}}
  let filtro='all',busca='',voltar=null
  const gabNome=g=>g==='C'?'Certo':g==='E'?'Errado':'Alternativa '+g
  function feedback(x){
