@@ -277,7 +277,7 @@ const assert=require('node:assert/strict')
     assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.atalhos92 button')].every(el=>el.offsetHeight>=44)),'largura '+width)
    }
    assert.equal(await tab.locator('.unit84').count(),259)
-   assert.ok(await tab.evaluate(()=>document.querySelector('#mapa84').textContent.includes('259 unidades')&&[...document.querySelectorAll('.unit84')].some(b=>b.textContent.includes('11 · Enunciado'))&&[...document.querySelectorAll('.unit84')].some(b=>b.textContent.includes('2.7 · Participação'))),'mapa 259 com lg11 e ec2.7')
+   assert.ok(await tab.evaluate(()=>document.querySelector('#mapa84').textContent.includes('259 unidades')&&[...document.querySelectorAll('.unit84')].some(b=>b.textContent.includes('11. Enunciado ANPD 1/2023'))&&[...document.querySelectorAll('.unit84')].some(b=>b.textContent.includes('2.7 · Participação'))),'mapa 259 com lg11 e ec2.7')
    const audit93=await tab.evaluate(()=>{
     const ids=[...document.querySelectorAll('.breve93')].map(el=>el.dataset.topic)
     const before=JSON.stringify(d)
