@@ -306,3 +306,13 @@ main>.coverageEntry{order:5}
 .largeText main :is(#mentor p,#mentor li,.of106Card,.sim81 h1,.metrics small){font-size:1.2rem;line-height:1.65}
 .of106Card{content-visibility:auto;contain-intrinsic-size:auto 320px}
 @media(max-width:850px){.subjects{grid-template-columns:none}.system{font-size:12px}}
+
+/* 10.8 · Seletor rolável com indicativo: barra visível e dica textual.
+   Sem a dica, Regulação e Proteção de Dados (básica) ficavam fora da
+   faixa em telas estreitas sem sinal de que havia mais disciplinas. */
+.subjects{scrollbar-width:thin;scroll-snap-type:x proximity}
+.subjects::-webkit-scrollbar{display:block;height:6px}
+.subjects::-webkit-scrollbar-thumb{background:var(--edge);border-radius:3px}
+.subjects button{scroll-snap-align:start}
+.subjectsHint{display:none;margin:4px auto 0;width:min(1040px,94%);text-align:center;font-size:13px;color:var(--ink);opacity:.85}
+@media(max-width:1150px){.subjectsHint{display:block}}

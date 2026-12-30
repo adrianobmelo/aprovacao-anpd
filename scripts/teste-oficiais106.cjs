@@ -1,4 +1,5 @@
-// 10.6 · 157 itens oficiais Cebraspe comentados, sem enunciado copiado e
+// 10.8 · 163 itens oficiais Cebraspe comentados (157 + 6 de Proteção de
+// dados básica; ECA Digital com lacuna registrada, 0 oficiais), sem enunciado copiado e
 // sem gravação no histórico/coordenador (consulta em memória).
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
@@ -6,13 +7,24 @@ const path=require('node:path')
 const root=path.join(__dirname,'..')
 const oficiais=require('../oficiais106.js')
 const dados=oficiais.dados
-assert.equal(dados.length,157)
+assert.equal(dados.length,163)
 assert.deepEqual(oficiais.counts(),{
- 'Português':25,'Ética pública':24,'Direito Constitucional':25,
- 'Direito Administrativo':25,'Regulação':25,'LGPD':18,'Direito Digital':15
+ 'Português':25,'Ética pública':24,'Regulação':25,'Direito Administrativo':25,
+ 'Proteção de dados básica':6,'Direito Constitucional':25,'LGPD':18,
+ 'ECA Digital':0,'Direito Digital':15
 })
-assert.equal(new Set(dados.map(x=>x.id)).size,157)
-assert.equal(new Set(dados.map(x=>[x.disciplina,x.fonte,x.item].join('|'))).size,157,'item duplicado no acervo oficial')
+// Lacuna ECA: filtro conhecido com 0, sem cair para o total nem rotular autoral
+assert.ok(oficiais.entry('ECA Digital').includes("oficiais106.open('ECA Digital')")&&oficiais.entry('ECA Digital').includes('lacuna'))
+assert.ok(oficiais.entry('Proteção de Dados').includes('Proteção de dados básica (6)'))
+assert.equal(oficiais.norm('Proteção de Dados (básica)'),'Proteção de dados básica')
+// Os 6 novos: fonte+item conferidos em caderno/gabarito, gabarito C, sem duplicar LGPD específica
+for(const [fonte,item] of [['FUB/UnB','30'],['PF · cargos','50'],['Telebras 2025 · Cargo 8','82'],['Funpresp-Exe 2024 · Cargo 4','86'],['ANM 2024 · Conhecimentos','35'],['ICMBio 2024 · Cargo 2','35']]){
+ const x=dados.find(y=>y.fonte.includes(fonte)&&y.item===item)
+ assert.ok(x&&x.disciplina==='Proteção de dados básica'&&x.gabarito==='C',fonte+' '+item)
+}
+assert.equal(new Set(dados.map(x=>x.id)).size,163)
+assert.equal(new Set(dados.map(x=>[x.disciplina,x.fonte,x.item].join('|'))).size,163,'item duplicado no acervo oficial')
+assert.equal(new Set(dados.map(x=>[x.fonte,x.item].join('|'))).size,163,'mesmo item oficial em duas disciplinas')
 for(const x of dados){
  for(const k of ['disciplina','subitem','tema','comentario','armadilha','fonte','data','item','gabarito','urlProva','urlGabarito'])
   assert.ok(typeof x[k]==='string'&&x[k].trim(),x.id+' campo vazio: '+k)
@@ -38,17 +50,22 @@ assert.ok(!/anpd-1|coordenadorANPD|\bsave\s*\(/.test(fonte)&&fonte.includes('anp
 // Versão, cache e entradas por disciplina
 for(const pagina of ['index.html','eca.html','digital.html']){
  const html=fs.readFileSync(path.join(root,pagina),'utf8')
- assert.ok(html.includes('Preparando Versão 10.7'),pagina+' marcador inicial')
- assert.ok(html.includes('Versão 10.7 · Instalação no iPad'),pagina+' marcador do rodapé')
+ assert.ok(html.includes('Preparando Versão 10.8'),pagina+' marcador inicial')
+ assert.ok(html.includes('Versão 10.8 · Instalação no iPad'),pagina+' marcador do rodapé')
+ assert.ok(html.includes('Proteção de Dados (básica)</button>')&&html.includes('subjectsHint'),pagina+' seletor com rótulo básica e indicativo de rolagem')
  assert.ok(html.includes('<script src="./oficiais106.js"></script>'),pagina+' script oficiais106')
  assert.ok(html.includes('data-of106-entry')&&html.includes('oficiais106.open('),pagina+' entrada na tela inicial')
 }
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8')
-assert.ok(sw.includes("'10.7-")&&sw.includes("'oficiais106.js'"),'cache 10.7 com oficiais106.js offline')
+assert.ok(sw.includes("'10.8-")&&sw.includes("'oficiais106.js'"),'cache 10.8 com oficiais106.js offline')
+// Home do ECA filtra ECA Digital (lacuna), não abre o acervo inteiro
+const eca=fs.readFileSync(path.join(root,'eca.html'),'utf8')
+assert.ok(eca.includes("oficiais106.open('ECA Digital')")&&eca.includes('lacuna: sem item oficial ainda')&&!eca.includes('157 comentados'),'home ECA filtrada com lacuna')
+assert.ok(fonte.includes('id="of106Reset"')&&fonte.includes('Lacuna registrada'),'oficiais: botão limpar e aviso de lacuna ECA')
 assert.ok(fs.readFileSync(path.join(root,'portugues.js'),'utf8').includes('oficiais106.open(name'),'entrada nos cursos PT/Ética/CF/Regulação')
 assert.ok(fs.readFileSync(path.join(root,'curso-adm.js'),'utf8').includes("oficiais106.open('Direito Administrativo'"),'entrada em Administrativo')
 assert.ok(fs.readFileSync(path.join(root,'cebraspe.js'),'utf8').includes('oficiais106.entry('),'entrada no treino Cebraspe')
 const cobertura=fs.readFileSync(path.join(root,'cobertura-dados.js'),'utf8')
-for(const trecho of ['25 itens oficiais Cebraspe comentados','24 itens oficiais Cebraspe comentados','18 itens oficiais Cebraspe comentados','15 itens oficiais Cebraspe comentados novos'])
+for(const trecho of ['25 itens oficiais Cebraspe comentados','24 itens oficiais Cebraspe comentados','18 itens oficiais Cebraspe comentados','15 itens oficiais Cebraspe comentados novos','6 itens oficiais Cebraspe comentados de Proteção de dados básica','lacuna registrada — nenhum item oficial Cebraspe de ECA Digital'])
  assert.ok(cobertura.includes(trecho),'matriz sem: '+trecho)
-console.log('Oficiais 10.6 validados: 157 itens, URLs de caderno corrigidas, sem gravação no histórico.')
+console.log('Oficiais 10.8 validados: 163 itens (6 de Proteção básica), ECA Digital com lacuna registrada, sem gravação no histórico.')

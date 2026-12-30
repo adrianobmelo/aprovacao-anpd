@@ -352,7 +352,7 @@ const coberturaDados = [
     ],
     "evidence": "protecao-dados.js",
     "observed": "Curso de Proteção de dados básica localizado",
-    "gap": "32 subitens com aula na 10.2; conferir vigência dos decretos de 2026 e ampliar questões oficiais"
+    "gap": "10.8: 32 subitens com aula e 6 itens oficiais Cebraspe comentados de Proteção de dados básica (oficiais106.js); conferir vigência dos decretos de 2026"
   },
   {
     "name": "Constitucional",
@@ -737,7 +737,7 @@ const coberturaDados = [
     ],
     "evidence": "eca.html",
     "observed": "Curso de ECA Digital localizado",
-    "gap": "10.4: 19 aulas, 95 artigos e 134 itens (1 por artigo mais segundo item nos 39 artigos densos); artigos curtos seguem com 1 item por não comportarem segundo item sem repetição; conferir decreto e ampliar questões oficiais"
+    "gap": "10.8: 19 aulas, 95 artigos e 134 itens autorais; lacuna registrada — nenhum item oficial Cebraspe de ECA Digital (Lei 15.211/2025) localizado em caderno aplicado até 29/12/2026, por isso o filtro de oficiais mostra 0 sem rotular autoral como oficial; conferir decreto"
   },
   {
     "name": "Direito Digital",
