@@ -167,7 +167,7 @@ const oficiais106=(()=>{
  const norm=d=>alias[d]||d
  const counts=()=>Object.fromEntries(ordem.map(d=>[d,dados.filter(x=>x.disciplina===d).length]))
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
- const respostas=new Map(JSON.parse((typeof localStorage!=='undefined'&&localStorage.getItem('anpd-oficiais-sessao'))||'[]'))
+ const respostas=new Map((()=>{try{const v=JSON.parse((typeof localStorage!=='undefined'&&localStorage.getItem('anpd-oficiais-sessao'))||'[]');return Array.isArray(v)?v.filter(e=>Array.isArray(e)&&dados.some(x=>x.id===e[0])):[]}catch{return[]}})())
  const salvarSessao=()=>{try{if(typeof localStorage!=='undefined')localStorage.setItem('anpd-oficiais-sessao',JSON.stringify([...respostas]))}catch{}}
  let filtro='all',busca='',voltar=null
  const gabNome=g=>g==='C'?'Certo':g==='E'?'Errado':'Alternativa '+g
@@ -195,7 +195,7 @@ const oficiais106=(()=>{
  }
  function placar(){
   const resp=[...respostas.values()].filter(r=>r.escolha!==null)
-  const acertos=resp.filter(r=>r.escolha===dados.find(x=>x.id===r.id).gabarito).length
+  const acertos=resp.filter(r=>r.escolha===dados.find(x=>x.id===r.id)?.gabarito).length
   return resp.length?(' · Sessão salva neste aparelho: '+acertos+' acerto(s) em '+resp.length+' respondido(s)'):''
  }
  function renderLista(root){
@@ -219,6 +219,7 @@ const oficiais106=(()=>{
   const filter=root.querySelector('#of106Filter'),query=root.querySelector('#of106Query')
   filter.addEventListener('change',()=>{filtro=filter.value;renderLista(root)})
   query.addEventListener('input',()=>{busca=query.value;renderLista(root)})
+  root.querySelector('#of106Reset').addEventListener('click',()=>{if(confirm('Limpar as respostas dos itens oficiais e refazer?')){respostas.clear();salvarSessao();renderLista(root)}})
   root.querySelector('#of106Back').addEventListener('click',()=>{
    if(voltar)return voltar()
    page(0);document.querySelector('[data-of106-entry]')?.focus()
