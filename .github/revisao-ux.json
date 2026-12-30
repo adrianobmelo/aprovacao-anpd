@@ -1,6 +1,6 @@
 {
   "perfil": "ux-anpd",
-  "revisao": "ca00132e1cf5302e9e307594faf1a314193fc260d9d4e9b8008663bb4bc13bd1",
+  "revisao": "7681a8b57dd1f320970e08894faaa0964d4a950476975b71b414cf53e4afc3c2",
   "obstaculo": "Home com quatro começos concorrentes e grade de disciplinas em várias linhas empurrando o estudo; confiança obrigatória com select e alert a cada item; simulado saltando ao topo a cada resposta; sessão dos itens oficiais apagada ao fechar; ECA e Digital sem Constitucional, Regulação e Proteção na grade; foco perdido a cada troca de tela e A+ sem alcançar mentor, oficiais e simulado.",
   "proposta": "Auditoria prévia por instância separada seguindo o perfil ux-anpd. Implementação mínima reutilizando componentes: disciplinas em linha única rolável e mesma grade de nove nas três páginas; Mentor primeiro na home e entradas de matriz/oficiais depois do plano; hero mais compacto; confiança opcional com padrão sem alert; simulado preservando rolagem e aria-pressed; sessão dos oficiais persistida neste aparelho sem tocar histórico ou saldo; foco no título a cada tela; A+ ampliado; ações da leitura fixas embaixo; cartões oficiais com content-visibility. Versão 10.7 e cache novo.",
   "jornada": "Abrir e ver o próximo bloco do Mentor primeiro; trocar de disciplina numa linha; responder item sem diálogo de confiança; responder simulado sem perder posição; fechar e reabrir mantendo respostas dos oficiais.",
