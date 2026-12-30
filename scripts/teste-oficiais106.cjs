@@ -60,11 +60,16 @@ const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8')
 assert.ok(sw.includes("'10.8-")&&sw.includes("'oficiais106.js'"),'cache 10.8 com oficiais106.js offline')
 // Home do ECA filtra ECA Digital (lacuna), não abre o acervo inteiro
 const eca=fs.readFileSync(path.join(root,'eca.html'),'utf8')
-assert.ok(eca.includes("oficiais106.open('ECA Digital')")&&eca.includes('lacuna: sem item oficial ainda')&&!eca.includes('157 comentados'),'home ECA filtrada com lacuna')
+assert.ok(eca.includes("oficiais106.open(\\'ECA Digital\\')")&&eca.includes('lacuna: sem item oficial ainda')&&!eca.includes('157 comentados'),'home ECA filtrada com lacuna')
 assert.ok(fonte.includes('id="of106Reset"')&&fonte.includes('Lacuna registrada'),'oficiais: botão limpar e aviso de lacuna ECA')
 assert.ok(fs.readFileSync(path.join(root,'portugues.js'),'utf8').includes('oficiais106.open(name'),'entrada nos cursos PT/Ética/CF/Regulação')
 assert.ok(fs.readFileSync(path.join(root,'curso-adm.js'),'utf8').includes("oficiais106.open('Direito Administrativo'"),'entrada em Administrativo')
 assert.ok(fs.readFileSync(path.join(root,'cebraspe.js'),'utf8').includes('oficiais106.entry('),'entrada no treino Cebraspe')
+const vm=require('node:vm')
+for(const pagina of ['index.html','eca.html','digital.html']){
+ const html=fs.readFileSync(path.join(root,pagina),'utf8')
+ for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1],{filename:pagina})
+}
 const cobertura=fs.readFileSync(path.join(root,'cobertura-dados.js'),'utf8')
 for(const trecho of ['25 itens oficiais Cebraspe comentados','24 itens oficiais Cebraspe comentados','18 itens oficiais Cebraspe comentados','15 itens oficiais Cebraspe comentados novos','6 itens oficiais Cebraspe comentados de Proteção de dados básica','lacuna registrada — nenhum item oficial Cebraspe de ECA Digital'])
  assert.ok(cobertura.includes(trecho),'matriz sem: '+trecho)
