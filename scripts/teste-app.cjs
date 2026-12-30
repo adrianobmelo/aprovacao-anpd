@@ -196,8 +196,8 @@ const assert=require('node:assert/strict')
    assert.equal(await tab.evaluate(()=>JSON.parse(localStorage.getItem(copia810.undo)).data[key].history.length),4)
    async function auditUX(){
     await tab.emulateMedia({reducedMotion:'reduce'})
-    const labels=['LGPD','ECA Digital','Direito Digital','Direito Administrativo','Português','Ética Pública']
-    assert.deepEqual(await tab.locator('.subjects button').allTextContents(),tab.url().includes('eca.html')||tab.url().includes('digital.html')?labels:labels.concat('Direito Constitucional','Regulação','Proteção de Dados'))
+    const labels=['LGPD','ECA Digital','Direito Digital','Direito Administrativo','Português','Ética Pública','Direito Constitucional','Regulação','Proteção de Dados']
+    assert.deepEqual(await tab.locator('.subjects button').allTextContents(),labels)
     assert.equal(await tab.locator('.subjects [aria-current]').count(),1)
     for(const night of [false,true]){
      await tab.evaluate(n=>{document.documentElement.classList.toggle('night',n);document.documentElement.classList.toggle('largeText',n)},night)
@@ -206,10 +206,21 @@ const assert=require('node:assert/strict')
       const problems=await tab.evaluate(()=>{
        const issues=[]
        if(document.documentElement.scrollWidth>innerWidth)issues.push('rolagem horizontal')
-       for(const b of document.querySelectorAll('.subjects button,#sobreBtn')){
+       // 10.7: disciplinas em linha única rolável. O contêiner fica na tela e
+       // cada botão precisa ser alcançável rolando a grade, sem corte de texto.
+       const subjects=document.querySelector('.subjects'),srect=subjects.getBoundingClientRect()
+       if(srect.left<0||srect.right>innerWidth+1)issues.push('grade de disciplinas fora da tela')
+       if(subjects.scrollWidth>subjects.clientWidth+1&&!['auto','scroll'].includes(getComputedStyle(subjects).overflowX))issues.push('grade de disciplinas sem rolagem')
+       for(const b of subjects.querySelectorAll('button')){
         const rect=b.getBoundingClientRect()
-        if(rect.width<44||rect.height<44||b.scrollWidth>b.clientWidth+1||rect.right>innerWidth+1||rect.left<0)issues.push(b.textContent)
+        if(rect.width<44||rect.height<44||b.scrollWidth>b.clientWidth+1)issues.push(b.textContent)
+        subjects.scrollLeft=b.offsetLeft-subjects.offsetLeft
+        const seen=b.getBoundingClientRect()
+        if(seen.right<=srect.left||seen.left>=srect.right)issues.push(b.textContent+' inalcançável')
        }
+       subjects.scrollLeft=0
+       const sobre=document.querySelector('#sobreBtn'),rect=sobre.getBoundingClientRect()
+       if(rect.width<44||rect.height<44||sobre.scrollWidth>sobre.clientWidth+1||rect.right>innerWidth+1||rect.left<0)issues.push(sobre.textContent)
        return issues
       })
       assert.deepEqual(problems,[],tab.url()+' · '+width+' · escuro='+night)
@@ -371,7 +382,7 @@ const assert=require('node:assert/strict')
    for(const [width,height] of [[320,900],[507,1024],[768,1024],[1024,768],[820,1180],[1180,820]]){
      await p.setViewportSize({width,height})
      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflow '+width)
-     assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.subjects button')].every(b=>b.offsetHeight>=44)&&getComputedStyle(document.querySelector('.subjects')).display==='grid'),name+' css')
+     assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.subjects button')].every(b=>b.offsetHeight>=44&&b.offsetWidth>=44)&&getComputedStyle(document.querySelector('.subjects')).display==='flex'&&['auto','scroll'].includes(getComputedStyle(document.querySelector('.subjects')).overflowX)),name+' css')
    }
    await p.setViewportSize({width:820,height:1180})
  }
@@ -546,13 +557,24 @@ const assert=require('node:assert/strict')
        styles[selector]=signature
       }
       if(!find(hero+' .line i')?.style.width)issues.push('progresso sem valor')
+      // 10.7: disciplinas em linha única rolável; fora da viewport só é corte
+      // se o botão não for alcançável rolando a grade.
+      const subjects=find('.subjects'),srect=subjects.getBoundingClientRect()
+      if(srect.left<-.5||srect.right>innerWidth+.5)issues.push('corte: grade de disciplinas')
+      if(subjects.scrollWidth>subjects.clientWidth+1&&!['auto','scroll'].includes(getComputedStyle(subjects).overflowX))issues.push('grade de disciplinas sem rolagem')
       for(const el of document.querySelectorAll('header nav button,.subjects button,.courseShell button,.courseShell h1,.courseShell h2,.courseShell .progress')){
        if(!el.getClientRects().length)continue
        const r=el.getBoundingClientRect()
        if(el.matches('button'))minTarget=Math.min(minTarget,r.height,r.width)
        if(el.matches('button')&&(r.height<44||r.width<44))issues.push('alvo pequeno: '+el.innerText)
-       if(r.left<-.5||r.right>innerWidth+.5||el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1)issues.push('corte: '+el.innerText)
+       if(el.closest('.subjects')){
+        if(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1)issues.push('corte: '+el.innerText)
+        subjects.scrollLeft=el.offsetLeft-subjects.offsetLeft
+        const seen=el.getBoundingClientRect()
+        if(seen.right<=srect.left||seen.left>=srect.right)issues.push('inalcançável: '+el.innerText)
+       }else if(r.left<-.5||r.right>innerWidth+.5||el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1)issues.push('corte: '+el.innerText)
       }
+      subjects.scrollLeft=0
       return {issues,styles,metrics:[labels.join('|'),Math.round(find(hero)?.getBoundingClientRect().width||0),Math.round(find(card)?.getBoundingClientRect().width||0),Math.floor(minTarget),doc.scrollWidth-innerWidth]}
      },{dark,label})
      await capture()
