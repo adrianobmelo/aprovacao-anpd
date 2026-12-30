@@ -96,7 +96,7 @@ const coberturaDados = [
     ],
     "evidence": "etica-dados.js",
     "observed": "Curso de Ética ampliado localizado",
-    "gap": "10.6: 7 aulas, 50 itens autorais e 24 itens oficiais Cebraspe comentados (oficiais106.js); conferir fontes e acórdãos"
+    "gap": "10.9: 7 aulas, 50 itens autorais e 29 itens oficiais Cebraspe comentados (oficiais106.js); conferir fontes e acórdãos"
   },
   {
     "name": "Regulação",
@@ -281,7 +281,7 @@ const coberturaDados = [
     ],
     "evidence": "administrativo95.js",
     "observed": "Curso de Administrativo localizado",
-    "gap": "10.6: 23 aulas básicas e 69 itens autorais; 25 itens oficiais Cebraspe de Direito Administrativo comentados (oficiais106.js), comuns ao básico e ao específico"
+    "gap": "10.9: 23 aulas básicas e 69 itens autorais; 33 itens oficiais Cebraspe de Direito Administrativo comentados (oficiais106.js), comuns ao básico e ao específico"
   },
   {
     "name": "Proteção de dados básica",
@@ -352,7 +352,7 @@ const coberturaDados = [
     ],
     "evidence": "protecao-dados.js",
     "observed": "Curso de Proteção de dados básica localizado",
-    "gap": "10.8: 32 subitens com aula e 6 itens oficiais Cebraspe comentados de Proteção de dados básica (oficiais106.js); conferir vigência dos decretos de 2026"
+    "gap": "10.9: 32 subitens com aula e 20 itens oficiais Cebraspe comentados de Proteção de dados básica (oficiais106.js); conferir vigência dos decretos de 2026"
   },
   {
     "name": "Constitucional",
@@ -427,7 +427,7 @@ const coberturaDados = [
     ],
     "evidence": "aulas93.js",
     "observed": "Referências constitucionais dispersas",
-    "gap": "10.6: 28 aulas, 116 itens autorais e 25 itens oficiais Cebraspe comentados (oficiais106.js); conferir precedentes"
+    "gap": "10.9: 28 aulas, 116 itens autorais e 37 itens oficiais Cebraspe comentados (oficiais106.js); conferir precedentes"
   },
   {
     "name": "Administrativo específico",
@@ -521,7 +521,7 @@ const coberturaDados = [
     ],
     "evidence": "administrativo95.js",
     "observed": "Curso de Administrativo localizado",
-    "gap": "10.6: 41 aulas e 127 itens autorais; 25 itens oficiais Cebraspe de Direito Administrativo comentados (oficiais106.js), comuns ao básico e ao específico"
+    "gap": "10.9: 41 aulas e 127 itens autorais; 33 itens oficiais Cebraspe de Direito Administrativo comentados (oficiais106.js), comuns ao básico e ao específico"
   },
   {
     "name": "LGPD",
@@ -639,7 +639,7 @@ const coberturaDados = [
     ],
     "evidence": "index.html / auditor-juridico.js",
     "observed": "Biblioteca LGPD e auditor localizados",
-    "gap": "10.6: 13 aulas e 73 artigos, reforço de 47 itens e 18 itens oficiais Cebraspe comentados (oficiais106.js); conferir resoluções"
+    "gap": "10.9: 13 aulas e 73 artigos, reforço de 47 itens e 25 itens oficiais Cebraspe comentados (oficiais106.js); conferir resoluções"
   },
   {
     "name": "ECA Digital",
@@ -798,7 +798,7 @@ const coberturaDados = [
     ],
     "evidence": "digital.html",
     "observed": "Curso de Direito Digital localizado",
-    "gap": "10.6: 24 aulas, 93 artigos, 123 itens autorais, 35 oficiais anteriores e 15 itens oficiais Cebraspe comentados novos (oficiais106.js); conferir precedentes"
+    "gap": "10.9: 24 aulas, 93 artigos, 123 itens autorais, 35 oficiais anteriores e 25 itens oficiais Cebraspe comentados (oficiais106.js); conferir precedentes"
   }
 ];
 if(typeof module!=='undefined'&&module.exports) module.exports=coberturaDados;
