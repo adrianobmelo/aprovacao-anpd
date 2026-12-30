@@ -32,9 +32,9 @@ assert.ok(porFonteItem('Funpresp-Exe 2024 · Cargo 6','96').urlProva.includes('/
 // Dois itens de múltipla escolha (gabarito A) e Regulação normalizada C/E
 assert.equal(dados.filter(x=>x.gabarito==='A').length,2)
 assert.ok(dados.filter(x=>x.disciplina==='Regulação').every(x=>['C','E'].includes(x.gabarito)))
-// Sem gravação paralela: o módulo não usa localStorage, save() nem coordenador
+// Sem gravação paralela no histórico: só a sessão própria dos oficiais, nunca anpd-1, save() ou coordenador
 const fonte=fs.readFileSync(path.join(root,'oficiais106.js'),'utf8')
-assert.ok(!/localStorage|coordenadorANPD|\bsave\s*\(/.test(fonte),'oficiais106 não deve gravar progresso')
+assert.ok(!/anpd-1|coordenadorANPD|\bsave\s*\(/.test(fonte)&&fonte.includes('anpd-oficiais-sessao'),'oficiais106 só grava a própria sessão')
 // Versão, cache e entradas por disciplina
 for(const pagina of ['index.html','eca.html','digital.html']){
  const html=fs.readFileSync(path.join(root,pagina),'utf8')
