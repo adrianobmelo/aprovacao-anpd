@@ -296,7 +296,7 @@ h1,h2,h3{line-height:1.3}
 /* 10.7 · Jornada: uma entrada, menos rolagem */
 .subjects{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .subjects::-webkit-scrollbar{display:none}
-.subjects button{flex:1 0 auto;min-height:52px;padding-inline:14px}
+.subjects button{flex:1 0 auto;min-width:44px;min-height:52px;padding-inline:14px}
 main{display:flex;flex-direction:column}
 main>#mentor{order:-2}
 main>.coverageEntry{order:5}

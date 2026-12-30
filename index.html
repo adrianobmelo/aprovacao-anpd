@@ -386,7 +386,7 @@ function practice6(mode){
 function stats6(){
  let groups=new Map()
  for(const [id,v,c] of d.attempts6||[]){
- let name=(id<firstMixed?'LGPD':id<firstMixed+mixed.length?guides[mixed[id-firstMixed][0]][0]:'LGPD · reforço')+' · '+c
+ let name=(id<firstMixed?'LGPD':id<firstMixed+mixed.length?guides[mixed[id-firstMixed][0]][0]:'LGPD · reforço')+' · '+(c??'sem informar')
  if(!groups.has(name))groups.set(name,[0,0,0])
  groups.get(name)[1-v]++}
  return groups.size?'<div class=tbl><table><tr><th>Assunto · nível</th><th>Acertos</th><th>Brancos</th><th>Erros</th><th>Saldo</th><th>Precisão</th></tr>'+[...groups].map(([k,[a,b,e]])=>'<tr>'+[k,a,b,e,a-e,a+e?Math.round(100*a/(a+e))+'%':'—'].map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>Responda um item autoral para começar. Seu histórico anterior continua em Questões.</p>'
@@ -441,7 +441,7 @@ function strategy6(){
 function archive6(){const q=$('#old6').value.trim();if(q){(d.archive6??=[]).unshift([q,$('#key60').value,$('#key61').value]);save();strategy6()}}
 function valid6(x){
  const list=(v,f)=>v===undefined||Array.isArray(v)&&v.every(f)
- return list(x.attempts6,([id,v,c,t])=>Number.isInteger(id)&&bank[id]&&[-1,0,1].includes(v)&&[0,1,2,3].includes(c)&&Number.isFinite(t))&&list(x.sims6,a=>score6(a.x))&&list(x.archive6,a=>Array.isArray(a)&&a.length===3&&a.every(v=>typeof v==='string'))&&(!x.last6||score6(x.last6))&&['writing6','focus6'].every(k=>x[k]===undefined||x[k]&&typeof x[k]==='object'&&Object.values(x[k]).every(v=>typeof v===(k==='writing6'?'string':'boolean')))
+ return list(x.attempts6,([id,v,c,t])=>Number.isInteger(id)&&bank[id]&&[-1,0,1].includes(v)&&[null,0,1,2,3].includes(c)&&Number.isFinite(t))&&list(x.sims6,a=>score6(a.x))&&list(x.archive6,a=>Array.isArray(a)&&a.length===3&&a.every(v=>typeof v==='string'))&&(!x.last6||score6(x.last6))&&['writing6','focus6'].every(k=>x[k]===undefined||x[k]&&typeof x[k]==='object'&&Object.values(x[k]).every(v=>typeof v===(k==='writing6'?'string':'boolean')))
 }
 
 page(0)

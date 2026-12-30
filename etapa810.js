@@ -51,7 +51,7 @@ const copia810=(()=>{
   if((v.subject||'lgpd')!==['lgpd','eca','digital'][i]||!obj(v.done)||!Number.isFinite(v.hours)||
    !Array.isArray(v.history)||!v.history.every(x=>[-1,0,1].includes(x))||!Array.isArray(v.errors)||!v.errors.every(validIndex)||
    !Array.isArray(v.review)||!v.review.every(r=>obj(r)&&validLesson(r.id)))throw Error(names[i]+' incompatível')
-  if(v.attempts6!==undefined&&(!Array.isArray(v.attempts6)||!v.attempts6.every(t=>Array.isArray(t)&&validIndex(t[0])&&[-1,0,1].includes(t[1])&&[0,1,2,3].includes(t[2])&&date(t[3]))))
+  if(v.attempts6!==undefined&&(!Array.isArray(v.attempts6)||!v.attempts6.every(t=>Array.isArray(t)&&validIndex(t[0])&&[-1,0,1].includes(t[1])&&[null,0,1,2,3].includes(t[2])&&date(t[3]))))
    throw Error('Histórico incompatível')
   for(const field of ['coverage83','parts84'])if(v[field]!==undefined&&(!obj(v[field])||!Object.values(v[field]).every(x=>typeof x==='boolean')))throw Error(field)
   if(v.memory78!==undefined&&(!obj(v.memory78)||!Object.values(v.memory78).every(c=>obj(c)&&date(c.due)&&
