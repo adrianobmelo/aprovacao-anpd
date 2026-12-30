@@ -78,7 +78,7 @@ const simuladoANPD=(()=>{
   }))render()
  }
  function render(){
-  window.__keepScroll=!!document.querySelector('.sim81')
+  globalThis.__keepScroll=!!document.querySelector('.sim81')
   const r=d.run
   if(!r?.sheet81)return
   if(Date.now()>=r.end81)return finish()
