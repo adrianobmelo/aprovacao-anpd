@@ -175,12 +175,12 @@ const assert=require('node:assert/strict')
    await tab.evaluate(()=>{d.history=[1,1,-1,0];save()})
    await tab.reload()
    const panel=tab.locator('#edital83')
-   assert.equal(await panel.locator('input').count(),83)
+   assert.equal(await panel.locator('input').count(),84) // 83 + lg11 Enunciado 1/2023 (10.8)
    await panel.locator('[data-code=lg] summary').click()
    assert.match(await panel.locator('[data-code=lg] p').innerText(),/Saldo 1 em 4/)
    await panel.locator('[data-item=lg1]').check()
    await panel.locator('[data-filter=Pendentes]').click()
-   assert.equal(await panel.locator('input').count(),82)
+   assert.equal(await panel.locator('input').count(),83)
    await tab.reload()
    assert.ok(await panel.locator('[data-item=lg1]').isChecked())
    assert.deepEqual(await tab.evaluate(()=>d.history),[1,1,-1,0])
@@ -196,9 +196,11 @@ const assert=require('node:assert/strict')
    assert.equal(await tab.evaluate(()=>JSON.parse(localStorage.getItem(copia810.undo)).data[key].history.length),4)
    async function auditUX(){
     await tab.emulateMedia({reducedMotion:'reduce'})
-    const labels=['LGPD','ECA Digital','Direito Digital','Direito Administrativo','Português','Ética Pública','Direito Constitucional','Regulação','Proteção de Dados']
+    const labels=['LGPD','ECA Digital','Direito Digital','Direito Administrativo','Português','Ética Pública','Direito Constitucional','Regulação','Proteção de Dados (básica)']
     assert.deepEqual(await tab.locator('.subjects button').allTextContents(),labels)
     assert.equal(await tab.locator('.subjects [aria-current]').count(),1)
+    await tab.setViewportSize({width:768,height:1024})
+    assert.ok(await tab.locator('.subjectsHint').isVisible(),'indicativo de rolagem do seletor em 768px')
     for(const night of [false,true]){
      await tab.evaluate(n=>{document.documentElement.classList.toggle('night',n);document.documentElement.classList.toggle('largeText',n)},night)
      for(const [width,height] of [[320,900],[507,1024],[768,1024],[1024,768],[820,1180],[1180,820]]){
@@ -274,7 +276,8 @@ const assert=require('node:assert/strict')
     await tab.setViewportSize({width,height:950})
     assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.atalhos92 button')].every(el=>el.offsetHeight>=44)),'largura '+width)
    }
-   assert.equal(await tab.locator('.unit84').count(),257)
+   assert.equal(await tab.locator('.unit84').count(),259)
+   assert.ok(await tab.evaluate(()=>document.querySelector('#mapa84').textContent.includes('259 unidades')&&[...document.querySelectorAll('.unit84')].some(b=>b.textContent.includes('11. Enunciado ANPD 1/2023'))&&[...document.querySelectorAll('.unit84')].some(b=>b.textContent.includes('2.7 · Participação'))),'mapa 259 com lg11 e ec2.7')
    const audit93=await tab.evaluate(()=>{
     const ids=[...document.querySelectorAll('.breve93')].map(el=>el.dataset.topic)
     const before=JSON.stringify(d)

@@ -71,7 +71,7 @@ const syllabus83=[
  ['pb','Proteção e plataformas','Direitos fundamentais|LGPD|Proteção de menores|Marco Civil e plataformas|ANPD e regimento'],
  ['cf','Constitucional','Ciclos constitucionais|Classificações|Poder constituinte|Controle de constitucionalidade|Interpretação|Direitos fundamentais|Administração pública|Finanças e ordem econômica'],
  ['ae','Direito Administrativo específico','Atos administrativos|Controle e responsabilização|Agentes públicos|Regime jurídico|Agências|Processo administrativo|Poderes e deveres|Fiscalização e processo sancionador|Dosimetria'],
- ['lg','Proteção de dados','Fundamentos e alcance|Bases legais|Direitos dos titulares|Agentes e responsabilidade|Governança e segurança|Transferências internacionais|Poder público|Fiscalização e sanções|Incidentes|Dados de crianças e adolescentes',0],
+ ['lg','Proteção de dados','Fundamentos e alcance|Bases legais|Direitos dos titulares|Agentes e responsabilidade|Governança e segurança|Transferências internacionais|Poder público|Fiscalização e sanções|Incidentes|Dados de crianças e adolescentes|Enunciado ANPD 1/2023',0],
  ['ec','ECA Digital','Histórico|Fundamentos e proteção integral|Desenvolvimento e riscos|Medidas de proteção|Aferição de idade|Supervisão parental|Publicidade|Design persuasivo|Violências digitais|Inteligência artificial',1],
  ['dd','Direito Digital','Sociedade da informação|Marco Civil|Decretos 12.975 e 12.976|Civil e consumidor|Processo eletrônico|Inteligência artificial',2]
 ].map(([code,title,list,subject],i)=>({code,title,subject,block:i<5?'Básicos':'Específicos',items:list.split('|').map((name,j)=>({id:code+(j+1),text:(j+1)+'. '+name}))}))

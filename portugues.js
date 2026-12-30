@@ -313,7 +313,7 @@ function criarCurso(aulas,fieldName,subject,name,heading){
   button(b,'Caderno de erros ('+pending().length+')',()=>open('errors'))
   if(!x.running)button(b,'Simulado',exam)
   if(subject===4)button(b,'Provas oficiais',window.provasPT)
-  if(typeof oficiais106!=='undefined'&&oficiais106.counts()[name==='Ética Pública'?'Ética pública':name])button(b,'Itens oficiais Cebraspe comentados',()=>oficiais106.open(name,()=>open()))
+  if(typeof oficiais106!=='undefined'&&oficiais106.counts()[oficiais106.norm(name)])button(b,'Itens oficiais Cebraspe comentados ('+oficiais106.counts()[oficiais106.norm(name)]+')',()=>oficiais106.open(name,()=>open()))
   button(v,'Voltar ao início',()=>window.sairPT())
  }
  return {open,agenda,valid,officialScreen:()=>screen('CNMP 2023 · Cebraspe',3),

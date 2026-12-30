@@ -41,7 +41,7 @@ Consulte este catálogo e os perfis em .github/agents. Registre no PR o fluxo j�
 | mentor.js | Plano diário, orçamento, retomada e prioridade entre blocos |
 | coordenador.js | Tentativa autoral, histórico, erros, seleção sem repetição diária por disciplina |
 | cebraspe.js | Treinos e pistas de armadilhas, separados do acervo oficial |
-| oficiais106.js | 157 itens oficiais Cebraspe comentados por disciplina; consulta em memória, sem enunciado copiado e sem gravar no histórico/coordenador |
+| oficiais106.js | 163 itens oficiais Cebraspe comentados por disciplina (ECA Digital com lacuna registrada, 0 oficiais); consulta em memória, sem enunciado copiado e sem gravar no histórico/coordenador |
 | memoria.js | Um cartão por artigo ou item misto e prazos de recuperação |
 | auditor-juridico.js | Fontes, vigência, alertas e comparação histórica |
 | analista.js | Leitura estatística do histórico |
