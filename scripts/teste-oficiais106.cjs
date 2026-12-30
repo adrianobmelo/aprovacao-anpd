@@ -38,13 +38,13 @@ assert.ok(!/localStorage|coordenadorANPD|\bsave\s*\(/.test(fonte),'oficiais106 n
 // Versão, cache e entradas por disciplina
 for(const pagina of ['index.html','eca.html','digital.html']){
  const html=fs.readFileSync(path.join(root,pagina),'utf8')
- assert.ok(html.includes('Preparando Versão 10.6'),pagina+' marcador inicial')
- assert.ok(html.includes('Versão 10.6 · Instalação no iPad'),pagina+' marcador do rodapé')
+ assert.ok(html.includes('Preparando Versão 10.7'),pagina+' marcador inicial')
+ assert.ok(html.includes('Versão 10.7 · Instalação no iPad'),pagina+' marcador do rodapé')
  assert.ok(html.includes('<script src="./oficiais106.js"></script>'),pagina+' script oficiais106')
  assert.ok(html.includes('data-of106-entry')&&html.includes('oficiais106.open('),pagina+' entrada na tela inicial')
 }
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8')
-assert.ok(sw.includes("'10.6-")&&sw.includes("'oficiais106.js'"),'cache 10.6 com oficiais106.js offline')
+assert.ok(sw.includes("'10.7-")&&sw.includes("'oficiais106.js'"),'cache 10.7 com oficiais106.js offline')
 assert.ok(fs.readFileSync(path.join(root,'portugues.js'),'utf8').includes('oficiais106.open(name'),'entrada nos cursos PT/Ética/CF/Regulação')
 assert.ok(fs.readFileSync(path.join(root,'curso-adm.js'),'utf8').includes("oficiais106.open('Direito Administrativo'"),'entrada em Administrativo')
 assert.ok(fs.readFileSync(path.join(root,'cebraspe.js'),'utf8').includes('oficiais106.entry('),'entrada no treino Cebraspe')
