@@ -1,11 +1,11 @@
 {
   "perfil": "ux-anpd",
-  "revisao": "1b65a45864984351bcd6897841501bff5df562fbabe2637021dfca0cd08ddbcd",
+  "revisao": "41f19e92bda916ef2873049f2837f4a9dc804285e4ebd12fa7195e34f9dccb83",
   "obstaculo": "Home com quatro começos concorrentes e grade de disciplinas em várias linhas empurrando o estudo; confiança obrigatória com select e alert a cada item; simulado saltando ao topo a cada resposta; sessão dos itens oficiais apagada ao fechar; ECA e Digital sem Constitucional, Regulação e Proteção na grade; foco perdido a cada troca de tela e A+ sem alcançar mentor, oficiais e simulado.",
   "proposta": "Auditoria prévia por instância separada seguindo o perfil ux-anpd. Implementação mínima reutilizando componentes: disciplinas em linha única rolável e mesma grade de nove nas três páginas; Mentor primeiro na home e entradas de matriz/oficiais depois do plano; hero mais compacto; confiança opcional com padrão sem alert; simulado preservando rolagem e aria-pressed; sessão dos oficiais persistida neste aparelho sem tocar histórico ou saldo; foco no título a cada tela; A+ ampliado; ações da leitura fixas embaixo; cartões oficiais com content-visibility. Versão 10.7 e cache novo.",
   "jornada": "Abrir e ver o próximo bloco do Mentor primeiro; trocar de disciplina numa linha; responder item sem diálogo de confiança; responder simulado sem perder posição; fechar e reabrir mantendo respostas dos oficiais.",
-  "evidencias": "Diff revisado; sintaxe de simulados.js e oficiais106.js conferida; grade de nove disciplinas conferida nas três páginas por busca. Sem capturas nem iPad físico nesta entrega; alturas são inferência de CSS.",
-  "limitacoes": "Comparação visual por capturas e iPad físico pendentes; bloqueios técnicos da revisão independente corrigidos.",
+  "evidencias": "Diff revisado; sintaxe de simulados.js e oficiais106.js conferida; grade de nove disciplinas conferida nas três páginas por busca. Correção após a primeira execução do check navegador no PR: auditoria passou a exigir grade rolável alcançável com alvos de 44px nas três páginas, botão LGPD ganhou largura mínima de 44px em ECA/Digital e a confiança opcional (nula) passou a ser aceita na validação de cópia. Teste de navegador local completo aprovado (teste-app, teste-constitucional e capturar-ux99). Sem iPad físico nesta entrega.",
+  "limitacoes": "Comparação visual por capturas e iPad físico pendentes; correção posterior à revisão independente conferida por teste automatizado, sem nova revisão independente dessa correção.",
   "bloqueios": [],
   "parecer": "aprovado"
 }
